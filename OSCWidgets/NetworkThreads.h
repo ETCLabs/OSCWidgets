@@ -40,7 +40,7 @@
 
 struct sPacket
 {
-  char *data;
+  char* data;
   size_t size;
 };
 
@@ -61,15 +61,15 @@ public:
   class Client
   {
   public:
-    virtual void OSCHandlerClient_Recv(OSCParserClient &client, char *buf, size_t size) = 0;
+    virtual void OSCHandlerClient_Recv(OSCParserClient& client, char* buf, size_t size) = 0;
   };
 
-  OSCHandler(Client &client);
+  OSCHandler(Client& client);
 
-  virtual bool ProcessPacket(OSCParserClient &client, char *buf, size_t size);
+  virtual bool ProcessPacket(OSCParserClient& client, char* buf, size_t size);
 
 protected:
-  Client *m_pClient;
+  Client* m_pClient;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -80,10 +80,10 @@ public:
   EosUdpOutThread();
   virtual ~EosUdpOutThread();
 
-  virtual void Start(const QString &ip, unsigned short port);
+  virtual void Start(const QString& ip, unsigned short port);
   virtual void Stop();
-  virtual bool Send(sPacket &packet);
-  virtual void Flush(EosLog::LOG_Q &logQ, NETEVENT_Q &netEventQ);
+  virtual bool Send(sPacket& packet);
+  virtual void Flush(EosLog::LOG_Q& logQ, NETEVENT_Q& netEventQ);
 
 protected:
   QString m_Ip;
@@ -101,8 +101,8 @@ protected:
   virtual void UpdateLog();
 
 private:
-  virtual void OSCParserClient_Log(const std::string &message);
-  virtual void OSCParserClient_Send(const char *, size_t) {}
+  virtual void OSCParserClient_Log(const std::string& message);
+  virtual void OSCParserClient_Send(const char*, size_t) {}
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -113,9 +113,9 @@ public:
   EosUdpInThread();
   virtual ~EosUdpInThread();
 
-  virtual void Start(const QString &ip, unsigned short port);
+  virtual void Start(const QString& ip, unsigned short port);
   virtual void Stop();
-  virtual void Flush(EosLog::LOG_Q &logQ, PACKET_Q &recvQ);
+  virtual void Flush(EosLog::LOG_Q& logQ, PACKET_Q& recvQ);
 
 protected:
   QString m_Ip;
@@ -132,9 +132,9 @@ protected:
   virtual void UpdateLog();
 
 private:
-  virtual void OSCParserClient_Log(const std::string &message);
-  virtual void OSCParserClient_Send(const char *, size_t) {}
-  virtual void OSCHandlerClient_Recv(OSCParserClient &client, char *buf, size_t size);
+  virtual void OSCParserClient_Log(const std::string& message);
+  virtual void OSCParserClient_Send(const char*, size_t) {}
+  virtual void OSCHandlerClient_Recv(OSCParserClient& client, char* buf, size_t size);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -145,10 +145,10 @@ public:
   EosTcpClientThread();
   virtual ~EosTcpClientThread();
 
-  virtual void Start(const QString &ip, unsigned short port, OSCStream::EnumFrameMode frameMode);
+  virtual void Start(const QString& ip, unsigned short port, OSCStream::EnumFrameMode frameMode);
   virtual void Stop();
-  virtual bool Send(sPacket &packet);
-  virtual void Flush(EosLog::LOG_Q &logQ, PACKET_Q &recvQ, NETEVENT_Q &netEventQ);
+  virtual bool Send(sPacket& packet);
+  virtual void Flush(EosLog::LOG_Q& logQ, PACKET_Q& recvQ, NETEVENT_Q& netEventQ);
 
 protected:
   QString m_Ip;
@@ -169,9 +169,9 @@ protected:
   virtual void UpdateLog();
 
 private:
-  virtual void OSCParserClient_Log(const std::string &message);
-  virtual void OSCParserClient_Send(const char *, size_t) {}
-  virtual void OSCHandlerClient_Recv(OSCParserClient &client, char *buf, size_t size);
+  virtual void OSCParserClient_Log(const std::string& message);
+  virtual void OSCParserClient_Send(const char*, size_t) {}
+  virtual void OSCHandlerClient_Recv(OSCParserClient& client, char* buf, size_t size);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

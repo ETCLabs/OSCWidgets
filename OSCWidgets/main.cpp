@@ -29,13 +29,13 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
   srand(static_cast<unsigned int>(time(0)));
 
   EosTimer::Init();
 
-  EosPlatform *platform = EosPlatform::Create();
+  EosPlatform* platform = EosPlatform::Create();
   if (platform)
   {
     std::string error;
@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
     }
   }
 
-  QApplication app(argc, argv);  
+  QApplication app(argc, argv);
 
   app.setDesktopSettingsAware(false);
   app.setQuitOnLastWindowClosed(false);
@@ -97,7 +97,7 @@ int main(int argc, char *argv[])
 
   PixmapCache::Instantiate();
 
-  MainWindow *mainWindow = new MainWindow(platform);
+  MainWindow* mainWindow = new MainWindow(platform);
   mainWindow->show();
   int result = app.exec();
   delete mainWindow;

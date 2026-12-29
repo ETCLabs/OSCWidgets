@@ -23,7 +23,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-LogWidget::LogWidget(size_t maxLineCount, QWidget *parent)
+LogWidget::LogWidget(size_t maxLineCount, QWidget* parent)
   : QWidget(parent)
   , m_LineHeight(0)
   , m_LineWidth(0)
@@ -68,7 +68,7 @@ void LogWidget::Clear()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogWidget::Log(EosLog::LOG_Q &logQ)
+void LogWidget::Log(EosLog::LOG_Q& logQ)
 {
   if (logQ.empty() || m_Lines.empty())
     return;
@@ -77,9 +77,9 @@ void LogWidget::Log(EosLog::LOG_Q &logQ)
 
   for (EosLog::LOG_Q::const_iterator i = logQ.begin(); i != logQ.end(); i++)
   {
-    const EosLog::sLogMsg &msg = *i;
+    const EosLog::sLogMsg& msg = *i;
 
-    sLine &line = m_Lines[m_Index.tail];
+    sLine& line = m_Lines[m_Index.tail];
 
     if (msg.text.c_str())
     {
@@ -133,7 +133,7 @@ size_t LogWidget::GetNumLines() const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogWidget::GetContentsRect(QRect &r) const
+void LogWidget::GetContentsRect(QRect& r) const
 {
   r = rect().adjusted(0, 0, -m_VScrollBar->width(), -m_HScrollBar->height());
 }
@@ -196,7 +196,7 @@ void LogWidget::UpdateHScrollBar()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool LogWidget::event(QEvent *event)
+bool LogWidget::event(QEvent* event)
 {
   switch (event->type())
   {
@@ -208,7 +208,7 @@ bool LogWidget::event(QEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogWidget::resizeEvent(QResizeEvent * /*event*/)
+void LogWidget::resizeEvent(QResizeEvent* /*event*/)
 {
   QSize vsh(m_VScrollBar->sizeHint());
   QSize hsh(m_HScrollBar->sizeHint());
@@ -220,7 +220,7 @@ void LogWidget::resizeEvent(QResizeEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogWidget::paintEvent(QPaintEvent * /*event*/)
+void LogWidget::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
   painter.fillRect(QRect(0, 0, width(), height()), palette().color(QPalette::Base));
@@ -258,7 +258,7 @@ void LogWidget::paintEvent(QPaintEvent * /*event*/)
 
   while (index != m_Index.tail)
   {
-    const sLine &line = m_Lines[index];
+    const sLine& line = m_Lines[index];
     QRect textRect(x, y, width() - x, m_LineHeight);
     if (y > bottom)
       break;
@@ -283,7 +283,7 @@ void LogWidget::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogWidget::wheelEvent(QWheelEvent *event)
+void LogWidget::wheelEvent(QWheelEvent* event)
 {
   if (!m_ForwardingWheelEvent && m_VScrollBar->isEnabled())
   {

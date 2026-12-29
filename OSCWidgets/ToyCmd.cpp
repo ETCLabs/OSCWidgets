@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeCmd::FadeCmd(QWidget *parent)
+FadeCmd::FadeCmd(QWidget* parent)
   : QLineEdit(parent)
 {
 }
@@ -41,7 +41,7 @@ void FadeCmd::AutoSizeFont()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeCmd::resizeEvent(QResizeEvent *event)
+void FadeCmd::resizeEvent(QResizeEvent* event)
 {
   AutoSizeFont();
   QLineEdit::resizeEvent(event);
@@ -49,13 +49,13 @@ void FadeCmd::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyCmdWidget::ToyCmdWidget(QWidget *parent)
+ToyCmdWidget::ToyCmdWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("OSC Trigger:\nNo Arguments = Click\nArgument(1) = Press\nArgument(0) = Release");
 
   m_Widget = new QWidget(this);
-  QGridLayout *layout = new QGridLayout(m_Widget);
+  QGridLayout* layout = new QGridLayout(m_Widget);
   layout->setContentsMargins(2, 2, 2, 2);
   layout->setSpacing(4);
 
@@ -81,7 +81,7 @@ ToyCmdWidget::ToyCmdWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::SetText(const QString &text)
+void ToyCmdWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
   m_Send->setText(m_Text);
@@ -89,7 +89,7 @@ void ToyCmdWidget::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::SetImagePath(const QString &imagePath)
+void ToyCmdWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
   m_Send->SetImagePath(0, imagePath);
@@ -97,7 +97,7 @@ void ToyCmdWidget::SetImagePath(const QString &imagePath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::SetPath(const QString &path)
+void ToyCmdWidget::SetPath(const QString& path)
 {
   ToyWidget::SetPath(path);
   m_Cmd->setText(m_Path);
@@ -105,7 +105,7 @@ void ToyCmdWidget::SetPath(const QString &path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::SetColor(const QColor &color)
+void ToyCmdWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
 
@@ -120,7 +120,7 @@ void ToyCmdWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::SetTextColor(const QColor &textColor)
+void ToyCmdWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
 
@@ -135,7 +135,7 @@ void ToyCmdWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyCmdWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
@@ -194,7 +194,7 @@ void ToyCmdWidget::onSendClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyCmdGrid::ToyCmdGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyCmdGrid::ToyCmdGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_CMD_GRID, pClient, parent, flags)
   , m_SendAllIndex(0)
   , m_IgnoreUpdates(0)
@@ -217,10 +217,10 @@ ToyCmdGrid::ToyCmdGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyCmdGrid::CreateWidget()
+ToyWidget* ToyCmdGrid::CreateWidget()
 {
-  ToyCmdWidget *w = new ToyCmdWidget(this);
-  connect(w, SIGNAL(send(ToyCmdWidget *)), this, SLOT(onSend(ToyCmdWidget *)));
+  ToyCmdWidget* w = new ToyCmdWidget(this);
+  connect(w, SIGNAL(send(ToyCmdWidget*)), this, SLOT(onSend(ToyCmdWidget*)));
   return w;
 }
 
@@ -251,7 +251,7 @@ void ToyCmdGrid::SendAll()
   {
     m_SendAllTimer->stop();
     for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-      onSend(static_cast<ToyCmdWidget *>(*i));
+      onSend(static_cast<ToyCmdWidget*>(*i));
   }
   else
   {
@@ -264,7 +264,7 @@ void ToyCmdGrid::SendAll()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdGrid::ApplyDefaultSettings(ToyWidget *widget, size_t index)
+void ToyCmdGrid::ApplyDefaultSettings(ToyWidget* widget, size_t index)
 {
   QString path;
   Toy::GetDefaultPathName(m_Type, path);
@@ -329,7 +329,7 @@ void ToyCmdGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdGrid::AutoSize(const QSize &widgetSize)
+void ToyCmdGrid::AutoSize(const QSize& widgetSize)
 {
   resize(m_GridSize.width() * widgetSize.width() + MARGIN2, m_GridSize.height() * widgetSize.height() + m_ButtonsHeight + MARGIN * 3);
   UpdateLayout();
@@ -353,7 +353,7 @@ void ToyCmdGrid::UpdateSendAllButton()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyCmdGrid::onSend(ToyCmdWidget *cmd)
+void ToyCmdGrid::onSend(ToyCmdWidget* cmd)
 {
   if (m_pClient && cmd && !cmd->GetPath().isEmpty())
   {
@@ -361,7 +361,7 @@ void ToyCmdGrid::onSend(ToyCmdWidget *cmd)
     bool local = Utils::MakeLocalOSCPath(false, path);
 
     size_t size = 0;
-    char *packet = OSCPacketWriter::CreateForString(path.toUtf8(), size);
+    char* packet = OSCPacketWriter::CreateForString(path.toUtf8(), size);
     if (packet && size != 0)
       m_pClient->ToyClient_Send(local, packet, size);
   }
@@ -380,7 +380,7 @@ void ToyCmdGrid::onSendAllTimeout()
 {
   if (m_SendAllIndex < m_List.size())
   {
-    ToyCmdWidget *w = static_cast<ToyCmdWidget *>(m_List[m_SendAllIndex]);
+    ToyCmdWidget* w = static_cast<ToyCmdWidget*>(m_List[m_SendAllIndex]);
     onSend(w);
     m_SendAllIndex++;
   }

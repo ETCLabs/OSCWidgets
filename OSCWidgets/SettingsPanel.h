@@ -49,7 +49,7 @@ class AddToyButton : public QPushButton
   Q_OBJECT
 
 public:
-  AddToyButton(int type, QWidget *parent);
+  AddToyButton(int type, QWidget* parent);
 
 signals:
   void addToy(int type);
@@ -68,7 +68,7 @@ class AdvancedPanel : public QWidget
   Q_OBJECT
 
 public:
-  AdvancedPanel(QWidget *parent);
+  AdvancedPanel(QWidget* parent);
 
   virtual void Load();
   virtual void Save();
@@ -81,13 +81,13 @@ private slots:
   void onRestoreDefaultsClicked(bool checked);
 
 protected:
-  QLineEdit *m_EncoderDegreesPerTick;
-  QLineEdit *m_FeedbackDelay;
-  QLineEdit *m_CmdSendAllDelay;
-  QLineEdit *m_MetroRefreshRate;
-  QLineEdit *m_SineRefreshRate;
-  QLineEdit *m_PedalRefreshRate;
-  QLineEdit *m_FlickerRefreshRate;
+  QLineEdit* m_EncoderDegreesPerTick;
+  QLineEdit* m_FeedbackDelay;
+  QLineEdit* m_CmdSendAllDelay;
+  QLineEdit* m_MetroRefreshRate;
+  QLineEdit* m_SineRefreshRate;
+  QLineEdit* m_PedalRefreshRate;
+  QLineEdit* m_FlickerRefreshRate;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -97,12 +97,12 @@ class SettingsPanel : public QWidget
   Q_OBJECT
 
 public:
-  SettingsPanel(QWidget *parent);
+  SettingsPanel(QWidget* parent);
 
   virtual OSCStream::EnumFrameMode GetMode() const;
   virtual void SetMode(OSCStream::EnumFrameMode mode);
-  virtual void GetIP(QString &ip) const;
-  virtual void SetIP(const QString &ip);
+  virtual void GetIP(QString& ip) const;
+  virtual void SetIP(const QString& ip);
   virtual unsigned short GetPort1() const;
   virtual void SetPort1(unsigned short port);
   virtual unsigned short GetPort2() const;
@@ -122,12 +122,12 @@ private slots:
   void onAddToy(int type);
 
 protected:
-  QComboBox *m_Mode;
-  QLineEdit *m_Ip;
-  QLabel *m_PortLabel;
-  QSpinBox *m_Port;
-  QLabel *m_Port2Label;
-  QSpinBox *m_Port2;
+  QComboBox* m_Mode;
+  QLineEdit* m_Ip;
+  QLabel* m_PortLabel;
+  QSpinBox* m_Port;
+  QLabel* m_Port2Label;
+  QSpinBox* m_Port2;
 
   virtual void UpdateMode();
 };

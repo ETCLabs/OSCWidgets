@@ -41,7 +41,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Logo::Logo(const QString &path, QWidget *parent)
+Logo::Logo(const QString& path, QWidget* parent)
   : QWidget(parent)
   , m_Original(path)
 {
@@ -49,7 +49,7 @@ Logo::Logo(const QString &path, QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Logo::resizeEvent(QResizeEvent * /*event*/)
+void Logo::resizeEvent(QResizeEvent* /*event*/)
 {
   if (m_Original.isNull())
     return;
@@ -58,7 +58,7 @@ void Logo::resizeEvent(QResizeEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Logo::paintEvent(QPaintEvent * /*event*/)
+void Logo::paintEvent(QPaintEvent* /*event*/)
 {
   if (m_Scaled.isNull())
     return;
@@ -75,7 +75,7 @@ void Logo::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EosTreeWidget::EosTreeWidget(QWidget *parent)
+EosTreeWidget::EosTreeWidget(QWidget* parent)
   : QTreeWidget(parent)
 {
   m_Logo = new Logo(":/assets/images/Logo.svg", this);
@@ -84,12 +84,12 @@ EosTreeWidget::EosTreeWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosTreeWidget::resizeEvent(QResizeEvent *event)
+void EosTreeWidget::resizeEvent(QResizeEvent* event)
 {
   QTreeWidget::resizeEvent(event);
   int logoSize = qMin(width(), height());
   int scrollBarHeight = 0;
-  QScrollBar *scrollBar = horizontalScrollBar();
+  QScrollBar* scrollBar = horizontalScrollBar();
   if (scrollBar && scrollBar->isVisible())
     scrollBarHeight = scrollBar->height();
   m_Logo->setGeometry(QRect(qRound((width() - logoSize) * 0.5), height() - scrollBarHeight - logoSize, logoSize, logoSize));
@@ -97,7 +97,7 @@ void EosTreeWidget::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-OpacityAction::OpacityAction(int opacity, QObject *parent)
+OpacityAction::OpacityAction(int opacity, QObject* parent)
   : QAction(parent)
   , m_Opacity(opacity)
 {
@@ -115,14 +115,14 @@ void OpacityAction::onToggled(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-OpacityMenu::OpacityMenu(QWidget *parent /* =0 */)
+OpacityMenu::OpacityMenu(QWidget* parent /* =0 */)
   : QMenu(parent)
   , m_IgnoreChanges(0)
 {
   setTitle(tr("Opacity"));
   for (int i = MIN_OPACITY; i <= 100; i += 10)
   {
-    OpacityAction *opacityAction = new OpacityAction(i, this);
+    OpacityAction* opacityAction = new OpacityAction(i, this);
     connect(opacityAction, SIGNAL(triggeredWithOpacity(int)), this, SLOT(onTriggeredWithOpacity(int)));
     m_OpacityActions.push_back(opacityAction);
     addAction(opacityAction);
@@ -138,11 +138,11 @@ void OpacityMenu::SetOpacity(int opacity)
   else if (opacity > 100)
     opacity = 100;
 
-  OpacityAction *closest = 0;
+  OpacityAction* closest = 0;
   int minDelta = 0;
   for (OPACITY_ACTIONS::const_iterator i = m_OpacityActions.begin(); i != m_OpacityActions.end(); i++)
   {
-    OpacityAction *action = *i;
+    OpacityAction* action = *i;
 
     int delta = abs(action->GetOpacity() - opacity);
     if (i == m_OpacityActions.begin() || (delta < minDelta))
@@ -156,7 +156,7 @@ void OpacityMenu::SetOpacity(int opacity)
 
   for (OPACITY_ACTIONS::const_iterator i = m_OpacityActions.begin(); i != m_OpacityActions.end(); i++)
   {
-    OpacityAction *action = *i;
+    OpacityAction* action = *i;
     action->setChecked(action == closest);
   }
 }
@@ -177,7 +177,7 @@ void OpacityMenu::onTriggeredWithOpacity(int opacity)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-MainWindow::MainWindow(EosPlatform *platform, QWidget *parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFlags()*/)
+MainWindow::MainWindow(EosPlatform* platform, QWidget* parent /*=0*/, Qt::WindowFlags f /*=Qt::WindowFlags()*/)
   : QWidget(parent, f)
   , m_Settings("ETC", "OSCWidgets")
   , m_LogDepth(200)
@@ -214,20 +214,20 @@ MainWindow::MainWindow(EosPlatform *platform, QWidget *parent /*=0*/, Qt::Window
 
   m_LogFile.Initialize(QDir(QDir::tempPath()).absoluteFilePath("OSCWidgets.txt"), m_Settings.value(SETTING_FILE_DEPTH, 10000).toInt());
 
-  QGridLayout *layout = new QGridLayout(this);
+  QGridLayout* layout = new QGridLayout(this);
 
   int row = 0;
-  QMenuBar *menuBar = InitMenuBar(SYSTEM_MENU_BAR);
+  QMenuBar* menuBar = InitMenuBar(SYSTEM_MENU_BAR);
   if (menuBar)
     layout->setMenuBar(menuBar);
 
-  QSplitter *splitter = new QSplitter(Qt::Horizontal, this);
+  QSplitter* splitter = new QSplitter(Qt::Horizontal, this);
   layout->addWidget(splitter, row, 0);
 
-  QSplitter *leftSplitter = new QSplitter(Qt::Vertical, splitter);
+  QSplitter* leftSplitter = new QSplitter(Qt::Vertical, splitter);
   splitter->addWidget(leftSplitter);
 
-  QScrollArea *scrollArea = new QScrollArea(leftSplitter);
+  QScrollArea* scrollArea = new QScrollArea(leftSplitter);
   scrollArea->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
   leftSplitter->addWidget(scrollArea);
 
@@ -252,12 +252,12 @@ MainWindow::MainWindow(EosPlatform *platform, QWidget *parent /*=0*/, Qt::Window
   m_ToyTree->setPalette(treePal);
   m_ToyTree->setColumnCount(TOY_TREE_COL_COUNT);
   m_ToyTree->setContextMenuPolicy(Qt::CustomContextMenu);
-  connect(m_ToyTree, SIGNAL(itemActivated(QTreeWidgetItem *, int)), this, SLOT(onToyTreeItemActivated(QTreeWidgetItem *, int)));
-  connect(m_ToyTree, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(onToyTreeCustomContextMenuRequested(const QPoint &)));
+  connect(m_ToyTree, SIGNAL(itemActivated(QTreeWidgetItem*, int)), this, SLOT(onToyTreeItemActivated(QTreeWidgetItem*, int)));
+  connect(m_ToyTree, SIGNAL(customContextMenuRequested(const QPoint&)), this, SLOT(onToyTreeCustomContextMenuRequested(const QPoint&)));
   splitter->addWidget(m_ToyTree);
 
-  QWidget *logBase = new QWidget(leftSplitter);
-  QGridLayout *logLayout = new QGridLayout(logBase);
+  QWidget* logBase = new QWidget(leftSplitter);
+  QGridLayout* logLayout = new QGridLayout(logBase);
   leftSplitter->addWidget(logBase);
 
   m_LogWidget = new LogWidget(m_LogDepth, logBase);
@@ -276,7 +276,7 @@ MainWindow::MainWindow(EosPlatform *platform, QWidget *parent /*=0*/, Qt::Window
   if (m_OpacityMenu)
     m_OpacityMenu->SetOpacity(m_Toys->GetOpacity());
 
-  QTimer *timer = new QTimer(this);
+  QTimer* timer = new QTimer(this);
   connect(timer, SIGNAL(timeout()), this, SLOT(onTick()));
   timer->start(100);
 
@@ -312,11 +312,11 @@ MainWindow::~MainWindow()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QMenuBar *MainWindow::InitMenuBar(bool systemMenuBar)
+QMenuBar* MainWindow::InitMenuBar(bool systemMenuBar)
 {
-  QMenuBar *menuBar = new QMenuBar(systemMenuBar ? 0 : this);
+  QMenuBar* menuBar = new QMenuBar(systemMenuBar ? 0 : this);
 
-  QMenu *fileMenu = menuBar->addMenu(tr("&File"));
+  QMenu* fileMenu = menuBar->addMenu(tr("&File"));
   fileMenu->addAction(QIcon(":/assets/images/MenuIconNew.svg"), tr("&New"), this, SLOT(onNewFileClicked()));
   fileMenu->addAction(QIcon(":/assets/images/MenuIconOpen.svg"), tr("&Open..."), this, SLOT(onOpenFileClicked()));
   fileMenu->addAction(QIcon(":/assets/images/MenuIconSave.svg"), tr("&Save"), this, SLOT(onSaveFileClicked()));
@@ -326,7 +326,7 @@ QMenuBar *MainWindow::InitMenuBar(bool systemMenuBar)
   fileMenu->addSeparator();
   fileMenu->addAction(QIcon(":/assets/images/MenuIconExit.svg"), EXIT_OPTION ? tr("E&xit") : tr("Close"), this, SLOT(onSystemTrayExit()));
 
-  QMenu *windowsMenu = menuBar->addMenu(tr("&Windows"));
+  QMenu* windowsMenu = menuBar->addMenu(tr("&Windows"));
   m_MenuActionFrames = windowsMenu->addAction(tr("Frames"));
   if (m_MenuActionFrames)
   {
@@ -345,10 +345,10 @@ QMenuBar *MainWindow::InitMenuBar(bool systemMenuBar)
   connect(m_OpacityMenu, SIGNAL(opacityChanged(int)), this, SLOT(onMenuOpacity(int)));
   windowsMenu->addMenu(m_OpacityMenu);
 
-  QMenu *oscMenu = menuBar->addMenu("&OSC");
+  QMenu* oscMenu = menuBar->addMenu("&OSC");
   oscMenu->addAction(QIcon(":/assets/images/MenuIconRefresh.svg"), tr("&Clear OSC Labels"), this, SLOT(onMenuClearLabels()));
 
-  QMenu *logMenu = menuBar->addMenu("&Log");
+  QMenu* logMenu = menuBar->addMenu("&Log");
   logMenu->addAction(QIcon(":/assets/images/MenuIconRefresh.svg"), tr("&Clear"), this, SLOT(onClearLogClicked()));
   logMenu->addAction(QIcon(":/assets/images/MenuIconLog.svg"), tr("&View"), this, SLOT(onOpenLogClicked()));
 
@@ -357,16 +357,16 @@ QMenuBar *MainWindow::InitMenuBar(bool systemMenuBar)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::FlushLogQ(EosLog::LOG_Q &logQ)
+void MainWindow::FlushLogQ(EosLog::LOG_Q& logQ)
 {
   if (!logQ.empty())
   {
     // add timestamp text
     for (EosLog::LOG_Q::iterator i = logQ.begin(); i != logQ.end(); i++)
     {
-      EosLog::sLogMsg &logMsg = *i;
+      EosLog::sLogMsg& logMsg = *i;
 
-      tm *t = localtime(&logMsg.timestamp);
+      tm* t = localtime(&logMsg.timestamp);
 
       QString msgText;
       if (logMsg.text.c_str())
@@ -444,7 +444,7 @@ void MainWindow::ClearNetEventQ()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::GetPersistentSavePath(QString &path) const
+void MainWindow::GetPersistentSavePath(QString& path) const
 {
   path = QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).absoluteFilePath("save.oscwidgets.txt");
 }
@@ -468,7 +468,7 @@ void MainWindow::UpdateWindowTitle()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool MainWindow::LoadFile(const QString &path, bool setLastFile)
+bool MainWindow::LoadFile(const QString& path, bool setLastFile)
 {
   QFile f(path);
   if (f.open(QIODevice::ReadOnly | QIODevice::Text))
@@ -508,7 +508,7 @@ bool MainWindow::LoadFile(const QString &path, bool setLastFile)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool MainWindow::SaveFile(const QString &path, bool setLastFile)
+bool MainWindow::SaveFile(const QString& path, bool setLastFile)
 {
   bool success = true;
 
@@ -547,7 +547,7 @@ bool MainWindow::SaveFile(const QString &path, bool setLastFile)
 
   if (!success)
   {
-    QMessageBox *mb = new QMessageBox(QMessageBox::NoIcon, tr("OSCWidgets"), tr("Unable to save file \"%1\"\n\n%2").arg(path).arg(f.errorString()), QMessageBox::Ok, this);
+    QMessageBox* mb = new QMessageBox(QMessageBox::NoIcon, tr("OSCWidgets"), tr("Unable to save file \"%1\"\n\n%2").arg(path).arg(f.errorString()), QMessageBox::Ok, this);
     mb->setAttribute(Qt::WA_DeleteOnClose);
     mb->setIconPixmap(QIcon(":/assets/images/IconWarning.svg").pixmap(48));
     mb->setModal(true);
@@ -582,7 +582,7 @@ void MainWindow::RestoreLastFile()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool MainWindow::SaveSettings(QStringList &lines)
+bool MainWindow::SaveSettings(QStringList& lines)
 {
   QString ip;
   m_SettingsPanel->GetIP(ip);
@@ -604,7 +604,7 @@ bool MainWindow::SaveSettings(QStringList &lines)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool MainWindow::LoadSettings(QStringList &lines, int &index)
+bool MainWindow::LoadSettings(QStringList& lines, int& index)
 {
   if (index >= 0 && index < lines.size())
   {
@@ -713,7 +713,7 @@ void MainWindow::ProcessNetEventQ()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::MakeToyIcon(const Toy &toy, const QSize &iconSize, QIcon &icon) const
+void MainWindow::MakeToyIcon(const Toy& toy, const QSize& iconSize, QIcon& icon) const
 {
   qreal dpr = devicePixelRatioF();
   if (dpr < 0)
@@ -756,7 +756,7 @@ void MainWindow::PopulateToyTree()
 {
   m_ToyTree->clear();
 
-  const Toys::TOY_LIST &toys = m_Toys->GetList();
+  const Toys::TOY_LIST& toys = m_Toys->GetList();
   QString label = tr("Widgets");
   if (toys.size() != 0)
     label += QStringLiteral(" (%1)").arg(toys.size());
@@ -771,15 +771,15 @@ void MainWindow::PopulateToyTree()
     Toy::EnumToyType toyType = static_cast<Toy::EnumToyType>(i);
     Toy::GetName(toyType, str);
 
-    QTreeWidgetItem *item = new QTreeWidgetItem();
+    QTreeWidgetItem* item = new QTreeWidgetItem();
     item->setData(TOY_TREE_COL_ITEM, TOY_TREE_ROLE_TOY_TYPE, i);
 
     for (Toys::TOY_LIST::const_iterator j = toys.begin(); j != toys.end(); j++)
     {
-      const Toy *toy = *j;
+      const Toy* toy = *j;
       if (toy->GetType() == toyType)
       {
-        QTreeWidgetItem *child = new QTreeWidgetItem();
+        QTreeWidgetItem* child = new QTreeWidgetItem();
         MakeToyIcon(*toy, QSize(16, 16), icon);
         child->setIcon(TOY_TREE_COL_ITEM, icon);
         child->setText(TOY_TREE_COL_ITEM, toy->GetText());
@@ -828,7 +828,7 @@ void MainWindow::SaveAdvancedSettings()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::PromptForUnsavedChanges(bool &abortPendingOperation)
+void MainWindow::PromptForUnsavedChanges(bool& abortPendingOperation)
 {
   abortPendingOperation = false;
 
@@ -836,9 +836,9 @@ void MainWindow::PromptForUnsavedChanges(bool &abortPendingOperation)
   {
     QMessageBox mb(QMessageBox::NoIcon, tr("OSCWidgets"), tr("Do you want to save changes?"), QMessageBox::NoButton, this);
     mb.setIconPixmap(QIcon(":/assets/images/IconQuestion.svg").pixmap(48));
-    QPushButton *saveButton = mb.addButton(tr("Save"), QMessageBox::AcceptRole);
+    QPushButton* saveButton = mb.addButton(tr("Save"), QMessageBox::AcceptRole);
     mb.addButton(tr("Don't Save"), QMessageBox::DestructiveRole);
-    QPushButton *cancelButton = mb.addButton(tr("Cancel"), QMessageBox::RejectRole);
+    QPushButton* cancelButton = mb.addButton(tr("Cancel"), QMessageBox::RejectRole);
 
     mb.exec();
 
@@ -940,7 +940,7 @@ void MainWindow::onOpenFileClicked()
     {
       if (!LoadFile(path, /*setLastFile*/ true))
       {
-        QMessageBox *mb = new QMessageBox(QMessageBox::NoIcon, tr("OSCWidgets"), tr("Unable to open file \"%1\"").arg(path), QMessageBox::Ok, this);
+        QMessageBox* mb = new QMessageBox(QMessageBox::NoIcon, tr("OSCWidgets"), tr("Unable to open file \"%1\"").arg(path), QMessageBox::Ok, this);
         mb->setAttribute(Qt::WA_DeleteOnClose);
         mb->setIconPixmap(QIcon(":/assets/images/IconWarning.svg").pixmap(48));
         mb->setModal(true);
@@ -993,7 +993,7 @@ void MainWindow::onClearLogClicked()
 
 void MainWindow::onOpenLogClicked()
 {
-  const QString &path = m_LogFile.GetPath();
+  const QString& path = m_LogFile.GetPath();
 
   if (QFileInfo(path).exists())
     QDesktopServices::openUrl(QUrl::fromLocalFile(path));
@@ -1001,7 +1001,7 @@ void MainWindow::onOpenLogClicked()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::closeEvent(QCloseEvent *event)
+void MainWindow::closeEvent(QCloseEvent* event)
 {
   if (event->spontaneous())
   {
@@ -1124,7 +1124,7 @@ void MainWindow::onSettingsAddToy(int type)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::onToyTreeItemActivated(QTreeWidgetItem *item, int column)
+void MainWindow::onToyTreeItemActivated(QTreeWidgetItem* item, int column)
 {
   if (item && column == TOY_TREE_COL_ITEM)
   {
@@ -1144,15 +1144,15 @@ void MainWindow::onToyTreeItemActivated(QTreeWidgetItem *item, int column)
 
 void MainWindow::onToyTreeItemDeleted()
 {
-  const Toys::TOY_LIST &toys = m_Toys->GetList();
+  const Toys::TOY_LIST& toys = m_Toys->GetList();
   if (m_ToyTreeToyIndex < toys.size())
   {
-    const Toy *toy = toys[m_ToyTreeToyIndex];
+    const Toy* toy = toys[m_ToyTreeToyIndex];
 
     QString name;
     toy->GetName(name);
 
-    QMessageBox *mb = new QMessageBox(QMessageBox::NoIcon, tr("Delete"), tr("Are you sure you want to delete %1").arg(name), QMessageBox::Yes | QMessageBox::Cancel, this);
+    QMessageBox* mb = new QMessageBox(QMessageBox::NoIcon, tr("Delete"), tr("Are you sure you want to delete %1").arg(name), QMessageBox::Yes | QMessageBox::Cancel, this);
     mb->setAttribute(Qt::WA_DeleteOnClose);
     mb->setIconPixmap(QIcon(":/assets/images/IconQuestion.svg").pixmap(48));
     mb->setModal(true);
@@ -1181,9 +1181,9 @@ void MainWindow::onToyTreeItemAdded()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::onToyTreeCustomContextMenuRequested(const QPoint &p)
+void MainWindow::onToyTreeCustomContextMenuRequested(const QPoint& p)
 {
-  QTreeWidgetItem *item = m_ToyTree->itemAt(p);
+  QTreeWidgetItem* item = m_ToyTree->itemAt(p);
   if (item)
   {
     QVariant v(item->data(TOY_TREE_COL_ITEM, TOY_TREE_ROLE_TOY_INDEX));
@@ -1202,7 +1202,7 @@ void MainWindow::onToyTreeCustomContextMenuRequested(const QPoint &p)
 
           QMenu menu(this);
           menu.addAction(QIcon(":/assets/images/MenuIconAdd.svg"), tr("Add %1").arg(name), this, SLOT(onToyTreeItemAdded()));
-          QWidget *w = m_ToyTree->viewport();
+          QWidget* w = m_ToyTree->viewport();
           if (!w)
             w = m_ToyTree;
           menu.exec(w->mapToGlobal(p));
@@ -1212,17 +1212,17 @@ void MainWindow::onToyTreeCustomContextMenuRequested(const QPoint &p)
     else
     {
       m_ToyTreeToyIndex = static_cast<size_t>(v.toUInt());
-      const Toys::TOY_LIST &toys = m_Toys->GetList();
+      const Toys::TOY_LIST& toys = m_Toys->GetList();
       if (m_ToyTreeToyIndex < toys.size())
       {
-        const Toy *toy = toys[m_ToyTreeToyIndex];
+        const Toy* toy = toys[m_ToyTreeToyIndex];
 
         QString name;
         toy->GetName(name);
 
         QMenu menu(this);
         menu.addAction(QIcon(":/assets/images/MenuIconTrash.svg"), tr("Delete %1...").arg(name), this, SLOT(onToyTreeItemDeleted()));
-        QWidget *w = m_ToyTree->viewport();
+        QWidget* w = m_ToyTree->viewport();
         if (!w)
           w = m_ToyTree;
         menu.exec(w->mapToGlobal(p));
@@ -1268,7 +1268,7 @@ void MainWindow::onSystemTrayActivated(QSystemTrayIcon::ActivationReason reason)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool MainWindow::ToyClient_Send(bool local, char *buf, size_t size)
+bool MainWindow::ToyClient_Send(bool local, char* buf, size_t size)
 {
   if (buf && size != 0)
   {
@@ -1304,7 +1304,7 @@ bool MainWindow::ToyClient_Send(bool local, char *buf, size_t size)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void MainWindow::ToyClient_ResourceRelativePathToAbsolute(QString &path)
+void MainWindow::ToyClient_ResourceRelativePathToAbsolute(QString& path)
 {
   Toy::ResourceRelativePathToAbsolute(&m_Log, m_FilePath, path);
 }

@@ -42,19 +42,19 @@ public:
     NUM_IMAGES = 2
   };
 
-  FadeButton(QWidget *parent);
-  FadeButton(bool touchEnabled, QWidget *parent);
+  FadeButton(QWidget* parent);
+  FadeButton(bool touchEnabled, QWidget* parent);
   virtual ~FadeButton();
 
-  virtual const QString &GetLabel() const { return m_Label; }
-  virtual void SetLabel(const QString &label);
-  virtual const QString &GetImagePath(size_t index) const;
-  virtual void SetImagePath(size_t index, const QString &imagePath);
+  virtual const QString& GetLabel() const { return m_Label; }
+  virtual void SetLabel(const QString& label);
+  virtual const QString& GetImagePath(size_t index) const;
+  virtual void SetImagePath(size_t index, const QString& imagePath);
   virtual void SetImageIndex(size_t index);
   virtual void Press(bool user = true);
   virtual void Release(bool user = true);
   virtual void Flash();
-  virtual bool event(QEvent *event);
+  virtual bool event(QEvent* event);
 
 private slots:
   void onPressed();
@@ -73,10 +73,10 @@ protected:
   };
 
   float m_Click;
-  QTimer *m_ClickTimer;
+  QTimer* m_ClickTimer;
   EosTimer m_ClickTimestamp;
   float m_Hover;
-  QTimer *m_HoverTimer;
+  QTimer* m_HoverTimer;
   bool m_Hovered;
   EosTimer m_HoverTimestamp;
   QString m_Label;
@@ -91,9 +91,9 @@ protected:
   virtual void SetHover(float percent);
   virtual void AutoSizeFont();
   virtual void UpdateImage(size_t index);
-  virtual void RenderBackground(QPainter &painter, QRectF &r);
-  virtual void resizeEvent(QResizeEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void RenderBackground(QPainter& painter, QRectF& r);
+  virtual void resizeEvent(QResizeEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -101,7 +101,7 @@ protected:
 class FadeButton_NoTouch : public FadeButton
 {
 public:
-  FadeButton_NoTouch(QWidget *parent)
+  FadeButton_NoTouch(QWidget* parent)
     : FadeButton(/*touchEnabled*/ false, parent)
   {
   }

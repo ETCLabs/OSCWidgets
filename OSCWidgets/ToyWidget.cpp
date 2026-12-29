@@ -25,7 +25,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget::ToyWidget(QWidget *parent)
+ToyWidget::ToyWidget(QWidget* parent)
   : QWidget(parent)
   , m_Widget(0)
   , m_Mode(MODE_DEFAULT)
@@ -88,7 +88,7 @@ void ToyWidget::UpdateVisible()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetLabelPath(const QString &labelPath)
+void ToyWidget::SetLabelPath(const QString& labelPath)
 {
   if (m_LabelPath != labelPath)
   {
@@ -99,7 +99,7 @@ void ToyWidget::SetLabelPath(const QString &labelPath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetFeedbackPath(const QString &feedbackPath)
+void ToyWidget::SetFeedbackPath(const QString& feedbackPath)
 {
   if (m_FeedbackPath != feedbackPath)
   {
@@ -110,7 +110,7 @@ void ToyWidget::SetFeedbackPath(const QString &feedbackPath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetTriggerPath(const QString &triggerPath)
+void ToyWidget::SetTriggerPath(const QString& triggerPath)
 {
   if (m_TriggerPath != triggerPath)
   {
@@ -121,7 +121,7 @@ void ToyWidget::SetTriggerPath(const QString &triggerPath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetPath(const QString &path)
+void ToyWidget::SetPath(const QString& path)
 {
   if (m_Path != path)
   {
@@ -132,7 +132,7 @@ void ToyWidget::SetPath(const QString &path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetPath2(const QString &path)
+void ToyWidget::SetPath2(const QString& path)
 {
   if (m_Path2 != path)
   {
@@ -198,7 +198,7 @@ void ToyWidget::UpdateToolTip()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::SetLabel(const QString &) {}
+void ToyWidget::SetLabel(const QString&) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -209,11 +209,11 @@ void ToyWidget::ClearLabel()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::Recv(const QString & /*path*/, const OSCArgument * /*args*/, size_t /*count*/) {}
+void ToyWidget::Recv(const QString& /*path*/, const OSCArgument* /*args*/, size_t /*count*/) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyWidget::Save(EosLog &log, const QString &path, QStringList &lines)
+bool ToyWidget::Save(EosLog& log, const QString& path, QStringList& lines)
 {
   QString line;
 
@@ -248,7 +248,7 @@ bool ToyWidget::Save(EosLog &log, const QString &path, QStringList &lines)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyWidget::Load(EosLog &log, const QString &path, QStringList &lines, int &index)
+bool ToyWidget::Load(EosLog& log, const QString& path, QStringList& lines, int& index)
 {
   if (index >= 0 && index < lines.size())
   {
@@ -329,7 +329,7 @@ bool ToyWidget::Load(EosLog &log, const QString &path, QStringList &lines, int &
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWidget::resizeEvent(QResizeEvent *event)
+void ToyWidget::resizeEvent(QResizeEvent* event)
 {
   QWidget::resizeEvent(event);
   m_Widget->setGeometry(MARGIN, MARGIN, width() - MARGIN2, height() - MARGIN2);

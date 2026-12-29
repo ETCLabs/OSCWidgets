@@ -38,7 +38,7 @@ LogFile::~LogFile()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogFile::Initialize(const QString &path, int fileDepth)
+void LogFile::Initialize(const QString& path, int fileDepth)
 {
   Shutdown();
 
@@ -62,7 +62,7 @@ void LogFile::Shutdown()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void LogFile::Log(EosLog::LOG_Q &logQ)
+void LogFile::Log(EosLog::LOG_Q& logQ)
 {
   if (m_Run)
   {
@@ -99,7 +99,7 @@ void LogFile::run()
         {
           const EosLog::sLogMsg logMsg = *i;
 
-          tm *t = localtime(&logMsg.timestamp);
+          tm* t = localtime(&logMsg.timestamp);
 
           QString msgText;
           if (logMsg.text.c_str())

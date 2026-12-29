@@ -38,7 +38,7 @@ EosPlatform_Mac::~EosPlatform_Mac()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool EosPlatform_Mac::Initialize(std::string &error)
+bool EosPlatform_Mac::Initialize(std::string& error)
 {
   if (m_Platform == 0)
   {
@@ -64,7 +64,7 @@ void EosPlatform_Mac::Shutdown()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool EosPlatform_Mac::SetSystemIdleAllowed(bool b, const std::string &reason, std::string &error)
+bool EosPlatform_Mac::SetSystemIdleAllowed(bool b, const std::string& reason, std::string& error)
 {
   if (m_Platform)
   {

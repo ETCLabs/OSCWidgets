@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeFlicker::FadeFlicker(QWidget *parent)
+FadeFlicker::FadeFlicker(QWidget* parent)
   : FadeButton(parent)
   , m_TextMargin(0)
   , m_LabelMargin(0)
@@ -42,7 +42,7 @@ FadeFlicker::FadeFlicker(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeFlicker::SetText(const QString &text)
+void FadeFlicker::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -54,7 +54,7 @@ void FadeFlicker::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeFlicker::SetLabel(const QString &label)
+void FadeFlicker::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -191,7 +191,7 @@ void FadeFlicker::UpdateMsPerBeat()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeFlicker::resizeEvent(QResizeEvent *event)
+void FadeFlicker::resizeEvent(QResizeEvent* event)
 {
   FadeButton::resizeEvent(event);
   UpdateMargins();
@@ -200,7 +200,7 @@ void FadeFlicker::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeFlicker::paintEvent(QPaintEvent * /*event*/)
+void FadeFlicker::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
 
@@ -210,7 +210,7 @@ void FadeFlicker::paintEvent(QPaintEvent * /*event*/)
   clip.addRoundedRect(m_FlickerRect, ROUNDED, ROUNDED);
   painter.setClipPath(clip);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     painter.drawPixmap(m_FlickerRect.x() + qRound((m_FlickerRect.width() - pixmap.width()) * 0.5), m_FlickerRect.y() + qRound((m_FlickerRect.height() - pixmap.height()) * 0.5), pixmap);
@@ -287,7 +287,7 @@ void FadeFlicker::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyFlickerWidget::ToyFlickerWidget(QWidget *parent)
+ToyFlickerWidget::ToyFlickerWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("Flicker between Min and Max\n\nRandomize Timing:\nMin2=Min Timing Scale\nMax2=Max Timing Scale\n\nOSC Trigger:\nNo Arguments = Play\nArgument(0) = Pause\nArgument(1) = Play");
@@ -299,7 +299,7 @@ ToyFlickerWidget::ToyFlickerWidget(QWidget *parent)
   m_Widget = new FadeFlicker(this);
   connect(m_Widget, SIGNAL(valueChanged(float)), this, SLOT(onValueChanged(float)));
 
-  m_BPM = QString::number(static_cast<FadeFlicker *>(m_Widget)->GetBPM());
+  m_BPM = QString::number(static_cast<FadeFlicker*>(m_Widget)->GetBPM());
 
   QPalette pal(m_Widget->palette());
   m_Color = pal.color(QPalette::Button);
@@ -308,23 +308,23 @@ ToyFlickerWidget::ToyFlickerWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetText(const QString &text)
+void ToyFlickerWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeFlicker *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeFlicker*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetImagePath(const QString &imagePath)
+void ToyFlickerWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeFlicker *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeFlicker*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetColor(const QColor &color)
+void ToyFlickerWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -334,7 +334,7 @@ void ToyFlickerWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetTextColor(const QColor &textColor)
+void ToyFlickerWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -344,7 +344,7 @@ void ToyFlickerWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetMin2(const QString &n)
+void ToyFlickerWidget::SetMin2(const QString& n)
 {
   ToyWidget::SetMin2(n);
   UpdateTimeScaleRange();
@@ -352,7 +352,7 @@ void ToyFlickerWidget::SetMin2(const QString &n)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetMax2(const QString &n)
+void ToyFlickerWidget::SetMax2(const QString& n)
 {
   ToyWidget::SetMax2(n);
   UpdateTimeScaleRange();
@@ -380,27 +380,27 @@ void ToyFlickerWidget::UpdateTimeScaleRange()
     maxValue = m_Max2.toFloat();
   }
 
-  static_cast<FadeFlicker *>(m_Widget)->SetTimeScaleRange(minValue, maxValue);
+  static_cast<FadeFlicker*>(m_Widget)->SetTimeScaleRange(minValue, maxValue);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetBPM(const QString &bpm)
+void ToyFlickerWidget::SetBPM(const QString& bpm)
 {
   ToyWidget::SetBPM(bpm);
-  static_cast<FadeFlicker *>(m_Widget)->SetBPM(m_BPM.toFloat());
+  static_cast<FadeFlicker*>(m_Widget)->SetBPM(m_BPM.toFloat());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::SetLabel(const QString &label)
+void ToyFlickerWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeFlicker *>(m_Widget)->SetLabel(label);
+  static_cast<FadeFlicker*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyFlickerWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
@@ -412,7 +412,7 @@ void ToyFlickerWidget::Recv(const QString &path, const OSCArgument *args, size_t
         paused = false;
     }
 
-    static_cast<FadeFlicker *>(m_Widget)->SetPaused(paused);
+    static_cast<FadeFlicker*>(m_Widget)->SetPaused(paused);
   }
   else
   {
@@ -431,7 +431,7 @@ void ToyFlickerWidget::Recv(const QString &path, const OSCArgument *args, size_t
 
 void ToyFlickerWidget::Update(unsigned int ms)
 {
-  static_cast<FadeFlicker *>(m_Widget)->Update(ms);
+  static_cast<FadeFlicker*>(m_Widget)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -443,7 +443,7 @@ void ToyFlickerWidget::onValueChanged(float value)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyFlickerGrid::ToyFlickerGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyFlickerGrid::ToyFlickerGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_FLICKER_GRID, pClient, parent, flags)
 {
   m_Timer = new QTimer(this);
@@ -463,10 +463,10 @@ ToyFlickerGrid::ToyFlickerGrid(Client *pClient, QWidget *parent, Qt::WindowFlags
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyFlickerGrid::CreateWidget()
+ToyWidget* ToyFlickerGrid::CreateWidget()
 {
-  ToyFlickerWidget *w = new ToyFlickerWidget(this);
-  connect(w, SIGNAL(valueChanged(ToyFlickerWidget *, float)), this, SLOT(onValueChanged(ToyFlickerWidget *, float)));
+  ToyFlickerWidget* w = new ToyFlickerWidget(this);
+  connect(w, SIGNAL(valueChanged(ToyFlickerWidget*, float)), this, SLOT(onValueChanged(ToyFlickerWidget*, float)));
   return w;
 }
 
@@ -534,7 +534,7 @@ void ToyFlickerGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerGrid::AutoSize(const QSize &widgetSize)
+void ToyFlickerGrid::AutoSize(const QSize& widgetSize)
 {
   QSize autoSize(m_GridSize.width() * widgetSize.width() + MARGIN2, m_GridSize.height() * widgetSize.height() + MARGIN2);
 
@@ -552,7 +552,7 @@ void ToyFlickerGrid::AutoSize(const QSize &widgetSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyFlickerGrid::onValueChanged(ToyFlickerWidget *flicker, float value)
+void ToyFlickerGrid::onValueChanged(ToyFlickerWidget* flicker, float value)
 {
   if (m_pClient && flicker && !flicker->GetPath().isEmpty())
   {
@@ -579,7 +579,7 @@ void ToyFlickerGrid::onValueChanged(ToyFlickerWidget *flicker, float value)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }
@@ -591,7 +591,7 @@ void ToyFlickerGrid::onTimeout()
 {
   unsigned int ms = m_ElapsedTimer.Restart();
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyFlickerWidget *>(*i)->Update(ms);
+    static_cast<ToyFlickerWidget*>(*i)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -599,7 +599,7 @@ void ToyFlickerGrid::onTimeout()
 void ToyFlickerGrid::onPlayClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyFlickerWidget *>(*i)->GetFlicker().SetPaused(false);
+    static_cast<ToyFlickerWidget*>(*i)->GetFlicker().SetPaused(false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -607,7 +607,7 @@ void ToyFlickerGrid::onPlayClicked(bool /*checked*/)
 void ToyFlickerGrid::onPauseClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyFlickerWidget *>(*i)->GetFlicker().SetPaused(true);
+    static_cast<ToyFlickerWidget*>(*i)->GetFlicker().SetPaused(true);
 }
 
 ////////////////////////////////////////////////////////////////////////////////

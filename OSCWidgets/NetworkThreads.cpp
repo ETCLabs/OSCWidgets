@@ -31,14 +31,14 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-OSCHandler::OSCHandler(Client &client)
+OSCHandler::OSCHandler(Client& client)
   : m_pClient(&client)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool OSCHandler::ProcessPacket(OSCParserClient &client, char *buf, size_t size)
+bool OSCHandler::ProcessPacket(OSCParserClient& client, char* buf, size_t size)
 {
   m_pClient->OSCHandlerClient_Recv(client, buf, size);
   return true;
@@ -61,7 +61,7 @@ EosUdpOutThread::~EosUdpOutThread()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpOutThread::Start(const QString &ip, unsigned short port)
+void EosUdpOutThread::Start(const QString& ip, unsigned short port)
 {
   Stop();
 
@@ -86,7 +86,7 @@ void EosUdpOutThread::Stop()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool EosUdpOutThread::Send(sPacket &packet)
+bool EosUdpOutThread::Send(sPacket& packet)
 {
   if (packet.data && packet.size != 0)
   {
@@ -100,7 +100,7 @@ bool EosUdpOutThread::Send(sPacket &packet)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpOutThread::Flush(EosLog::LOG_Q &logQ, NETEVENT_Q &netEventQ)
+void EosUdpOutThread::Flush(EosLog::LOG_Q& logQ, NETEVENT_Q& netEventQ)
 {
   m_Mutex.lock();
   m_Log.Flush(logQ);
@@ -124,7 +124,7 @@ void EosUdpOutThread::run()
   // outer loop for auto-reconnect
   while (m_Run)
   {
-    EosUdpOut *udpOut = EosUdpOut::Create();
+    EosUdpOut* udpOut = EosUdpOut::Create();
     if (udpOut->Initialize(m_PrivateLog, m_Ip.toUtf8().constData(), m_Port))
     {
       m_Mutex.lock();
@@ -181,7 +181,7 @@ void EosUdpOutThread::run()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpOutThread::OSCParserClient_Log(const std::string &message)
+void EosUdpOutThread::OSCParserClient_Log(const std::string& message)
 {
   m_LogMsg = (m_Prefix + message);
   m_PrivateLog.Add(EosLog::LOG_MSG_TYPE_SEND, m_LogMsg);
@@ -215,7 +215,7 @@ EosUdpInThread::~EosUdpInThread()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpInThread::Start(const QString &ip, unsigned short port)
+void EosUdpInThread::Start(const QString& ip, unsigned short port)
 {
   Stop();
 
@@ -239,7 +239,7 @@ void EosUdpInThread::Stop()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpInThread::Flush(EosLog::LOG_Q &logQ, PACKET_Q &recvQ)
+void EosUdpInThread::Flush(EosLog::LOG_Q& logQ, PACKET_Q& recvQ)
 {
   recvQ.clear();
 
@@ -263,7 +263,7 @@ void EosUdpInThread::run()
   // outer loop for auto-reconnect
   while (m_Run)
   {
-    EosUdpIn *udpIn = EosUdpIn::Create();
+    EosUdpIn* udpIn = EosUdpIn::Create();
     if (udpIn->Initialize(m_PrivateLog, m_Ip.toUtf8().constData(), m_Port))
     {
       sockaddr_in addr;
@@ -271,7 +271,7 @@ void EosUdpInThread::run()
       OSCParser parser;
       parser.SetRoot(new OSCHandler(*this));
 
-      char *scratch = 0;
+      char* scratch = 0;
       size_t scratchSize = 0;
 
       // run
@@ -279,10 +279,10 @@ void EosUdpInThread::run()
       {
         int len = 0;
         int addrSize = static_cast<int>(sizeof(addr));
-        const char *data = udpIn->RecvPacket(m_PrivateLog, 100, 0, len, &addr, &addrSize);
+        const char* data = udpIn->RecvPacket(m_PrivateLog, 100, 0, len, &addr, &addrSize);
         if (data && len > 0)
         {
-          QHostAddress host(reinterpret_cast<const sockaddr *>(&addr));
+          QHostAddress host(reinterpret_cast<const sockaddr*>(&addr));
           m_Prefix = QString("IN  [%1:%2] ").arg(host.toString()).arg(m_Port).toUtf8().constData();
           parser.PrintPacket(*this, data, static_cast<size_t>(len));
 
@@ -343,7 +343,7 @@ void EosUdpInThread::UpdateLog()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpInThread::OSCParserClient_Log(const std::string &message)
+void EosUdpInThread::OSCParserClient_Log(const std::string& message)
 {
   m_LogMsg = (m_Prefix + message);
   m_PrivateLog.Add(EosLog::LOG_MSG_TYPE_RECV, m_LogMsg);
@@ -351,7 +351,7 @@ void EosUdpInThread::OSCParserClient_Log(const std::string &message)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosUdpInThread::OSCHandlerClient_Recv(OSCParserClient & /*client*/, char *buf, size_t size)
+void EosUdpInThread::OSCHandlerClient_Recv(OSCParserClient& /*client*/, char* buf, size_t size)
 {
   if (buf != 0 && size != 0)
   {
@@ -384,7 +384,7 @@ EosTcpClientThread::~EosTcpClientThread()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosTcpClientThread::Start(const QString &ip, unsigned short port, OSCStream::EnumFrameMode frameMode)
+void EosTcpClientThread::Start(const QString& ip, unsigned short port, OSCStream::EnumFrameMode frameMode)
 {
   Stop();
 
@@ -414,7 +414,7 @@ void EosTcpClientThread::Stop()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool EosTcpClientThread::Send(sPacket &packet)
+bool EosTcpClientThread::Send(sPacket& packet)
 {
   if (packet.data && packet.size != 0)
   {
@@ -428,7 +428,7 @@ bool EosTcpClientThread::Send(sPacket &packet)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosTcpClientThread::Flush(EosLog::LOG_Q &logQ, PACKET_Q &recvQ, NETEVENT_Q &netEventQ)
+void EosTcpClientThread::Flush(EosLog::LOG_Q& logQ, PACKET_Q& recvQ, NETEVENT_Q& netEventQ)
 {
   recvQ.clear();
 
@@ -453,7 +453,7 @@ void EosTcpClientThread::run()
   // outer loop for auto-reconnect
   while (m_Run)
   {
-    EosTcp *tcp = EosTcp::Create();
+    EosTcp* tcp = EosTcp::Create();
 
     if (tcp->Initialize(m_PrivateLog, m_Ip.toUtf8().constData(), m_Port))
     {
@@ -492,7 +492,7 @@ void EosTcpClientThread::run()
         do
         {
           size_t len = 0;
-          const char *data = tcp->Recv(m_PrivateLog, 100, len);
+          const char* data = tcp->Recv(m_PrivateLog, 100, len);
 
           oscStream.Add(data, len);
 
@@ -579,7 +579,7 @@ void EosTcpClientThread::UpdateLog()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosTcpClientThread::OSCParserClient_Log(const std::string &message)
+void EosTcpClientThread::OSCParserClient_Log(const std::string& message)
 {
   m_LogMsg = (m_Prefix + message);
   m_PrivateLog.Add(m_LogMsgType, m_LogMsg);
@@ -587,7 +587,7 @@ void EosTcpClientThread::OSCParserClient_Log(const std::string &message)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EosTcpClientThread::OSCHandlerClient_Recv(OSCParserClient & /*client*/, char *buf, size_t size)
+void EosTcpClientThread::OSCHandlerClient_Recv(OSCParserClient& /*client*/, char* buf, size_t size)
 {
   if (buf != 0 && size != 0)
   {

@@ -30,7 +30,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toys::Toys(Toy::Client *pClient, QWidget *pParent)
+Toys::Toys(Toy::Client* pClient, QWidget* pParent)
   : m_pClient(pClient)
   , m_pParent(pParent)
   , m_FramesEnabled(true)
@@ -51,9 +51,9 @@ void Toys::Clear()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *Toys::AddToy(Toy::EnumToyType type)
+Toy* Toys::AddToy(Toy::EnumToyType type)
 {
-  Toy *toy = Toy::Create(type, m_pClient, /*parent*/ 0, GetWindowFlags());
+  Toy* toy = Toy::Create(type, m_pClient, /*parent*/ 0, GetWindowFlags());
   if (toy)
   {
     QSize gridSize;
@@ -61,7 +61,7 @@ Toy *Toys::AddToy(Toy::EnumToyType type)
     toy->SetGridSize(gridSize);
 
     connect(toy, SIGNAL(recvWidgetsChanged()), this, SLOT(onRecvWidgetsChanged()));
-    connect(toy, SIGNAL(closing(Toy *)), this, SLOT(onToyClosing(Toy *)));
+    connect(toy, SIGNAL(closing(Toy*)), this, SLOT(onToyClosing(Toy*)));
     connect(toy, SIGNAL(changed()), this, SLOT(onToyChanged()));
     connect(toy, SIGNAL(toggleMainWindow()), this, SLOT(onToyToggledMainWindow()));
     if (m_Opacity != 100)
@@ -132,7 +132,7 @@ void Toys::UpdateWindowFlags()
 {
   for (TOY_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
   {
-    Toy *toy = *i;
+    Toy* toy = *i;
     QPoint pos(toy->frameGeometry().topLeft());
     Qt::WindowStates ws = toy->windowState();
     bool wasVisible = toy->isVisible();
@@ -187,7 +187,7 @@ void Toys::ClearLabels()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toys::Recv(char *data, size_t len)
+void Toys::Recv(char* data, size_t len)
 {
   if (data && len != 0 && (!m_RecvWidgets.empty() || !m_WildcardRecvWidgets.empty()))
   {
@@ -206,11 +206,11 @@ void Toys::Recv(char *data, size_t len)
     if (!recvPath.isEmpty())
     {
       size_t argCount = 0xffffffff;
-      OSCArgument *args = OSCArgument::GetArgs(data, len, argCount);
+      OSCArgument* args = OSCArgument::GetArgs(data, len, argCount);
 
       for (Toy::RECV_WIDGETS_RANGE range = m_RecvWidgets.equal_range(recvPath); range.first != range.second; range.first++)
       {
-        ToyWidget *w = range.first->second;
+        ToyWidget* w = range.first->second;
         w->Recv(recvPath, args, argCount);
       }
 
@@ -273,10 +273,10 @@ void Toys::BuildRecvWidgetsTable()
 
   for (Toy::RECV_WIDGETS::iterator i = m_RecvWidgets.begin(); i != m_RecvWidgets.end();)
   {
-    const QString &path = i->first;
+    const QString& path = i->first;
     if (path.contains('*'))
     {
-      ToyWidget *toy = i->second;
+      ToyWidget* toy = i->second;
       m_WildcardRecvWidgets.insert(Toy::RECV_WIDGETS_PAIR(path, toy));
       m_RecvWidgets.erase(i++);
     }
@@ -287,7 +287,7 @@ void Toys::BuildRecvWidgetsTable()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool Toys::Save(EosLog &log, const QString &path, QStringList &lines)
+bool Toys::Save(EosLog& log, const QString& path, QStringList& lines)
 {
   for (TOY_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
     (*i)->Save(log, path, lines);
@@ -297,7 +297,7 @@ bool Toys::Save(EosLog &log, const QString &path, QStringList &lines)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool Toys::Load(EosLog &log, const QString &path, QStringList &lines, int &index)
+bool Toys::Load(EosLog& log, const QString& path, QStringList& lines, int& index)
 {
   Clear();
 
@@ -314,7 +314,7 @@ bool Toys::Load(EosLog &log, const QString &path, QStringList &lines, int &index
       int n = items[0].toInt(&ok);
       if (ok && n >= 0 && n < Toy::TOY_COUNT)
       {
-        Toy *toy = AddToy(static_cast<Toy::EnumToyType>(n));
+        Toy* toy = AddToy(static_cast<Toy::EnumToyType>(n));
         if (toy)
           toy->Load(log, path, lines, index);
         else
@@ -340,7 +340,7 @@ void Toys::ActivateToy(size_t index)
 {
   if (index < m_List.size())
   {
-    Toy *toy = m_List[index];
+    Toy* toy = m_List[index];
 
     Qt::WindowStates ws = toy->windowState();
 
@@ -400,7 +400,7 @@ void Toys::DeleteToy(size_t index)
 {
   if (index < m_List.size())
   {
-    Toy *toy = m_List[index];
+    Toy* toy = m_List[index];
 
     m_List.erase(m_List.begin() + index);
 
@@ -446,7 +446,7 @@ void Toys::onRecvWidgetsChanged()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toys::onToyClosing(Toy *toy)
+void Toys::onToyClosing(Toy* toy)
 {
   for (size_t i = 0; i < m_List.size(); i++)
   {

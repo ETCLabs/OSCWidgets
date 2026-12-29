@@ -38,10 +38,10 @@ public:
   LogFile();
   virtual ~LogFile();
 
-  virtual void Initialize(const QString &path, int fileDepth);
+  virtual void Initialize(const QString& path, int fileDepth);
   virtual void Shutdown();
-  virtual void Log(EosLog::LOG_Q &logQ);
-  virtual const QString &GetPath() const { return m_Path; }
+  virtual void Log(EosLog::LOG_Q& logQ);
+  virtual const QString& GetPath() const { return m_Path; }
 
 protected:
   bool m_Run;

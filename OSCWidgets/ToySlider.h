@@ -33,10 +33,10 @@ class FadeSlider : public FadeButton
   Q_OBJECT
 
 public:
-  FadeSlider(QWidget *parent);
+  FadeSlider(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetLabel(const QString &label);
+  virtual void SetText(const QString& text);
+  virtual void SetLabel(const QString& label);
   virtual void SetPercent(float percent);
   virtual void RecvPercent(float percent);
   virtual void TriggerPercent(float percent);
@@ -54,7 +54,7 @@ protected:
   {
     bool pending;
     float percent;
-    QTimer *timer;
+    QTimer* timer;
   };
 
   float m_Percent;
@@ -68,12 +68,12 @@ protected:
   virtual void SetPercentPrivate(float percent, bool user);
   virtual int PercentToPos(float percent);
   virtual float PosToPercent(int pos);
-  virtual void resizeEvent(QResizeEvent *event);
-  virtual void mousePressEvent(QMouseEvent *event);
-  virtual void mouseMoveEvent(QMouseEvent *event);
-  virtual void mouseReleaseEvent(QMouseEvent *event);
-  virtual void wheelEvent(QWheelEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void resizeEvent(QResizeEvent* event);
+  virtual void mousePressEvent(QMouseEvent* event);
+  virtual void mouseMoveEvent(QMouseEvent* event);
+  virtual void mouseReleaseEvent(QMouseEvent* event);
+  virtual void wheelEvent(QWheelEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -83,20 +83,20 @@ class ToySliderWidget : public ToyWidget
   Q_OBJECT
 
 public:
-  ToySliderWidget(QWidget *parent);
+  ToySliderWidget(QWidget* parent);
 
   virtual float GetPercent() const;
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetTextColor(const QColor &textColor);
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetTextColor(const QColor& textColor);
   virtual bool HasFeedbackPath() const { return true; }
   virtual bool HasTriggerPath() const { return true; }
-  virtual void SetLabel(const QString &label);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
+  virtual void SetLabel(const QString& label);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
 
 signals:
-  void percentChanged(ToySliderWidget *);
+  void percentChanged(ToySliderWidget*);
 
 private slots:
   void onPercentChanged(float percent);
@@ -109,15 +109,15 @@ class ToySliderGrid : public ToyGrid
   Q_OBJECT
 
 public:
-  ToySliderGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToySliderGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
-  virtual void GetDefaultGridSize(QSize &gridSize) const { gridSize = QSize(5, 1); }
+  virtual void GetDefaultGridSize(QSize& gridSize) const { gridSize = QSize(5, 1); }
 
 private slots:
-  void onPercentChanged(ToySliderWidget *);
+  void onPercentChanged(ToySliderWidget*);
 
 protected:
-  virtual ToyWidget *CreateWidget();
+  virtual ToyWidget* CreateWidget();
   virtual QSize GetDefaultWidgetSize() const { return QSize(60, 250); }
 };
 

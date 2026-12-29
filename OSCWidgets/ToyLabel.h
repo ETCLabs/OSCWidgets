@@ -35,10 +35,10 @@
 class FadeLabel : public FadeButton_NoTouch
 {
 public:
-  FadeLabel(QWidget *parent);
+  FadeLabel(QWidget* parent);
 
 protected:
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -46,16 +46,16 @@ protected:
 class ToyLabelWidget : public ToyWidget
 {
 public:
-  ToyLabelWidget(Toy::Client *pClient, QWidget *parent);
+  ToyLabelWidget(Toy::Client* pClient, QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetColor2(const QColor &color2);
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetColor2(const QColor& color2);
   virtual bool HasColor2() const { return true; }
-  virtual void SetTextColor(const QColor &textColor);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
-  virtual void SetLabel(const QString &label);
+  virtual void SetTextColor(const QColor& textColor);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
+  virtual void SetLabel(const QString& label);
   virtual void ClearLabel();
   virtual bool HasPath() const { return false; }
   virtual bool HasMinMax() const { return false; }
@@ -69,7 +69,7 @@ protected:
     IMAGE_PATH_INDEX_FROM_TRIGGER = 1
   };
 
-  Toy::Client *m_pClient;
+  Toy::Client* m_pClient;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -77,12 +77,12 @@ protected:
 class ToyLabelGrid : public ToyGrid
 {
 public:
-  ToyLabelGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyLabelGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
 protected:
-  virtual ToyWidget *CreateWidget();
+  virtual ToyWidget* CreateWidget();
   virtual QSize GetDefaultWidgetSize() const { return QSize(200, 40); }
-  virtual void ApplyDefaultSettings(ToyWidget *widget, size_t index);
+  virtual void ApplyDefaultSettings(ToyWidget* widget, size_t index);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

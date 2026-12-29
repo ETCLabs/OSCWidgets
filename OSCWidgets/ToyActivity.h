@@ -51,18 +51,18 @@ public:
     {
     }
 
-    bool operator==(const sFadeTiming &other) const;
-    bool operator!=(const sFadeTiming &other) const { return !((*this) == other); }
+    bool operator==(const sFadeTiming& other) const;
+    bool operator!=(const sFadeTiming& other) const { return !((*this) == other); }
 
     unsigned int in;
     unsigned int hold;
     unsigned int out;
   };
 
-  FadeActivity(QWidget *parent);
+  FadeActivity(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetFadeTiming(const sFadeTiming &fadeTiming);
+  virtual void SetText(const QString& text);
+  virtual void SetFadeTiming(const sFadeTiming& fadeTiming);
   virtual void SetOn(bool b);
 
 private slots:
@@ -77,7 +77,7 @@ protected:
     FADE_OUT
   };
 
-  QTimer *m_ActivityTimer;
+  QTimer* m_ActivityTimer;
   EosTimer m_ActivityEosTimer;
   sFadeTiming m_FadeTiming;
   EnumFadeState m_FadeState;
@@ -86,7 +86,7 @@ protected:
   virtual float GetFadeOpacity() const;
   virtual float GetFadePercent() const;
   virtual void StartActivityTimer();
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -94,16 +94,16 @@ protected:
 class ToyActivityWidget : public ToyWidget
 {
 public:
-  ToyActivityWidget(QWidget *parent);
+  ToyActivityWidget(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetTextColor(const QColor &textColor);
-  virtual void SetMin2(const QString &n);
-  virtual void SetMax2(const QString &n);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
-  virtual void SetLabel(const QString &label);
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetTextColor(const QColor& textColor);
+  virtual void SetMin2(const QString& n);
+  virtual void SetMax2(const QString& n);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
+  virtual void SetLabel(const QString& label);
   virtual bool HasPath() const { return false; }
   virtual bool HasMinMax2() const { return true; }
   virtual bool HasFeedbackPath() const { return true; }
@@ -112,7 +112,7 @@ protected:
   unsigned int m_FadeDuration;
   unsigned int m_HoldDuration;
 
-  virtual void MakeFadeTiming(bool flash, FadeActivity::sFadeTiming &fadeTiming);
+  virtual void MakeFadeTiming(bool flash, FadeActivity::sFadeTiming& fadeTiming);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -120,13 +120,13 @@ protected:
 class ToyActivityGrid : public ToyGrid
 {
 public:
-  ToyActivityGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyActivityGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
-  virtual void GetDefaultGridSize(QSize &gridSize) const { gridSize = QSize(3, 1); }
+  virtual void GetDefaultGridSize(QSize& gridSize) const { gridSize = QSize(3, 1); }
 
 protected:
-  virtual ToyWidget *CreateWidget();
-  virtual void ApplyDefaultSettings(ToyWidget *widget, size_t index);
+  virtual ToyWidget* CreateWidget();
+  virtual void ApplyDefaultSettings(ToyWidget* widget, size_t index);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

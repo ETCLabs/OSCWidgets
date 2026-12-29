@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeSlider::FadeSlider(QWidget *parent)
+FadeSlider::FadeSlider(QWidget* parent)
   : FadeButton(parent)
   , m_TextMargin(0)
   , m_LabelMargin(0)
@@ -39,7 +39,7 @@ FadeSlider::FadeSlider(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::SetText(const QString &text)
+void FadeSlider::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -51,7 +51,7 @@ void FadeSlider::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::SetLabel(const QString &label)
+void FadeSlider::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -155,7 +155,7 @@ void FadeSlider::UpdateMargins()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::resizeEvent(QResizeEvent *event)
+void FadeSlider::resizeEvent(QResizeEvent* event)
 {
   UpdateMargins();
   FadeButton::resizeEvent(event);
@@ -163,7 +163,7 @@ void FadeSlider::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::mousePressEvent(QMouseEvent *event)
+void FadeSlider::mousePressEvent(QMouseEvent* event)
 {
   FadeButton::mousePressEvent(event);
   if (event->button() != Qt::RightButton)
@@ -176,7 +176,7 @@ void FadeSlider::mousePressEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::mouseMoveEvent(QMouseEvent *event)
+void FadeSlider::mouseMoveEvent(QMouseEvent* event)
 {
   FadeButton::mouseMoveEvent(event);
   if (m_MouseDown)
@@ -185,7 +185,7 @@ void FadeSlider::mouseMoveEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::mouseReleaseEvent(QMouseEvent *event)
+void FadeSlider::mouseReleaseEvent(QMouseEvent* event)
 {
   FadeButton::mouseReleaseEvent(event);
 
@@ -200,7 +200,7 @@ void FadeSlider::mouseReleaseEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::wheelEvent(QWheelEvent *event)
+void FadeSlider::wheelEvent(QWheelEvent* event)
 {
   int degrees = event->angleDelta().y() / 8;
   int steps = degrees / 15;
@@ -210,7 +210,7 @@ void FadeSlider::wheelEvent(QWheelEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSlider::paintEvent(QPaintEvent * /*event*/)
+void FadeSlider::paintEvent(QPaintEvent* /*event*/)
 {
   QRectF r(rect());
   r.adjust(1 + HALF_BORDER, 1 + HALF_BORDER + m_TextMargin, -1 - HALF_BORDER, -1 - HALF_BORDER - m_LabelMargin);
@@ -236,7 +236,7 @@ void FadeSlider::paintEvent(QPaintEvent * /*event*/)
   clip.addRoundedRect(r, ROUNDED, ROUNDED);
   painter.setClipPath(clip);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     painter.drawPixmap(r.x() + qRound((r.width() - pixmap.width()) * 0.5), r.y() + qRound((r.height() - pixmap.height()) * 0.5), pixmap);
@@ -326,7 +326,7 @@ void FadeSlider::onRecvTimeout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToySliderWidget::ToySliderWidget(QWidget *parent)
+ToySliderWidget::ToySliderWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("Min = Fader Bottom\nMax = Fader Top\n\nOSC Trigger:\nArgument = Fader Position");
@@ -343,28 +343,28 @@ ToySliderWidget::ToySliderWidget(QWidget *parent)
 
 float ToySliderWidget::GetPercent() const
 {
-  return static_cast<FadeSlider *>(m_Widget)->GetPercent();
+  return static_cast<FadeSlider*>(m_Widget)->GetPercent();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::SetText(const QString &text)
+void ToySliderWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeSlider *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeSlider*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::SetImagePath(const QString &imagePath)
+void ToySliderWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeSlider *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeSlider*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::SetColor(const QColor &color)
+void ToySliderWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -374,7 +374,7 @@ void ToySliderWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::SetTextColor(const QColor &textColor)
+void ToySliderWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -384,14 +384,14 @@ void ToySliderWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::SetLabel(const QString &label)
+void ToySliderWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeSlider *>(m_Widget)->SetLabel(label);
+  static_cast<FadeSlider*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToySliderWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (args && count > 0)
   {
@@ -399,7 +399,7 @@ void ToySliderWidget::Recv(const QString &path, const OSCArgument *args, size_t 
     bool isTrigger = (!isFeedback && path == m_TriggerPath);
     if (isFeedback || isTrigger)
     {
-      FadeSlider *slider = static_cast<FadeSlider *>(m_Widget);
+      FadeSlider* slider = static_cast<FadeSlider*>(m_Widget);
 
       float value = 0;
       if (!args[0].GetFloat(value))
@@ -439,23 +439,23 @@ void ToySliderWidget::onPercentChanged(float /*percent*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToySliderGrid::ToySliderGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToySliderGrid::ToySliderGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_SLIDER_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToySliderGrid::CreateWidget()
+ToyWidget* ToySliderGrid::CreateWidget()
 {
-  ToySliderWidget *w = new ToySliderWidget(this);
-  connect(w, SIGNAL(percentChanged(ToySliderWidget *)), this, SLOT(onPercentChanged(ToySliderWidget *)));
+  ToySliderWidget* w = new ToySliderWidget(this);
+  connect(w, SIGNAL(percentChanged(ToySliderWidget*)), this, SLOT(onPercentChanged(ToySliderWidget*)));
   return w;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySliderGrid::onPercentChanged(ToySliderWidget *slider)
+void ToySliderGrid::onPercentChanged(ToySliderWidget* slider)
 {
   if (m_pClient && slider && !slider->GetPath().isEmpty())
   {
@@ -473,7 +473,7 @@ void ToySliderGrid::onPercentChanged(ToySliderWidget *slider)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }

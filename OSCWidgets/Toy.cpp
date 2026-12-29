@@ -55,7 +55,7 @@ unsigned int Toy::sm_FlickerRefreshRateMS = 0;
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy::Toy(EnumToyType type, Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+Toy::Toy(EnumToyType type, Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : QWidget(parent, flags)
   , m_Type(type)
   , m_pClient(pClient)
@@ -75,7 +75,7 @@ Toy::~Toy() {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *Toy::Create(EnumToyType type, Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+Toy* Toy::Create(EnumToyType type, Client* pClient, QWidget* parent, Qt::WindowFlags flags)
 {
   switch (type)
   {
@@ -98,7 +98,7 @@ Toy *Toy::Create(EnumToyType type, Client *pClient, QWidget *parent, Qt::WindowF
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::GetName(EnumToyType type, QString &name)
+void Toy::GetName(EnumToyType type, QString& name)
 {
   switch (type)
   {
@@ -120,7 +120,7 @@ void Toy::GetName(EnumToyType type, QString &name)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::GetDefaultPathName(EnumToyType type, QString &name)
+void Toy::GetDefaultPathName(EnumToyType type, QString& name)
 {
   switch (type)
   {
@@ -142,12 +142,12 @@ void Toy::GetDefaultPathName(EnumToyType type, QString &name)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::SetDefaultWindowIcon(QWidget &w)
+void Toy::SetDefaultWindowIcon(QWidget& w)
 {
   // NOTE: looks cleaner without window icons on Mac
 
 #ifdef WIN32
-  static QIcon *sIcon = 0;
+  static QIcon* sIcon = 0;
   if (!sIcon)
   {
     sIcon = new QIcon();
@@ -179,14 +179,14 @@ void Toy::SnapToEdges()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::SnapToScreen(QWidget &w, int threshold)
+void Toy::SnapToScreen(QWidget& w, int threshold)
 {
   Qt::WindowStates ws = w.windowState();
   if (!ws.testFlag(Qt::WindowMinimized) && !ws.testFlag(Qt::WindowMaximized))
   {
     QRect fr(w.frameGeometry());
     QSize frameSize(fr.size() - w.size());
-    QScreen *screen = qApp->screenAt(fr.center());
+    QScreen* screen = qApp->screenAt(fr.center());
     if (screen)
     {
       QRect dr(screen->availableGeometry());
@@ -223,10 +223,10 @@ void Toy::SnapToScreen(QWidget &w, int threshold)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::ClipToScreen(QWidget &w)
+void Toy::ClipToScreen(QWidget& w)
 {
   QRect fr(w.frameGeometry());
-  QScreen *screen = qApp->screenAt(fr.center());
+  QScreen* screen = qApp->screenAt(fr.center());
   if (screen)
   {
     QRect dr(screen->availableGeometry());
@@ -249,7 +249,7 @@ void Toy::ClipToScreen(QWidget &w)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::ResourceRelativePathToAbsolute(EosLog *log, const QString &filePath, QString &resourcePath)
+void Toy::ResourceRelativePathToAbsolute(EosLog* log, const QString& filePath, QString& resourcePath)
 {
   if (!resourcePath.isEmpty())
   {
@@ -278,7 +278,7 @@ void Toy::ResourceRelativePathToAbsolute(EosLog *log, const QString &filePath, Q
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Toy::ResourceAbsolutePathToRelative(EosLog *log, const QString &filePath, QString &resourcePath)
+void Toy::ResourceAbsolutePathToRelative(EosLog* log, const QString& filePath, QString& resourcePath)
 {
   if (!resourcePath.isEmpty())
   {

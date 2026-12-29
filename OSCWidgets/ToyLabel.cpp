@@ -25,14 +25,14 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeLabel::FadeLabel(QWidget *parent)
+FadeLabel::FadeLabel(QWidget* parent)
   : FadeButton_NoTouch(parent)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeLabel::paintEvent(QPaintEvent * /*event*/)
+void FadeLabel::paintEvent(QPaintEvent* /*event*/)
 {
   QRectF r(rect());
   r.adjust(1, 1, -1, -1);
@@ -48,7 +48,7 @@ void FadeLabel::paintEvent(QPaintEvent * /*event*/)
   painter.setBrush(palette().color(QPalette::Window));
   RenderBackground(painter, r);
 
-  sImage &img = m_Images[m_ImageIndex];
+  sImage& img = m_Images[m_ImageIndex];
   if (!img.pixmap.isNull())
   {
     painter.drawPixmap(r.x() + qRound((r.width() - img.pixmap.width()) * 0.5), r.y() + qRound((r.height() - img.pixmap.height()) * 0.5), img.pixmap);
@@ -91,7 +91,7 @@ void FadeLabel::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyLabelWidget::ToyLabelWidget(Toy::Client *pClient, QWidget *parent)
+ToyLabelWidget::ToyLabelWidget(Toy::Client* pClient, QWidget* parent)
   : ToyWidget(parent)
   , m_pClient(pClient)
 {
@@ -110,23 +110,23 @@ ToyLabelWidget::ToyLabelWidget(Toy::Client *pClient, QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetText(const QString &text)
+void ToyLabelWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeLabel *>(m_Widget)->setText(m_Text);
+  static_cast<FadeLabel*>(m_Widget)->setText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetImagePath(const QString &imagePath)
+void ToyLabelWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeLabel *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeLabel*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetColor(const QColor &color)
+void ToyLabelWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
 
@@ -137,7 +137,7 @@ void ToyLabelWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetColor2(const QColor &color2)
+void ToyLabelWidget::SetColor2(const QColor& color2)
 {
   ToyWidget::SetColor2(color2);
 
@@ -148,7 +148,7 @@ void ToyLabelWidget::SetColor2(const QColor &color2)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetTextColor(const QColor &textColor)
+void ToyLabelWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
 
@@ -159,9 +159,9 @@ void ToyLabelWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::SetLabel(const QString &label)
+void ToyLabelWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeLabel *>(m_Widget)->SetLabel(label);
+  static_cast<FadeLabel*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -169,12 +169,12 @@ void ToyLabelWidget::SetLabel(const QString &label)
 void ToyLabelWidget::ClearLabel()
 {
   ToyWidget::ClearLabel();
-  static_cast<FadeLabel *>(m_Widget)->SetImageIndex(IMAGE_PATH_INDEX_DEFAULT);
+  static_cast<FadeLabel*>(m_Widget)->SetImageIndex(IMAGE_PATH_INDEX_DEFAULT);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyLabelWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   QString str;
   if (args && count > 0)
@@ -186,7 +186,7 @@ void ToyLabelWidget::Recv(const QString &path, const OSCArgument *args, size_t c
 
   if (path == m_TriggerPath)
   {
-    FadeLabel *label = static_cast<FadeLabel *>(m_Widget);
+    FadeLabel* label = static_cast<FadeLabel*>(m_Widget);
     if (m_pClient)
       m_pClient->ToyClient_ResourceRelativePathToAbsolute(str);
     label->SetImagePath(IMAGE_PATH_INDEX_FROM_TRIGGER, str);
@@ -198,21 +198,21 @@ void ToyLabelWidget::Recv(const QString &path, const OSCArgument *args, size_t c
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyLabelGrid::ToyLabelGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyLabelGrid::ToyLabelGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_LABEL_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyLabelGrid::CreateWidget()
+ToyWidget* ToyLabelGrid::CreateWidget()
 {
   return (new ToyLabelWidget(m_pClient, this));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyLabelGrid::ApplyDefaultSettings(ToyWidget *widget, size_t index)
+void ToyLabelGrid::ApplyDefaultSettings(ToyWidget* widget, size_t index)
 {
   widget->SetText(tr("Label"));
 

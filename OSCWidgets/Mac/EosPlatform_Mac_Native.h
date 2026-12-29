@@ -26,9 +26,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-@interface EosPlatform_Mac_Native
-	: NSObject
-{
+@interface EosPlatform_Mac_Native : NSObject {
 }
 
 + (id)CreatePlatform:(std::string&)error;

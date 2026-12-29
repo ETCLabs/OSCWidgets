@@ -23,7 +23,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-GridSizeButton::GridSizeButton(int col, int row, QWidget *parent)
+GridSizeButton::GridSizeButton(int col, int row, QWidget* parent)
   : FadeButton_NoTouch(parent)
   , m_Col(col)
   , m_Row(row)
@@ -34,7 +34,7 @@ GridSizeButton::GridSizeButton(int col, int row, QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool GridSizeButton::event(QEvent *event)
+bool GridSizeButton::event(QEvent* event)
 {
   if (event)
   {
@@ -57,7 +57,7 @@ void GridSizeButton::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-GridSizeMenu::GridSizeMenu(size_t Id, const QSize &gridSize, const QIcon &icon, const QString &title, QWidget *parent /* =0 */)
+GridSizeMenu::GridSizeMenu(size_t Id, const QSize& gridSize, const QIcon& icon, const QString& title, QWidget* parent /* =0 */)
   : QMenu(title, parent)
   , m_Id(Id)
   , m_GridSize(gridSize)
@@ -72,15 +72,15 @@ GridSizeMenu::GridSizeMenu(size_t Id, const QSize &gridSize, const QIcon &icon, 
   m_Label->setGeometry(0, 0, sizeHint().width(), m_Label->height());
   y += m_Label->height();
 
-  m_Buttons = new GridSizeButton **[gridSize.width()];
+  m_Buttons = new GridSizeButton**[gridSize.width()];
   for (int col = 0; col < gridSize.width(); col++)
-    m_Buttons[col] = new GridSizeButton *[gridSize.height()];
+    m_Buttons[col] = new GridSizeButton*[gridSize.height()];
 
   for (int row = 0; row < gridSize.height(); row++)
   {
     for (int col = 0; col < gridSize.width(); col++)
     {
-      GridSizeButton *button = new GridSizeButton(col, row, this);
+      GridSizeButton* button = new GridSizeButton(col, row, this);
       connect(button, SIGNAL(hoveredGridSize(int, int)), this, SLOT(onHovered(int, int)));
       connect(button, SIGNAL(clickedGridSize(int, int)), this, SLOT(onClicked(int, int)));
       button->setGeometry(col * QUICK_GRID_BUTTON_SIZE, y + row * QUICK_GRID_BUTTON_SIZE, QUICK_GRID_BUTTON_SIZE, QUICK_GRID_BUTTON_SIZE);
@@ -111,7 +111,7 @@ void GridSizeMenu::SetHover(int hoverCol, int hoverRow)
       bool highlight = (col <= hoverCol && row <= hoverRow);
       pal.setColor(QPalette::Button, highlight ? QColor(0, 85, 127) : QColor(60, 60, 60));
 
-      GridSizeButton *button = m_Buttons[col][row];
+      GridSizeButton* button = m_Buttons[col][row];
       button->setPalette(pal);
     }
   }
@@ -143,7 +143,7 @@ void GridSizeMenu::onClicked(int col, int row)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyGrid::ToyGrid(EnumToyType type, Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyGrid::ToyGrid(EnumToyType type, Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : Toy(type, pClient, parent, flags)
   , m_Mode(ToyWidget::MODE_DEFAULT)
   , m_GridSize(0, 0)
@@ -203,7 +203,7 @@ void ToyGrid::UpdateMode()
 
       if (m_EditPanel)
       {
-        QWidget *pParent = parentWidget();
+        QWidget* pParent = parentWidget();
         if (pParent)
           m_EditPanel->move(mapToGlobal(QPoint(width(), 0)));
         else
@@ -220,7 +220,7 @@ void ToyGrid::UpdateMode()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetGridSize(const QSize &gridSize)
+void ToyGrid::SetGridSize(const QSize& gridSize)
 {
   QSize gs(gridSize);
   if (gs.width() < 1)
@@ -248,7 +248,7 @@ void ToyGrid::SetGridSize(const QSize &gridSize)
     // add new
     while (m_List.size() < numWidgets)
     {
-      ToyWidget *widget = CreateWidget();
+      ToyWidget* widget = CreateWidget();
       if (widget)
       {
         m_List.push_back(widget);
@@ -258,7 +258,7 @@ void ToyGrid::SetGridSize(const QSize &gridSize)
         if (!m_Loading)
           widget->show();
 
-        connect(widget, SIGNAL(edit(ToyWidget *)), this, SLOT(onWidgetEdited(ToyWidget *)));
+        connect(widget, SIGNAL(edit(ToyWidget*)), this, SLOT(onWidgetEdited(ToyWidget*)));
       }
       else
         break;
@@ -281,7 +281,7 @@ void ToyGrid::SetGridSize(const QSize &gridSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::AutoSize(const QSize &widgetSize)
+void ToyGrid::AutoSize(const QSize& widgetSize)
 {
   resize(contentsMargins().left() + m_GridSize.width() * widgetSize.width() + contentsMargins().right(),
          contentsMargins().top() + m_GridSize.height() * widgetSize.height() + contentsMargins().bottom());
@@ -289,7 +289,7 @@ void ToyGrid::AutoSize(const QSize &widgetSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::ApplyDefaultSettings(ToyWidget *widget, size_t index)
+void ToyGrid::ApplyDefaultSettings(ToyWidget* widget, size_t index)
 {
   widget->SetText(QString::number(index));
 
@@ -302,7 +302,7 @@ void ToyGrid::ApplyDefaultSettings(ToyWidget *widget, size_t index)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetText(const QString &text)
+void ToyGrid::SetText(const QString& text)
 {
   if (m_Text != text)
   {
@@ -323,7 +323,7 @@ void ToyGrid::UpdateText()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetImagePath(const QString &imagePath)
+void ToyGrid::SetImagePath(const QString& imagePath)
 {
   if (m_ImagePath != imagePath)
   {
@@ -348,7 +348,7 @@ void ToyGrid::UpdateImagePath()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::GetName(QString &name) const
+void ToyGrid::GetName(QString& name) const
 {
   if (m_Text.isEmpty())
     Toy::GetName(m_Type, name);
@@ -358,7 +358,7 @@ void ToyGrid::GetName(QString &name) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetColor(const QColor &color)
+void ToyGrid::SetColor(const QColor& color)
 {
   if (m_Color != color)
   {
@@ -379,11 +379,11 @@ void ToyGrid::UpdateColor()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetColor2(const QColor & /*color2*/) {}
+void ToyGrid::SetColor2(const QColor& /*color2*/) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::SetTextColor(const QColor & /*textColor*/) {}
+void ToyGrid::SetTextColor(const QColor& /*textColor*/) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -394,7 +394,7 @@ void ToyGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::UpdateLayoutForRect(const QRect &r)
+void ToyGrid::UpdateLayoutForRect(const QRect& r)
 {
   if (!m_GridSize.isEmpty())
   {
@@ -420,7 +420,7 @@ void ToyGrid::UpdateLayoutForRect(const QRect &r)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::EditWidget(ToyWidget *widget, bool toggle)
+void ToyGrid::EditWidget(ToyWidget* widget, bool toggle)
 {
   if (!m_EditPanel)
     return;
@@ -429,7 +429,7 @@ void ToyGrid::EditWidget(ToyWidget *widget, bool toggle)
 
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
   {
-    ToyWidget *w = *i;
+    ToyWidget* w = *i;
     if (w == widget)
     {
       w->SetSelected(!toggle || !w->GetSelected());
@@ -615,7 +615,7 @@ void ToyGrid::EditWidget(ToyWidget *widget, bool toggle)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-const ToyWidget *ToyGrid::ToyWidgetAt(const QPoint &pos) const
+const ToyWidget* ToyGrid::ToyWidgetAt(const QPoint& pos) const
 {
   size_t index = ToyWidgetIndexAt(pos);
   return ((index < m_List.size()) ? m_List[index] : 0);
@@ -623,7 +623,7 @@ const ToyWidget *ToyGrid::ToyWidgetAt(const QPoint &pos) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-size_t ToyGrid::ToyWidgetIndexAt(const QPoint &pos) const
+size_t ToyGrid::ToyWidgetIndexAt(const QPoint& pos) const
 {
   for (size_t i = 0; i < m_List.size(); i++)
   {
@@ -636,11 +636,11 @@ size_t ToyGrid::ToyWidgetIndexAt(const QPoint &pos) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::AddRecvWidgets(RECV_WIDGETS &recvWidgets) const
+void ToyGrid::AddRecvWidgets(RECV_WIDGETS& recvWidgets) const
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
   {
-    ToyWidget *w = *i;
+    ToyWidget* w = *i;
     if (!w->GetLabelPath().isEmpty())
       recvWidgets.insert(RECV_WIDGETS_PAIR(w->GetLabelPath(), w));
     if (w->HasFeedbackPath() && !w->GetFeedbackPath().isEmpty())
@@ -652,7 +652,7 @@ void ToyGrid::AddRecvWidgets(RECV_WIDGETS &recvWidgets) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyGrid::Save(EosLog &log, const QString &path, QStringList &lines)
+bool ToyGrid::Save(EosLog& log, const QString& path, QStringList& lines)
 {
   QRect r(frameGeometry().topLeft(), size());
 
@@ -685,7 +685,7 @@ bool ToyGrid::Save(EosLog &log, const QString &path, QStringList &lines)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyGrid::Load(EosLog &log, const QString &path, QStringList &lines, int &index)
+bool ToyGrid::Load(EosLog& log, const QString& path, QStringList& lines, int& index)
 {
   if (index >= 0 && index < lines.size())
   {
@@ -779,14 +779,14 @@ void ToyGrid::ClearLabels()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *ToyGrid::AddToy(EnumToyType /*type*/, const QSize & /*gridSize*/, const QPoint & /*pos*/)
+Toy* ToyGrid::AddToy(EnumToyType /*type*/, const QSize& /*gridSize*/, const QPoint& /*pos*/)
 {
   return 0;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::GetDefaultGridSize(QSize &gridSize) const
+void ToyGrid::GetDefaultGridSize(QSize& gridSize) const
 {
   gridSize = QSize(1, 1);
 }
@@ -816,7 +816,7 @@ void ToyGrid::CloseEditPanel()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyGrid::ConfirmGridResize(QWidget *parent, bool tab, const QSize &beforeSize, const QSize &afterSize)
+bool ToyGrid::ConfirmGridResize(QWidget* parent, bool tab, const QSize& beforeSize, const QSize& afterSize)
 {
   if (beforeSize != afterSize)
   {
@@ -836,7 +836,7 @@ bool ToyGrid::ConfirmGridResize(QWidget *parent, bool tab, const QSize &beforeSi
 
       QMessageBox mb(QMessageBox::NoIcon, tr("OSCWidgets"), text, QMessageBox::NoButton, parent);
       mb.setIconPixmap(QIcon(":/assets/images/IconQuestion.svg").pixmap(48));
-      QPushButton *yesButton = mb.addButton(tr("Yes"), QMessageBox::AcceptRole);
+      QPushButton* yesButton = mb.addButton(tr("Yes"), QMessageBox::AcceptRole);
       mb.addButton(tr("No"), QMessageBox::DestructiveRole);
       mb.addButton(tr("Cancel"), QMessageBox::RejectRole);
 
@@ -857,7 +857,7 @@ bool ToyGrid::ConfirmGridResize(QWidget *parent, bool tab, const QSize &beforeSi
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::HandleGridResize(bool tab, const QSize &size)
+void ToyGrid::HandleGridResize(bool tab, const QSize& size)
 {
   if (ConfirmGridResize(this, tab, m_GridSize, size))
   {
@@ -871,14 +871,14 @@ void ToyGrid::HandleGridResize(bool tab, const QSize &size)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::EditPanelClient_Deleted(EditPanel * /*editPanel*/)
+void ToyGrid::EditPanelClient_Deleted(EditPanel* /*editPanel*/)
 {
   m_EditPanel = 0;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::resizeEvent(QResizeEvent *event)
+void ToyGrid::resizeEvent(QResizeEvent* event)
 {
   Toy::resizeEvent(event);
   UpdateLayout();
@@ -886,7 +886,7 @@ void ToyGrid::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::contextMenuEvent(QContextMenuEvent *event)
+void ToyGrid::contextMenuEvent(QContextMenuEvent* event)
 {
   QString name;
 
@@ -896,7 +896,7 @@ void ToyGrid::contextMenuEvent(QContextMenuEvent *event)
 
   if (m_Type == TOY_WINDOW)
   {
-    QMenu *addMenu = menu.addMenu(QIcon(":/assets/images/MenuIconAdd.svg"), tr("Add..."));
+    QMenu* addMenu = menu.addMenu(QIcon(":/assets/images/MenuIconAdd.svg"), tr("Add..."));
     if (addMenu)
     {
       QString str;
@@ -906,15 +906,15 @@ void ToyGrid::contextMenuEvent(QContextMenuEvent *event)
         {
           EnumToyType toyType = static_cast<Toy::EnumToyType>(i);
           Toy::GetName(toyType, str);
-          GridSizeMenu *gridSizeMenu = new GridSizeMenu(i, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(), str);
-          connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize &)), this, SLOT(onToyAdded(size_t, const QSize &)));
+          GridSizeMenu* gridSizeMenu = new GridSizeMenu(i, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(), str);
+          connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize&)), this, SLOT(onToyAdded(size_t, const QSize&)));
           addMenu->addMenu(gridSizeMenu);
         }
       }
     }
 
-    GridSizeMenu *gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_TABS, 1), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Tabs"));
-    connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize &)), this, SLOT(onTabResized(size_t, const QSize &)));
+    GridSizeMenu* gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_TABS, 1), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Tabs"));
+    connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize&)), this, SLOT(onTabResized(size_t, const QSize&)));
     menu.addMenu(gridSizeMenu);
   }
 
@@ -923,15 +923,15 @@ void ToyGrid::contextMenuEvent(QContextMenuEvent *event)
     m_EditWidgetIndex = ToyWidgetIndexAt(event->pos());
     if (m_EditWidgetIndex < m_List.size())
     {
-      const ToyWidget *toyWidget = m_List[m_EditWidgetIndex];
+      const ToyWidget* toyWidget = m_List[m_EditWidgetIndex];
       name = toyWidget->GetText();
       if (name.isEmpty())
         Toy::GetDefaultPathName(m_Type, name);
       menu.addAction(QIcon(":/assets/images/MenuIconEdit.svg"), tr("Edit %1...").arg(name), this, SLOT(onEditToyWidget()));
     }
 
-    GridSizeMenu *gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Grid"));
-    connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize &)), this, SLOT(onGridResized(size_t, const QSize &)));
+    GridSizeMenu* gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Grid"));
+    connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize&)), this, SLOT(onGridResized(size_t, const QSize&)));
     menu.addMenu(gridSizeMenu);
   }
 
@@ -961,7 +961,7 @@ void ToyGrid::contextMenuEvent(QContextMenuEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::closeEvent(QCloseEvent *event)
+void ToyGrid::closeEvent(QCloseEvent* event)
 {
   Toy::closeEvent(event);
   CloseEditPanel();
@@ -996,7 +996,7 @@ void ToyGrid::onDelete()
 {
   QString name;
   GetName(name);
-  QMessageBox *mb = new QMessageBox(QMessageBox::NoIcon, tr("Delete"), tr("Are you sure you want to delete %1").arg(name), QMessageBox::Yes | QMessageBox::Cancel, this);
+  QMessageBox* mb = new QMessageBox(QMessageBox::NoIcon, tr("Delete"), tr("Are you sure you want to delete %1").arg(name), QMessageBox::Yes | QMessageBox::Cancel, this);
   mb->setAttribute(Qt::WA_DeleteOnClose);
   mb->setModal(true);
   mb->setIconPixmap(QIcon(":/assets/images/IconQuestion.svg").pixmap(48));
@@ -1010,7 +1010,7 @@ void ToyGrid::onDeleteConfirm(int result)
 {
   if (result != QMessageBox::Yes)
     return;
-  
+
   CloseEditPanel();
   emit closing(this);
 }
@@ -1024,7 +1024,7 @@ void ToyGrid::onToggleMainWindow()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::onWidgetEdited(ToyWidget *widget)
+void ToyGrid::onWidgetEdited(ToyWidget* widget)
 {
   EditWidget(widget, /*toggle*/ true);
 }
@@ -1036,7 +1036,7 @@ void ToyGrid::onEdited()
   if (!m_EditPanel || m_IgnoreEdits != 0)
     return;
 
-  ToyWidget *widget = 0;
+  ToyWidget* widget = 0;
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
   {
     if ((*i)->GetSelected())
@@ -1193,21 +1193,21 @@ void ToyGrid::onDone()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::onGridResized(size_t /*Id*/, const QSize &size)
+void ToyGrid::onGridResized(size_t /*Id*/, const QSize& size)
 {
   HandleGridResize(/*tab*/ false, size);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::onTabResized(size_t /*Id*/, const QSize &size)
+void ToyGrid::onTabResized(size_t /*Id*/, const QSize& size)
 {
   HandleGridResize(/*tab*/ true, size);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyGrid::onToyAdded(size_t toyType, const QSize &gridSize)
+void ToyGrid::onToyAdded(size_t toyType, const QSize& gridSize)
 {
   if (m_Mode != ToyWidget::MODE_EDIT)
   {

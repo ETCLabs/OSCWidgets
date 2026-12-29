@@ -23,7 +23,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeButton::FadeButton(QWidget *parent)
+FadeButton::FadeButton(QWidget* parent)
   : QPushButton(parent)
 {
   Construct(/*touchEnabled*/ true);
@@ -31,7 +31,7 @@ FadeButton::FadeButton(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeButton::FadeButton(bool touchEnabled, QWidget *parent)
+FadeButton::FadeButton(bool touchEnabled, QWidget* parent)
   : QPushButton(parent)
 {
   Construct(touchEnabled);
@@ -70,7 +70,7 @@ void FadeButton::Construct(bool touchEnabled)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeButton::SetLabel(const QString &label)
+void FadeButton::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -81,7 +81,7 @@ void FadeButton::SetLabel(const QString &label)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-const QString &FadeButton::GetImagePath(size_t index) const
+const QString& FadeButton::GetImagePath(size_t index) const
 {
   if (index >= NUM_IMAGES)
     index = 0;
@@ -90,11 +90,11 @@ const QString &FadeButton::GetImagePath(size_t index) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeButton::SetImagePath(size_t index, const QString &imagePath)
+void FadeButton::SetImagePath(size_t index, const QString& imagePath)
 {
   if (index < NUM_IMAGES)
   {
-    sImage &img = m_Images[index];
+    sImage& img = m_Images[index];
 
     if (img.path != imagePath)
     {
@@ -123,7 +123,7 @@ void FadeButton::UpdateImage(size_t index)
 {
   if (index < NUM_IMAGES)
   {
-    sImage &img = m_Images[index];
+    sImage& img = m_Images[index];
     PMC.GetScaledToFill(img.path, size(), img.pixmap);
     if (m_ImageIndex == index)
       update();
@@ -239,14 +239,14 @@ void FadeButton::Release(bool user /* =true */)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeButton::RenderBackground(QPainter &painter, QRectF &r)
+void FadeButton::RenderBackground(QPainter& painter, QRectF& r)
 {
   painter.drawRoundedRect(r, ROUNDED, ROUNDED);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeButton::resizeEvent(QResizeEvent *event)
+void FadeButton::resizeEvent(QResizeEvent* event)
 {
   AutoSizeFont();
 
@@ -258,7 +258,7 @@ void FadeButton::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeButton::paintEvent(QPaintEvent * /*event*/)
+void FadeButton::paintEvent(QPaintEvent* /*event*/)
 {
   QRectF r(rect());
   r.adjust(1, 1, -1, -1);
@@ -285,7 +285,7 @@ void FadeButton::paintEvent(QPaintEvent * /*event*/)
   painter.setPen(Qt::NoPen);
   RenderBackground(painter, r);
 
-  sImage &img = m_Images[m_ImageIndex];
+  sImage& img = m_Images[m_ImageIndex];
   if (!img.pixmap.isNull())
   {
     painter.setOpacity(1.0 - (brightness * 0.5));
@@ -394,7 +394,7 @@ void FadeButton::onHoverTimeout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool FadeButton::event(QEvent *event)
+bool FadeButton::event(QEvent* event)
 {
   if (event)
   {
@@ -408,10 +408,10 @@ bool FadeButton::event(QEvent *event)
 
       case QEvent::TouchBegin:
       {
-        QTouchEvent *touchEvent = static_cast<QTouchEvent *>(event);
+        QTouchEvent* touchEvent = static_cast<QTouchEvent*>(event);
         if (!touchEvent->touchPoints().empty())
         {
-          const QTouchEvent::TouchPoint &touchPoint = touchEvent->touchPoints().front();
+          const QTouchEvent::TouchPoint& touchPoint = touchEvent->touchPoints().front();
           QMouseEvent me(QEvent::MouseButtonPress, touchPoint.pos().toPoint(), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
           mousePressEvent(&me);
         }
@@ -422,10 +422,10 @@ bool FadeButton::event(QEvent *event)
 
       case QEvent::TouchUpdate:
       {
-        QTouchEvent *touchEvent = static_cast<QTouchEvent *>(event);
+        QTouchEvent* touchEvent = static_cast<QTouchEvent*>(event);
         if (!touchEvent->touchPoints().empty())
         {
-          const QTouchEvent::TouchPoint &touchPoint = touchEvent->touchPoints().front();
+          const QTouchEvent::TouchPoint& touchPoint = touchEvent->touchPoints().front();
           QMouseEvent me(QEvent::MouseMove, touchPoint.pos().toPoint(), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
           mouseMoveEvent(&me);
         }
@@ -436,10 +436,10 @@ bool FadeButton::event(QEvent *event)
 
       case QEvent::TouchEnd:
       {
-        QTouchEvent *touchEvent = static_cast<QTouchEvent *>(event);
+        QTouchEvent* touchEvent = static_cast<QTouchEvent*>(event);
         if (!touchEvent->touchPoints().empty())
         {
-          const QTouchEvent::TouchPoint &touchPoint = touchEvent->touchPoints().front();
+          const QTouchEvent::TouchPoint& touchPoint = touchEvent->touchPoints().front();
           QMouseEvent me(QEvent::MouseButtonRelease, touchPoint.pos().toPoint(), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
           mouseReleaseEvent(&me);
         }

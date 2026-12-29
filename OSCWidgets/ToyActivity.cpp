@@ -24,14 +24,14 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool FadeActivity::sFadeTiming::operator==(const sFadeTiming &other) const
+bool FadeActivity::sFadeTiming::operator==(const sFadeTiming& other) const
 {
   return (in == other.in && hold == other.hold && out == other.out);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeActivity::FadeActivity(QWidget *parent)
+FadeActivity::FadeActivity(QWidget* parent)
   : FadeButton_NoTouch(parent)
   , m_FadeState(FADE_OFF)
   , m_FadeElapsed(0)
@@ -42,7 +42,7 @@ FadeActivity::FadeActivity(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeActivity::SetText(const QString &text)
+void FadeActivity::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -53,7 +53,7 @@ void FadeActivity::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeActivity::SetFadeTiming(const sFadeTiming &fadeTiming)
+void FadeActivity::SetFadeTiming(const sFadeTiming& fadeTiming)
 {
   if (m_FadeTiming != fadeTiming)
   {
@@ -204,7 +204,7 @@ void FadeActivity::onUpdate()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeActivity::paintEvent(QPaintEvent * /*event*/)
+void FadeActivity::paintEvent(QPaintEvent* /*event*/)
 {
   QRectF r(rect());
   r.adjust(1, 1, -1, -1);
@@ -214,7 +214,7 @@ void FadeActivity::paintEvent(QPaintEvent * /*event*/)
 
   painter.setOpacity(GetFadeOpacity());
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (pixmap.isNull())
   {
     painter.setPen(Qt::NoPen);
@@ -270,7 +270,7 @@ void FadeActivity::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyActivityWidget::ToyActivityWidget(QWidget *parent)
+ToyActivityWidget::ToyActivityWidget(QWidget* parent)
   : ToyWidget(parent)
   , m_FadeDuration(static_cast<unsigned int>(FadeActivity::FADE_HOLD_INFINITE))
   , m_HoldDuration(static_cast<unsigned int>(FadeActivity::FADE_HOLD_INFINITE))
@@ -295,23 +295,23 @@ ToyActivityWidget::ToyActivityWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetText(const QString &text)
+void ToyActivityWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeActivity *>(m_Widget)->setText(m_Text);
+  static_cast<FadeActivity*>(m_Widget)->setText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetImagePath(const QString &imagePath)
+void ToyActivityWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeActivity *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeActivity*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetColor(const QColor &color)
+void ToyActivityWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -321,7 +321,7 @@ void ToyActivityWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetTextColor(const QColor &textColor)
+void ToyActivityWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -331,14 +331,14 @@ void ToyActivityWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetLabel(const QString &label)
+void ToyActivityWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeActivity *>(m_Widget)->SetLabel(label);
+  static_cast<FadeActivity*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetMin2(const QString &n)
+void ToyActivityWidget::SetMin2(const QString& n)
 {
   ToyWidget::SetMin2(n);
 
@@ -350,7 +350,7 @@ void ToyActivityWidget::SetMin2(const QString &n)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::SetMax2(const QString &n)
+void ToyActivityWidget::SetMax2(const QString& n)
 {
   ToyWidget::SetMax2(n);
 
@@ -362,7 +362,7 @@ void ToyActivityWidget::SetMax2(const QString &n)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::MakeFadeTiming(bool flash, FadeActivity::sFadeTiming &fadeTiming)
+void ToyActivityWidget::MakeFadeTiming(bool flash, FadeActivity::sFadeTiming& fadeTiming)
 {
   if (m_FadeDuration == static_cast<unsigned int>(FadeActivity::FADE_HOLD_INFINITE))
   {
@@ -397,11 +397,11 @@ void ToyActivityWidget::MakeFadeTiming(bool flash, FadeActivity::sFadeTiming &fa
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyActivityWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_FeedbackPath)
   {
-    FadeActivity *activity = static_cast<FadeActivity *>(m_Widget);
+    FadeActivity* activity = static_cast<FadeActivity*>(m_Widget);
 
     if (m_Min.isEmpty() || m_Max.isEmpty() || args == 0 || count == 0)
     {
@@ -446,22 +446,22 @@ void ToyActivityWidget::Recv(const QString &path, const OSCArgument *args, size_
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyActivityGrid::ToyActivityGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyActivityGrid::ToyActivityGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_ACTIVITY_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyActivityGrid::CreateWidget()
+ToyWidget* ToyActivityGrid::CreateWidget()
 {
-  ToyActivityWidget *w = new ToyActivityWidget(this);
+  ToyActivityWidget* w = new ToyActivityWidget(this);
   return w;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyActivityGrid::ApplyDefaultSettings(ToyWidget *widget, size_t index)
+void ToyActivityGrid::ApplyDefaultSettings(ToyWidget* widget, size_t index)
 {
   widget->SetText(QString::number(index));
 

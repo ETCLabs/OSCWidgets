@@ -8,7 +8,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EditFrame::EditFrame(QWidget *pWidget)
+EditFrame::EditFrame(QWidget* pWidget)
   : QWidget(pWidget)
   , m_GeomMode(GEOM_MODE_MOVE)
   , m_MouseDown(false)
@@ -22,7 +22,7 @@ EditFrame::EditFrame(QWidget *pWidget)
 
 void EditFrame::InitEditMode()
 {
-  QWidget *pParent = parentWidget();
+  QWidget* pParent = parentWidget();
   if (pParent)
     setGeometry(0, 0, pParent->width(), pParent->height());
   raise();
@@ -51,7 +51,7 @@ void EditFrame::SetSelected(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EditFrame::EnumGeomMode EditFrame::GetGeomModeForPos(const QPoint &pos) const
+EditFrame::EnumGeomMode EditFrame::GetGeomModeForPos(const QPoint& pos) const
 {
   int r = (width() - HANDLE_SIZE);
   int b = (height() - HANDLE_SIZE);
@@ -113,9 +113,9 @@ void EditFrame::UpdateCursor()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::Translate(const QPoint &delta, bool snap)
+void EditFrame::Translate(const QPoint& delta, bool snap)
 {
-  QWidget *pParent = parentWidget();
+  QWidget* pParent = parentWidget();
   if (pParent)
   {
     QPoint newPos(pParent->pos() + delta);
@@ -135,12 +135,12 @@ void EditFrame::Translate(const QPoint &delta, bool snap)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::ClipPos(QPoint &pos) const
+void EditFrame::ClipPos(QPoint& pos) const
 {
-  QWidget *pParent = parentWidget();
+  QWidget* pParent = parentWidget();
   if (pParent)
   {
-    QWidget *pGrandParent = pParent->parentWidget();
+    QWidget* pGrandParent = pParent->parentWidget();
     if (pGrandParent)
     {
       int maxX = (pGrandParent->width() - pParent->width());
@@ -160,12 +160,12 @@ void EditFrame::ClipPos(QPoint &pos) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::SetPos(const QPoint &pos)
+void EditFrame::SetPos(const QPoint& pos)
 {
-  QWidget *pParent = parentWidget();
+  QWidget* pParent = parentWidget();
   if (pParent)
   {
-    QWidget *pGrandParent = pParent->parentWidget();
+    QWidget* pGrandParent = pParent->parentWidget();
     if (pGrandParent)
     {
       QPoint newPos(pos);
@@ -177,15 +177,15 @@ void EditFrame::SetPos(const QPoint &pos)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::contextMenuEvent(QContextMenuEvent *event)
+void EditFrame::contextMenuEvent(QContextMenuEvent* event)
 {
   QMenu menu(this);
 
   menu.addAction(QIcon(":/assets/images/MenuIconUp.svg"), tr("Bring to Top"), this, SLOT(onRaise()));
   menu.addAction(QIcon(":/assets/images/MenuIconDown.svg"), tr("Send to Bottom"), this, SLOT(onLower()));
 
-  GridSizeMenu *gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Grid"));
-  connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize &)), this, SLOT(onGridResized(size_t, const QSize &)));
+  GridSizeMenu* gridSizeMenu = new GridSizeMenu(0, QSize(QUICK_GRID_WIDTH, QUICK_GRID_HEIGHT), QIcon(":/assets/images/MenuIconGrid.svg"), tr("Grid"));
+  connect(gridSizeMenu, SIGNAL(gridResized(size_t, const QSize&)), this, SLOT(onGridResized(size_t, const QSize&)));
   menu.addSeparator();
   menu.addMenu(gridSizeMenu);
 
@@ -197,7 +197,7 @@ void EditFrame::contextMenuEvent(QContextMenuEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::onGridResized(size_t /*Id*/, const QSize &gridSize)
+void EditFrame::onGridResized(size_t /*Id*/, const QSize& gridSize)
 {
   emit gridResized(this, gridSize);
 }
@@ -225,7 +225,7 @@ void EditFrame::onDelete()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::mousePressEvent(QMouseEvent *event)
+void EditFrame::mousePressEvent(QMouseEvent* event)
 {
   if (!event->buttons().testFlag(Qt::RightButton))
   {
@@ -240,13 +240,13 @@ void EditFrame::mousePressEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::mouseMoveEvent(QMouseEvent *event)
+void EditFrame::mouseMoveEvent(QMouseEvent* event)
 {
   if (m_MouseDown)
   {
     bool snap = !event->modifiers().testFlag(Qt::ShiftModifier);
-    QWidget *pParent = parentWidget();
-    QWidget *pGrandParent = (pParent ? pParent->parentWidget() : 0);
+    QWidget* pParent = parentWidget();
+    QWidget* pGrandParent = (pParent ? pParent->parentWidget() : 0);
     if (pGrandParent)
     {
       switch (m_GeomMode)
@@ -426,14 +426,14 @@ void EditFrame::mouseMoveEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::mouseReleaseEvent(QMouseEvent * /*event*/)
+void EditFrame::mouseReleaseEvent(QMouseEvent* /*event*/)
 {
   SetMouseDown(false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditFrame::paintEvent(QPaintEvent * /*event*/)
+void EditFrame::paintEvent(QPaintEvent* /*event*/)
 {
   QRect r(rect());
   r.adjust(0, 0, -1, -1);
@@ -448,7 +448,7 @@ void EditFrame::paintEvent(QPaintEvent * /*event*/)
     fillColor.setAlpha(40);
     painter.fillRect(r, fillColor);
 
-    QWidget *pParent = parentWidget();
+    QWidget* pParent = parentWidget();
     if (pParent)
     {
       QRect g(pParent->geometry());
@@ -482,7 +482,7 @@ void EditFrame::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWindowTab::ToyWindowTab(QWidget *parent)
+ToyWindowTab::ToyWindowTab(QWidget* parent)
   : QWidget(parent)
   , m_ShowGrid(false)
   , m_MouseDown(false)
@@ -504,7 +504,7 @@ void ToyWindowTab::SetShowGrid(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::SetGrabbedRect(const QRect &r)
+void ToyWindowTab::SetGrabbedRect(const QRect& r)
 {
   if (m_GrabbedRect != r)
   {
@@ -549,7 +549,7 @@ void ToyWindowTab::UpdateMode()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *ToyWindowTab::AddToy(Toy::EnumToyType type, const QSize &gridSize, const QPoint &pos, bool clipToBounds, Toy::Client *pClient)
+Toy* ToyWindowTab::AddToy(Toy::EnumToyType type, const QSize& gridSize, const QPoint& pos, bool clipToBounds, Toy::Client* pClient)
 {
   sFrame frame;
 
@@ -572,13 +572,13 @@ Toy *ToyWindowTab::AddToy(Toy::EnumToyType type, const QSize &gridSize, const QP
     else
       frame.editFrame->ShutdownEditMode();
 
-    connect(frame.editFrame, SIGNAL(pressed(EditFrame *, bool)), this, SLOT(onEditFramePressed(EditFrame *, bool)));
-    connect(frame.editFrame, SIGNAL(translated(EditFrame *, const QPoint &)), this, SLOT(onEditFrameTranslated(EditFrame *, const QPoint &)));
-    connect(frame.editFrame, SIGNAL(grabbed(EditFrame *)), this, SLOT(onEditFrameGrabbed(EditFrame *)));
-    connect(frame.editFrame, SIGNAL(gridResized(EditFrame *, const QSize &)), this, SLOT(onEditFrameGridResized(EditFrame *, const QSize &)));
-    connect(frame.editFrame, SIGNAL(raised(EditFrame *)), this, SLOT(onEditFrameRaised(EditFrame *)));
-    connect(frame.editFrame, SIGNAL(lowered(EditFrame *)), this, SLOT(onEditFrameLowered(EditFrame *)));
-    connect(frame.editFrame, SIGNAL(deleted(EditFrame *)), this, SLOT(onEditFrameDeleted(EditFrame *)));
+    connect(frame.editFrame, SIGNAL(pressed(EditFrame*, bool)), this, SLOT(onEditFramePressed(EditFrame*, bool)));
+    connect(frame.editFrame, SIGNAL(translated(EditFrame*, const QPoint&)), this, SLOT(onEditFrameTranslated(EditFrame*, const QPoint&)));
+    connect(frame.editFrame, SIGNAL(grabbed(EditFrame*)), this, SLOT(onEditFrameGrabbed(EditFrame*)));
+    connect(frame.editFrame, SIGNAL(gridResized(EditFrame*, const QSize&)), this, SLOT(onEditFrameGridResized(EditFrame*, const QSize&)));
+    connect(frame.editFrame, SIGNAL(raised(EditFrame*)), this, SLOT(onEditFrameRaised(EditFrame*)));
+    connect(frame.editFrame, SIGNAL(lowered(EditFrame*)), this, SLOT(onEditFrameLowered(EditFrame*)));
+    connect(frame.editFrame, SIGNAL(deleted(EditFrame*)), this, SLOT(onEditFrameDeleted(EditFrame*)));
 
     m_Frames.push_back(frame);
 
@@ -593,7 +593,7 @@ Toy *ToyWindowTab::AddToy(Toy::EnumToyType type, const QSize &gridSize, const QP
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyWindowTab::RemoveToy(Toy *toy)
+bool ToyWindowTab::RemoveToy(Toy* toy)
 {
   for (FRAME_LIST::iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
   {
@@ -618,7 +618,7 @@ void ToyWindowTab::ClipFrameToBounds(size_t index)
 {
   if (index < m_Frames.size())
   {
-    const sFrame &frame = m_Frames[index];
+    const sFrame& frame = m_Frames[index];
     QRect r(frame.toy->geometry());
     int maxX = (width() - 1);
     if (r.right() > maxX)
@@ -637,7 +637,7 @@ void ToyWindowTab::ClipFrameToBounds(size_t index)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-size_t ToyWindowTab::GetFrameIndex(EditFrame *editFrame) const
+size_t ToyWindowTab::GetFrameIndex(EditFrame* editFrame) const
 {
   if (editFrame != 0)
   {
@@ -661,7 +661,7 @@ void ToyWindowTab::ClearLabels()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::AddRecvWidgets(Toy::RECV_WIDGETS &recvWidgets) const
+void ToyWindowTab::AddRecvWidgets(Toy::RECV_WIDGETS& recvWidgets) const
 {
   for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
     i->toy->AddRecvWidgets(recvWidgets);
@@ -685,7 +685,7 @@ void ToyWindowTab::SelectAll()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::SetToySelected(Toy *toy, bool b)
+void ToyWindowTab::SetToySelected(Toy* toy, bool b)
 {
   for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
   {
@@ -699,7 +699,7 @@ void ToyWindowTab::SetToySelected(Toy *toy, bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::paintEvent(QPaintEvent * /*event*/)
+void ToyWindowTab::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
   painter.setRenderHint(QPainter::Antialiasing, false);
@@ -756,7 +756,7 @@ void ToyWindowTab::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFramePressed(EditFrame *editFrame, bool clearPrevSelection)
+void ToyWindowTab::onEditFramePressed(EditFrame* editFrame, bool clearPrevSelection)
 {
   if (editFrame)
   {
@@ -775,27 +775,27 @@ void ToyWindowTab::onEditFramePressed(EditFrame *editFrame, bool clearPrevSelect
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameTranslated(EditFrame * /*editFrame*/, const QPoint &delta)
+void ToyWindowTab::onEditFrameTranslated(EditFrame* /*editFrame*/, const QPoint& delta)
 {
   TranslateSelection(delta, /*snap*/ false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameGrabbed(EditFrame *editFrame)
+void ToyWindowTab::onEditFrameGrabbed(EditFrame* editFrame)
 {
-  QWidget *pParent = (editFrame ? editFrame->parentWidget() : 0);
+  QWidget* pParent = (editFrame ? editFrame->parentWidget() : 0);
   SetGrabbedRect(pParent ? pParent->geometry() : QRect());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameGridResized(EditFrame *editFrame, const QSize &gridSize)
+void ToyWindowTab::onEditFrameGridResized(EditFrame* editFrame, const QSize& gridSize)
 {
   size_t frameIndex = GetFrameIndex(editFrame);
   if (frameIndex < m_Frames.size())
   {
-    const sFrame &frame = m_Frames[frameIndex];
+    const sFrame& frame = m_Frames[frameIndex];
     if (ToyGrid::ConfirmGridResize(this, /*tab*/ false, frame.toy->GetGridSize(), gridSize))
     {
       frame.toy->SetGridSize(gridSize);
@@ -807,7 +807,7 @@ void ToyWindowTab::onEditFrameGridResized(EditFrame *editFrame, const QSize &gri
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameRaised(EditFrame *editFrame)
+void ToyWindowTab::onEditFrameRaised(EditFrame* editFrame)
 {
   for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
   {
@@ -821,7 +821,7 @@ void ToyWindowTab::onEditFrameRaised(EditFrame *editFrame)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameLowered(EditFrame *editFrame)
+void ToyWindowTab::onEditFrameLowered(EditFrame* editFrame)
 {
   for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
   {
@@ -835,7 +835,7 @@ void ToyWindowTab::onEditFrameLowered(EditFrame *editFrame)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::onEditFrameDeleted(EditFrame *editFrame)
+void ToyWindowTab::onEditFrameDeleted(EditFrame* editFrame)
 {
   FRAME_LIST deleteList;
   deleteList.reserve(m_Frames.size());
@@ -851,7 +851,7 @@ void ToyWindowTab::onEditFrameDeleted(EditFrame *editFrame)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-TabButton::TabButton(size_t index, QWidget *parent)
+TabButton::TabButton(size_t index, QWidget* parent)
   : FadeButton(parent)
   , m_Index(index)
   , m_Rename(0)
@@ -865,7 +865,7 @@ TabButton::TabButton(size_t index, QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabButton::RenderBackground(QPainter &painter, QRectF &r)
+void TabButton::RenderBackground(QPainter& painter, QRectF& r)
 {
   painter.drawRoundedRect(r.adjusted(0, 0, 0, ROUNDED + 1), ROUNDED, ROUNDED);
 }
@@ -880,7 +880,7 @@ void TabButton::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabButton::resizeEvent(QResizeEvent *event)
+void TabButton::resizeEvent(QResizeEvent* event)
 {
   FadeButton::resizeEvent(event);
   UpdateLayout();
@@ -888,7 +888,7 @@ void TabButton::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabButton::keyPressEvent(QKeyEvent *event)
+void TabButton::keyPressEvent(QKeyEvent* event)
 {
   if (event->key() == Qt::Key_Escape)
   {
@@ -905,7 +905,7 @@ void TabButton::keyPressEvent(QKeyEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabButton::contextMenuEvent(QContextMenuEvent *event)
+void TabButton::contextMenuEvent(QContextMenuEvent* event)
 {
   QMenu menu(this);
   menu.addAction(QIcon(":/assets/images/MenuIconEdit.svg"), tr("Rename"), this, SLOT(onRename()));
@@ -930,7 +930,7 @@ void TabButton::onRename()
     m_Rename->setFrame(false);
     connect(m_Rename, SIGNAL(returnPressed()), this, SLOT(onRenameFinished()));
     connect(m_Rename, SIGNAL(editingFinished()), this, SLOT(onRenameFinished()));
-    connect(m_Rename, SIGNAL(textChanged(const QString &)), this, SLOT(onRenameTextChanged(const QString &)));
+    connect(m_Rename, SIGNAL(textChanged(const QString&)), this, SLOT(onRenameTextChanged(const QString&)));
   }
 
   pal = m_Rename->palette();
@@ -966,7 +966,7 @@ void TabButton::onRenameFinished()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabButton::onRenameTextChanged(const QString &text)
+void TabButton::onRenameTextChanged(const QString& text)
 {
   setText(text);
   emit tabChanged(m_Index);
@@ -981,14 +981,14 @@ void TabButton::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-TabBar::TabBar(QWidget *parent)
+TabBar::TabBar(QWidget* parent)
   : QWidget(parent)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void TabBar::paintEvent(QPaintEvent * /*event*/)
+void TabBar::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
   painter.fillRect(QRect(0, 0, width(), height() - TAB_SPACING), palette().color(QPalette::ButtonText));
@@ -997,7 +997,7 @@ void TabBar::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWindow::ToyWindow(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyWindow::ToyWindow(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_WINDOW, pClient, parent, flags)
   , m_TabIndex(0)
   , m_Color2(TEXT_COLOR)
@@ -1013,7 +1013,7 @@ ToyWindow::ToyWindow(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindow::SetGridSize(const QSize &gridSize)
+void ToyWindow::SetGridSize(const QSize& gridSize)
 {
   size_t numTabs = 1;
 
@@ -1026,7 +1026,7 @@ void ToyWindow::SetGridSize(const QSize &gridSize)
 
     while (m_Tabs.size() > numTabs)
     {
-      sTab &tab = m_Tabs.back();
+      sTab& tab = m_Tabs.back();
       tab.button->hide();
       tab.button->deleteLater();
       tab.widget->hide();
@@ -1043,7 +1043,7 @@ void ToyWindow::SetGridSize(const QSize &gridSize)
       connect(tab.button, SIGNAL(tabSelected(size_t)), this, SLOT(onTabSelected(size_t)));
       connect(tab.button, SIGNAL(tabChanged(size_t)), this, SLOT(onTabChanged(size_t)));
       tab.widget = new ToyWindowTab(this);
-      connect(tab.widget, SIGNAL(closing(Toy *)), this, SLOT(onToyClosing(Toy *)));
+      connect(tab.widget, SIGNAL(closing(Toy*)), this, SLOT(onToyClosing(Toy*)));
       tab.widget->hide();
       m_Tabs.push_back(tab);
     }
@@ -1086,7 +1086,7 @@ void ToyWindow::UpdateTabs()
 
   for (size_t i = 0; i < m_Tabs.size(); i++)
   {
-    sTab &tab = m_Tabs[i];
+    sTab& tab = m_Tabs[i];
     bool selected = (i == m_TabIndex);
     QPalette tabPal(tab.button->palette());
     if (selected)
@@ -1116,7 +1116,7 @@ void ToyWindow::SetShowGrid(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindow::SetColor2(const QColor &color2)
+void ToyWindow::SetColor2(const QColor& color2)
 {
   if (m_Color2 != color2)
   {
@@ -1127,7 +1127,7 @@ void ToyWindow::SetColor2(const QColor &color2)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindow::SetTextColor(const QColor &textColor)
+void ToyWindow::SetTextColor(const QColor& textColor)
 {
   if (m_TextColor != textColor)
   {
@@ -1138,26 +1138,26 @@ void ToyWindow::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *ToyWindow::AddToy(EnumToyType type, const QSize &gridSize, const QPoint &pos)
+Toy* ToyWindow::AddToy(EnumToyType type, const QSize& gridSize, const QPoint& pos)
 {
   return AddToyToTab(m_TabIndex, type, gridSize, pos);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-Toy *ToyWindow::AddToyToTab(size_t tabIndex, EnumToyType type, const QSize &gridSize, const QPoint &pos)
+Toy* ToyWindow::AddToyToTab(size_t tabIndex, EnumToyType type, const QSize& gridSize, const QPoint& pos)
 {
-  Toy *toy = 0;
+  Toy* toy = 0;
 
   if (tabIndex < m_Tabs.size())
   {
-    ToyWindowTab *tab = m_Tabs[tabIndex].widget;
+    ToyWindowTab* tab = m_Tabs[tabIndex].widget;
     bool clipToBounds = !m_Loading;
     toy = tab->AddToy(type, gridSize, pos, clipToBounds, m_pClient);
     if (toy)
     {
       connect(toy, SIGNAL(recvWidgetsChanged()), this, SLOT(onRecvWidgetsChanged()));
-      connect(toy, SIGNAL(closing(Toy *)), this, SLOT(onToyClosing(Toy *)));
+      connect(toy, SIGNAL(closing(Toy*)), this, SLOT(onToyClosing(Toy*)));
       connect(toy, SIGNAL(changed()), this, SLOT(onToyChanged()));
       connect(toy, SIGNAL(toggleMainWindow()), this, SLOT(onToyToggledMainWindow()));
       connect(toy, SIGNAL(layoutModeSelected()), this, SLOT(onLayoutModeSelected()));
@@ -1209,7 +1209,7 @@ void ToyWindow::UpdateLayout()
     QRect widgetRect(0, y, width(), height() - y);
     for (size_t i = 0; i < m_Tabs.size(); i++)
     {
-      const sTab &tab = m_Tabs[i];
+      const sTab& tab = m_Tabs[i];
       tab.button->setGeometry(x, 0, tab.button->sizeHint().width(), maxTabHeight);
       x += tab.button->width();
       tab.button->show();
@@ -1230,15 +1230,15 @@ void ToyWindow::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-int ToyWindow::GetWidgetZOrder(QWidget &w)
+int ToyWindow::GetWidgetZOrder(QWidget& w)
 {
-  QWidget *pParent = w.parentWidget();
+  QWidget* pParent = w.parentWidget();
   if (pParent)
   {
-    const QObjectList &childs = pParent->children();
+    const QObjectList& childs = pParent->children();
     for (int i = 0; i < childs.size(); i++)
     {
-      QWidget *childWidget = qobject_cast<QWidget *>(childs[i]);
+      QWidget* childWidget = qobject_cast<QWidget*>(childs[i]);
       if (childWidget == (&w))
         return i;
     }
@@ -1249,7 +1249,7 @@ int ToyWindow::GetWidgetZOrder(QWidget &w)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyWindow::Save(EosLog &log, const QString &path, QStringList &lines)
+bool ToyWindow::Save(EosLog& log, const QString& path, QStringList& lines)
 {
   ToyGrid::Save(log, path, lines);
 
@@ -1257,14 +1257,14 @@ bool ToyWindow::Save(EosLog &log, const QString &path, QStringList &lines)
 
   for (TABS::const_iterator i = m_Tabs.begin(); i != m_Tabs.end(); i++)
   {
-    const ToyWindowTab *tab = i->widget;
-    const ToyWindowTab::FRAME_LIST &frames = tab->GetFrames();
+    const ToyWindowTab* tab = i->widget;
+    const ToyWindowTab::FRAME_LIST& frames = tab->GetFrames();
 
     // save in Qt children order to preserve z-ordering
     TOYS_BY_ZORDER toysByZOrder;
     for (ToyWindowTab::FRAME_LIST::const_iterator j = frames.begin(); j != frames.end(); j++)
     {
-      Toy *toy = j->toy;
+      Toy* toy = j->toy;
       toysByZOrder.insert(TOYS_BY_ZORDER_PAIR(GetWidgetZOrder(*toy), toy));
     }
 
@@ -1284,7 +1284,7 @@ bool ToyWindow::Save(EosLog &log, const QString &path, QStringList &lines)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyWindow::Load(EosLog &log, const QString &path, QStringList &lines, int &index)
+bool ToyWindow::Load(EosLog& log, const QString& path, QStringList& lines, int& index)
 {
   ToyGrid::Load(log, path, lines, index);
 
@@ -1305,7 +1305,7 @@ bool ToyWindow::Load(EosLog &log, const QString &path, QStringList &lines, int &
 
     for (size_t tabIndex = 0; tabIndex < m_Tabs.size() && index < lines.size(); tabIndex++)
     {
-      sTab &tab = m_Tabs[tabIndex];
+      sTab& tab = m_Tabs[tabIndex];
       Utils::GetItemsFromQuotedString(lines[index++], items);
 
       if (items.size() > 0)
@@ -1326,7 +1326,7 @@ bool ToyWindow::Load(EosLog &log, const QString &path, QStringList &lines, int &
           int n = items[0].toInt(&ok);
           if (ok && n >= 0 && n < Toy::TOY_COUNT)
           {
-            Toy *toy = AddToyToTab(tabIndex, static_cast<Toy::EnumToyType>(n), QSize(1, 1), QPoint(0, 0));
+            Toy* toy = AddToyToTab(tabIndex, static_cast<Toy::EnumToyType>(n), QSize(1, 1), QPoint(0, 0));
             if (toy)
             {
               toy->Load(log, path, lines, index);
@@ -1362,7 +1362,7 @@ void ToyWindow::ClearLabels()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindow::AddRecvWidgets(RECV_WIDGETS &recvWidgets) const
+void ToyWindow::AddRecvWidgets(RECV_WIDGETS& recvWidgets) const
 {
   for (TABS::const_iterator i = m_Tabs.begin(); i != m_Tabs.end(); i++)
     i->widget->AddRecvWidgets(recvWidgets);
@@ -1370,13 +1370,13 @@ void ToyWindow::AddRecvWidgets(RECV_WIDGETS &recvWidgets) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::TranslateSelection(const QPoint &delta, bool snap)
+void ToyWindowTab::TranslateSelection(const QPoint& delta, bool snap)
 {
   QPoint clippedDelta(delta);
 
   for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
   {
-    EditFrame *editFrame = i->editFrame;
+    EditFrame* editFrame = i->editFrame;
     if (editFrame->GetSelected())
     {
       QPoint prevPos(i->toy->pos());
@@ -1396,7 +1396,7 @@ void ToyWindowTab::TranslateSelection(const QPoint &delta, bool snap)
   {
     for (FRAME_LIST::const_iterator i = m_Frames.begin(); i != m_Frames.end(); i++)
     {
-      EditFrame *editFrame = i->editFrame;
+      EditFrame* editFrame = i->editFrame;
       if (editFrame->GetSelected())
         i->editFrame->Translate(clippedDelta, /*snap*/ false);
     }
@@ -1405,7 +1405,7 @@ void ToyWindowTab::TranslateSelection(const QPoint &delta, bool snap)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::HandleTranslateKey(QKeyEvent *event)
+void ToyWindowTab::HandleTranslateKey(QKeyEvent* event)
 {
   QPoint delta(0, 0);
 
@@ -1435,7 +1435,7 @@ void ToyWindowTab::HandleTranslateKey(QKeyEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::SetMouseRect(const QRect &r)
+void ToyWindowTab::SetMouseRect(const QRect& r)
 {
   if (m_MouseRect != r)
   {
@@ -1448,7 +1448,7 @@ void ToyWindowTab::SetMouseRect(const QRect &r)
         size_t index = *i;
         if (index < m_Frames.size())
         {
-          const sFrame &frame = m_Frames[index];
+          const sFrame& frame = m_Frames[index];
           frame.editFrame->SetSelected(m_MouseRect.intersects(frame.toy->geometry()));
         }
       }
@@ -1486,7 +1486,7 @@ void ToyWindowTab::SetMouseDown(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::keyPressEvent(QKeyEvent *event)
+void ToyWindowTab::keyPressEvent(QKeyEvent* event)
 {
   if (m_Mode == ToyWidget::MODE_EDIT)
   {
@@ -1515,7 +1515,7 @@ void ToyWindowTab::keyPressEvent(QKeyEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::mousePressEvent(QMouseEvent *event)
+void ToyWindowTab::mousePressEvent(QMouseEvent* event)
 {
   if (m_Mode == ToyWidget::MODE_EDIT)
   {
@@ -1531,7 +1531,7 @@ void ToyWindowTab::mousePressEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::mouseMoveEvent(QMouseEvent *event)
+void ToyWindowTab::mouseMoveEvent(QMouseEvent* event)
 {
   if (m_MouseDown)
   {
@@ -1549,7 +1549,7 @@ void ToyWindowTab::mouseMoveEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindowTab::mouseReleaseEvent(QMouseEvent * /*event*/)
+void ToyWindowTab::mouseReleaseEvent(QMouseEvent* /*event*/)
 {
   SetMouseDown(false);
 }
@@ -1563,7 +1563,7 @@ void ToyWindow::onRecvWidgetsChanged()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyWindow::onToyClosing(Toy *toy)
+void ToyWindow::onToyClosing(Toy* toy)
 {
   if (toy)
   {

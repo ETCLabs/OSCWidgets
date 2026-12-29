@@ -33,7 +33,7 @@ class FadePedal : public FadeButton
   Q_OBJECT
 
 public:
-  FadePedal(QWidget *parent);
+  FadePedal(QWidget* parent);
 
   virtual void Reset();
   virtual void Update(unsigned int ms);
@@ -96,7 +96,7 @@ protected:
 
   virtual void Tick(float value);
   virtual void SetState(EnumState state);
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -106,23 +106,23 @@ class ToyPedalWidget : public ToyWidget
   Q_OBJECT
 
 public:
-  ToyPedalWidget(QWidget *parent);
+  ToyPedalWidget(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetTextColor(const QColor &textColor);
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetTextColor(const QColor& textColor);
   virtual bool HasTriggerPath() const { return true; }
   virtual bool HasMinMax2() const { return true; }
-  virtual void SetMin2(const QString &n);
-  virtual void SetMax2(const QString &n);
-  virtual void SetLabel(const QString &label);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
+  virtual void SetMin2(const QString& n);
+  virtual void SetMax2(const QString& n);
+  virtual void SetLabel(const QString& label);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
   virtual void Update(unsigned int ms);
-  virtual FadePedal &GetPedal() { return *static_cast<FadePedal *>(m_Widget); }
+  virtual FadePedal& GetPedal() { return *static_cast<FadePedal*>(m_Widget); }
 
 signals:
-  void tick(ToyPedalWidget *, float value);
+  void tick(ToyPedalWidget*, float value);
 
 private slots:
   void onTick(float value);
@@ -135,26 +135,26 @@ class ToyPedalGrid : public ToyGrid
   Q_OBJECT
 
 public:
-  ToyPedalGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyPedalGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
-  virtual void GetDefaultGridSize(QSize &gridSize) const { gridSize = QSize(5, 1); }
+  virtual void GetDefaultGridSize(QSize& gridSize) const { gridSize = QSize(5, 1); }
   virtual void StartTimer();
   virtual void StopTimer();
 
 private slots:
-  void onTick(ToyPedalWidget *, float value);
+  void onTick(ToyPedalWidget*, float value);
   void onTimeout();
   void onPressPressed();
   void onPressReleased();
 
 protected:
-  QTimer *m_Timer;
+  QTimer* m_Timer;
   EosTimer m_ElapsedTimer;
-  FadeButton *m_Press;
+  FadeButton* m_Press;
 
-  virtual ToyWidget *CreateWidget();
+  virtual ToyWidget* CreateWidget();
   virtual void UpdateLayout();
-  virtual void AutoSize(const QSize &widgetSize);
+  virtual void AutoSize(const QSize& widgetSize);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

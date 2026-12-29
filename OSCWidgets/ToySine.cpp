@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeSine::FadeSine(QWidget *parent)
+FadeSine::FadeSine(QWidget* parent)
   : FadeButton(parent)
   , m_TextMargin(0)
   , m_LabelMargin(0)
@@ -46,7 +46,7 @@ void FadeSine::ReCenter()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSine::SetText(const QString &text)
+void FadeSine::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -58,7 +58,7 @@ void FadeSine::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSine::SetLabel(const QString &label)
+void FadeSine::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -138,7 +138,7 @@ void FadeSine::Update(unsigned int ms)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSine::resizeEvent(QResizeEvent *event)
+void FadeSine::resizeEvent(QResizeEvent* event)
 {
   FadeButton::resizeEvent(event);
   UpdateMargins();
@@ -146,7 +146,7 @@ void FadeSine::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeSine::paintEvent(QPaintEvent * /*event*/)
+void FadeSine::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
 
@@ -159,7 +159,7 @@ void FadeSine::paintEvent(QPaintEvent * /*event*/)
   clip.addRoundedRect(r, ROUNDED, ROUNDED);
   painter.setClipPath(clip);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     painter.drawPixmap(r.x() + qRound((r.width() - pixmap.width()) * 0.5), r.y() + qRound((r.height() - pixmap.height()) * 0.5), pixmap);
@@ -255,7 +255,7 @@ void FadeSine::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToySineWidget::ToySineWidget(QWidget *parent)
+ToySineWidget::ToySineWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("Min=Peak\nMax=Valley\n\nOSC Trigger:\nNo Arguments = Play\nArgument(0) = Pause\nArgument(1) = Play");
@@ -263,7 +263,7 @@ ToySineWidget::ToySineWidget(QWidget *parent)
   m_Widget = new FadeSine(this);
   connect(m_Widget, SIGNAL(tick(float)), this, SLOT(onTick(float)));
 
-  m_BPM = QString::number(static_cast<FadeSine *>(m_Widget)->GetBPM());
+  m_BPM = QString::number(static_cast<FadeSine*>(m_Widget)->GetBPM());
 
   QPalette pal(m_Widget->palette());
   m_Color = pal.color(QPalette::Button);
@@ -272,23 +272,23 @@ ToySineWidget::ToySineWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetText(const QString &text)
+void ToySineWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeSine *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeSine*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetImagePath(const QString &imagePath)
+void ToySineWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeSine *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeSine*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetColor(const QColor &color)
+void ToySineWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -298,7 +298,7 @@ void ToySineWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetTextColor(const QColor &textColor)
+void ToySineWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -308,23 +308,23 @@ void ToySineWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetBPM(const QString &bpm)
+void ToySineWidget::SetBPM(const QString& bpm)
 {
   ToyWidget::SetBPM(bpm);
   float n = m_BPM.toFloat();
-  static_cast<FadeSine *>(m_Widget)->SetBPM(qBound(0.0f, n, 300.0f));
+  static_cast<FadeSine*>(m_Widget)->SetBPM(qBound(0.0f, n, 300.0f));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::SetLabel(const QString &label)
+void ToySineWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeSine *>(m_Widget)->SetLabel(label);
+  static_cast<FadeSine*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToySineWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
@@ -336,7 +336,7 @@ void ToySineWidget::Recv(const QString &path, const OSCArgument *args, size_t co
         paused = false;
     }
 
-    static_cast<FadeSine *>(m_Widget)->SetPaused(paused);
+    static_cast<FadeSine*>(m_Widget)->SetPaused(paused);
   }
   else
   {
@@ -355,7 +355,7 @@ void ToySineWidget::Recv(const QString &path, const OSCArgument *args, size_t co
 
 void ToySineWidget::Update(unsigned int ms)
 {
-  static_cast<FadeSine *>(m_Widget)->Update(ms);
+  static_cast<FadeSine*>(m_Widget)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -367,7 +367,7 @@ void ToySineWidget::onTick(float value)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToySineGrid::ToySineGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToySineGrid::ToySineGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_SINE_GRID, pClient, parent, flags)
 {
   m_Timer = new QTimer(this);
@@ -395,10 +395,10 @@ ToySineGrid::ToySineGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToySineGrid::CreateWidget()
+ToyWidget* ToySineGrid::CreateWidget()
 {
-  ToySineWidget *w = new ToySineWidget(this);
-  connect(w, SIGNAL(tick(ToySineWidget *, float)), this, SLOT(onTick(ToySineWidget *, float)));
+  ToySineWidget* w = new ToySineWidget(this);
+  connect(w, SIGNAL(tick(ToySineWidget*, float)), this, SLOT(onTick(ToySineWidget*, float)));
   return w;
 }
 
@@ -482,7 +482,7 @@ void ToySineGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineGrid::AutoSize(const QSize &widgetSize)
+void ToySineGrid::AutoSize(const QSize& widgetSize)
 {
   QSize autoSize(m_GridSize.width() * widgetSize.width() + MARGIN2, m_GridSize.height() * widgetSize.height() + MARGIN2);
 
@@ -500,7 +500,7 @@ void ToySineGrid::AutoSize(const QSize &widgetSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToySineGrid::onTick(ToySineWidget *sine, float value)
+void ToySineGrid::onTick(ToySineWidget* sine, float value)
 {
   if (m_pClient && sine && !sine->GetPath().isEmpty())
   {
@@ -518,7 +518,7 @@ void ToySineGrid::onTick(ToySineWidget *sine, float value)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }
@@ -530,7 +530,7 @@ void ToySineGrid::onTimeout()
 {
   unsigned int ms = m_ElapsedTimer.Restart();
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToySineWidget *>(*i)->Update(ms);
+    static_cast<ToySineWidget*>(*i)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -538,7 +538,7 @@ void ToySineGrid::onTimeout()
 void ToySineGrid::onPlayClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToySineWidget *>(*i)->GetSine().SetPaused(false);
+    static_cast<ToySineWidget*>(*i)->GetSine().SetPaused(false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -546,7 +546,7 @@ void ToySineGrid::onPlayClicked(bool /*checked*/)
 void ToySineGrid::onPauseClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToySineWidget *>(*i)->GetSine().SetPaused(true);
+    static_cast<ToySineWidget*>(*i)->GetSine().SetPaused(true);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -554,7 +554,7 @@ void ToySineGrid::onPauseClicked(bool /*checked*/)
 void ToySineGrid::onReCenterClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToySineWidget *>(*i)->GetSine().ReCenter();
+    static_cast<ToySineWidget*>(*i)->GetSine().ReCenter();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -566,7 +566,7 @@ void ToySineGrid::onFanClicked(bool /*checked*/)
   {
     float t = static_cast<float>(TWO_PI / count);
     for (size_t i = 0; i < count; i++)
-      static_cast<ToySineWidget *>(m_List[i])->GetSine().SetPos(t * i);
+      static_cast<ToySineWidget*>(m_List[i])->GetSine().SetPos(t * i);
   }
 }
 

@@ -25,7 +25,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyButtonWidget::ToyButtonWidget(QWidget *parent)
+ToyButtonWidget::ToyButtonWidget(QWidget* parent)
   : ToyWidget(parent)
   , m_Toggle(false)
 {
@@ -49,31 +49,31 @@ ToyButtonWidget::ToyButtonWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetText(const QString &text)
+void ToyButtonWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeButton *>(m_Widget)->setText(m_Text);
+  static_cast<FadeButton*>(m_Widget)->setText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetImagePath(const QString &imagePath)
+void ToyButtonWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeButton *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeButton*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetImagePath2(const QString &imagePath2)
+void ToyButtonWidget::SetImagePath2(const QString& imagePath2)
 {
   ToyWidget::SetImagePath2(imagePath2);
-  static_cast<FadeButton *>(m_Widget)->SetImagePath(1, m_ImagePath2);
+  static_cast<FadeButton*>(m_Widget)->SetImagePath(1, m_ImagePath2);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetColor(const QColor &color)
+void ToyButtonWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   UpdateToggleState();
@@ -81,7 +81,7 @@ void ToyButtonWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetColor2(const QColor &color2)
+void ToyButtonWidget::SetColor2(const QColor& color2)
 {
   ToyWidget::SetColor2(color2);
   UpdateToggleState();
@@ -89,7 +89,7 @@ void ToyButtonWidget::SetColor2(const QColor &color2)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetTextColor(const QColor &textColor)
+void ToyButtonWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   UpdateToggleState();
@@ -97,7 +97,7 @@ void ToyButtonWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetTextColor2(const QColor &textColor2)
+void ToyButtonWidget::SetTextColor2(const QColor& textColor2)
 {
   ToyWidget::SetTextColor2(textColor2);
   UpdateToggleState();
@@ -105,9 +105,9 @@ void ToyButtonWidget::SetTextColor2(const QColor &textColor2)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::SetLabel(const QString &label)
+void ToyButtonWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeButton *>(m_Widget)->SetLabel(label);
+  static_cast<FadeButton*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -125,7 +125,7 @@ void ToyButtonWidget::SetToggle(bool b)
 
 void ToyButtonWidget::UpdateToggleState()
 {
-  FadeButton *button = static_cast<FadeButton *>(m_Widget);
+  FadeButton* button = static_cast<FadeButton*>(m_Widget);
 
   bool toggled = (HasToggle() && m_Toggle);
 
@@ -139,9 +139,9 @@ void ToyButtonWidget::UpdateToggleState()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyButtonWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
-  FadeButton *button = static_cast<FadeButton *>(m_Widget);
+  FadeButton* button = static_cast<FadeButton*>(m_Widget);
 
   bool isFeedback = (path == m_FeedbackPath);
   bool isTrigger = (!isFeedback && path == m_TriggerPath);
@@ -200,7 +200,7 @@ void ToyButtonWidget::Recv(const QString &path, const OSCArgument *args, size_t 
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyButtonWidget::GetActionFromOSCArguments(const OSCArgument *args, size_t count, bool &toggle, bool &press) const
+bool ToyButtonWidget::GetActionFromOSCArguments(const OSCArgument* args, size_t count, bool& toggle, bool& press) const
 {
   if (args && count != 0)
   {
@@ -256,24 +256,24 @@ void ToyButtonWidget::onReleased()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyButtonGrid::ToyButtonGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyButtonGrid::ToyButtonGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_BUTTON_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyButtonGrid::CreateWidget()
+ToyWidget* ToyButtonGrid::CreateWidget()
 {
-  ToyButtonWidget *w = new ToyButtonWidget(this);
-  connect(w, SIGNAL(pressed(ToyButtonWidget *)), this, SLOT(onPressed(ToyButtonWidget *)));
-  connect(w, SIGNAL(released(ToyButtonWidget *)), this, SLOT(onReleased(ToyButtonWidget *)));
+  ToyButtonWidget* w = new ToyButtonWidget(this);
+  connect(w, SIGNAL(pressed(ToyButtonWidget*)), this, SLOT(onPressed(ToyButtonWidget*)));
+  connect(w, SIGNAL(released(ToyButtonWidget*)), this, SLOT(onReleased(ToyButtonWidget*)));
   return w;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyButtonGrid::SendButtonCommand(ToyButtonWidget *button, bool press)
+bool ToyButtonGrid::SendButtonCommand(ToyButtonWidget* button, bool press)
 {
   if (m_pClient && button && !button->GetPath().isEmpty())
   {
@@ -298,7 +298,7 @@ bool ToyButtonGrid::SendButtonCommand(ToyButtonWidget *button, bool press)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool ToyButtonGrid::SendButtonCommand(const QString &path, const QString &minStr, const QString &maxStr, bool press)
+bool ToyButtonGrid::SendButtonCommand(const QString& path, const QString& minStr, const QString& maxStr, bool press)
 {
   bool shouldSend = false;
   bool forceStrArg = false;
@@ -355,7 +355,7 @@ bool ToyButtonGrid::SendButtonCommand(const QString &path, const QString &minStr
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet && m_pClient->ToyClient_Send(local, packet, size))
       return true;
   }
@@ -365,14 +365,14 @@ bool ToyButtonGrid::SendButtonCommand(const QString &path, const QString &minStr
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonGrid::onPressed(ToyButtonWidget *button)
+void ToyButtonGrid::onPressed(ToyButtonWidget* button)
 {
   SendButtonCommand(button, /*press*/ true);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyButtonGrid::onReleased(ToyButtonWidget *button)
+void ToyButtonGrid::onReleased(ToyButtonWidget* button)
 {
   SendButtonCommand(button, /*press*/ false);
 }

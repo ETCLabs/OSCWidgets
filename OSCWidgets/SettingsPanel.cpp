@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-AddToyButton::AddToyButton(int type, QWidget *parent)
+AddToyButton::AddToyButton(int type, QWidget* parent)
   : m_Type(type)
   , QPushButton(parent)
 {
@@ -44,12 +44,12 @@ void AddToyButton::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-AdvancedPanel::AdvancedPanel(QWidget *parent)
+AdvancedPanel::AdvancedPanel(QWidget* parent)
   : QWidget(parent, Qt::Tool)
 {
   setWindowTitle(tr("Advanced Options"));
 
-  QGridLayout *layout = new QGridLayout(this);
+  QGridLayout* layout = new QGridLayout(this);
 
   int row = 0;
   m_EncoderDegreesPerTick = new QLineEdit(this);
@@ -87,7 +87,7 @@ AdvancedPanel::AdvancedPanel(QWidget *parent)
   layout->addWidget(m_FlickerRefreshRate, row, 1);
 
   ++row;
-  QPushButton *button = new QPushButton(tr("Restore Defaults"), this);
+  QPushButton* button = new QPushButton(tr("Restore Defaults"), this);
   QPalette pal(button->palette());
   pal.setColor(QPalette::Button, ERROR_COLOR);
   button->setPalette(pal);
@@ -149,10 +149,10 @@ void AdvancedPanel::onRestoreDefaultsClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-SettingsPanel::SettingsPanel(QWidget *parent)
+SettingsPanel::SettingsPanel(QWidget* parent)
   : QWidget(parent)
 {
-  QGridLayout *layout = new QGridLayout(this);
+  QGridLayout* layout = new QGridLayout(this);
 
   m_Mode = new QComboBox(this);
   m_Mode->addItem(tr("UDP"), static_cast<int>(OSCStream::FRAME_MODE_INVALID));
@@ -180,14 +180,14 @@ SettingsPanel::SettingsPanel(QWidget *parent)
   layout->addWidget(m_Port2Label, 3, 0, 1, 1);
   layout->addWidget(m_Port2, 3, 1, 1, 1);
 
-  QPushButton *button = new QPushButton(QIcon(":/assets/images/MenuIconNetwork.svg"), tr("Connect"), this);
+  QPushButton* button = new QPushButton(QIcon(":/assets/images/MenuIconNetwork.svg"), tr("Connect"), this);
   connect(button, SIGNAL(clicked(bool)), this, SLOT(onApplyClicked(bool)));
   layout->addWidget(button, 4, 0, 1, 2);
 
   int col = 2;
   const int numToyCols = 3;
 
-  QLabel *label = new QLabel(tr("New Widgets"), this);
+  QLabel* label = new QLabel(tr("New Widgets"), this);
   label->setAlignment(Qt::AlignCenter);
   layout->addWidget(label, 0, col, 1, numToyCols);
 
@@ -195,7 +195,7 @@ SettingsPanel::SettingsPanel(QWidget *parent)
   int addToyRow = 1;
   for (int i = 0; i < Toy::TOY_COUNT; i++)
   {
-    AddToyButton *addToyButton = new AddToyButton(i, this);
+    AddToyButton* addToyButton = new AddToyButton(i, this);
     addToyButton->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
     connect(addToyButton, SIGNAL(addToy(int)), this, SLOT(onAddToy(int)));
     layout->addWidget(addToyButton, addToyRow, col + addToyCol);
@@ -263,14 +263,14 @@ void SettingsPanel::UpdateMode()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void SettingsPanel::GetIP(QString &ip) const
+void SettingsPanel::GetIP(QString& ip) const
 {
   ip = m_Ip->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void SettingsPanel::SetIP(const QString &ip)
+void SettingsPanel::SetIP(const QString& ip)
 {
   m_Ip->setText(ip);
 }

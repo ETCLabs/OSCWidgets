@@ -33,18 +33,18 @@ class FadeXY : public FadeButton
   Q_OBJECT
 
 public:
-  FadeXY(QWidget *parent);
+  FadeXY(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetLabel(const QString &label);
-  virtual void SetPos(const QPointF &pos);
-  virtual void RecvPos(const QPointF &pos);
-  virtual void TriggerPos(const QPointF &pos);
-  virtual const QPointF &GetPos() const { return m_Pos; }
+  virtual void SetText(const QString& text);
+  virtual void SetLabel(const QString& label);
+  virtual void SetPos(const QPointF& pos);
+  virtual void RecvPos(const QPointF& pos);
+  virtual void TriggerPos(const QPointF& pos);
+  virtual const QPointF& GetPos() const { return m_Pos; }
   virtual bool GetMouseDown() const { return m_MouseDown; }
 
 signals:
-  void posChanged(const QPointF &pos);
+  void posChanged(const QPointF& pos);
 
 private slots:
   void onRecvTimeout();
@@ -54,7 +54,7 @@ protected:
   {
     bool pending;
     QPointF pos;
-    QTimer *timer;
+    QTimer* timer;
   };
 
   QPointF m_Pos;
@@ -65,15 +65,15 @@ protected:
 
   virtual void UpdateMargins();
   virtual void AutoSizeFont();
-  virtual void SetPosPrivate(const QPointF &pos, bool user);
-  virtual QPoint PosToWidgetPos(const QPointF &pos);
-  virtual QPointF WidgetPosToPos(const QPoint &pos);
-  virtual void ClipWidgetPosForPainting(const QRectF &r, QPoint &pos) const;
-  virtual void resizeEvent(QResizeEvent *event);
-  virtual void mousePressEvent(QMouseEvent *event);
-  virtual void mouseMoveEvent(QMouseEvent *event);
-  virtual void mouseReleaseEvent(QMouseEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void SetPosPrivate(const QPointF& pos, bool user);
+  virtual QPoint PosToWidgetPos(const QPointF& pos);
+  virtual QPointF WidgetPosToPos(const QPoint& pos);
+  virtual void ClipWidgetPosForPainting(const QRectF& r, QPoint& pos) const;
+  virtual void resizeEvent(QResizeEvent* event);
+  virtual void mousePressEvent(QMouseEvent* event);
+  virtual void mouseMoveEvent(QMouseEvent* event);
+  virtual void mouseReleaseEvent(QMouseEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -83,25 +83,25 @@ class ToyXYWidget : public ToyWidget
   Q_OBJECT
 
 public:
-  ToyXYWidget(QWidget *parent);
+  ToyXYWidget(QWidget* parent);
 
-  virtual const QPointF &GetPos() const;
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetTextColor(const QColor &textColor);
+  virtual const QPointF& GetPos() const;
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetTextColor(const QColor& textColor);
   virtual bool HasPath2() const { return true; }
   virtual bool HasFeedbackPath() const { return true; }
   virtual bool HasTriggerPath() const { return true; }
   virtual bool HasMinMax2() const { return true; }
-  virtual void SetLabel(const QString &label);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
+  virtual void SetLabel(const QString& label);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
 
 signals:
-  void posChanged(ToyXYWidget *);
+  void posChanged(ToyXYWidget*);
 
 private slots:
-  void onPosChanged(const QPointF &pos);
+  void onPosChanged(const QPointF& pos);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -111,13 +111,13 @@ class ToyXYGrid : public ToyGrid
   Q_OBJECT
 
 public:
-  ToyXYGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyXYGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
 private slots:
-  void onPosChanged(ToyXYWidget *);
+  void onPosChanged(ToyXYWidget*);
 
 protected:
-  virtual ToyWidget *CreateWidget();
+  virtual ToyWidget* CreateWidget();
   virtual QSize GetDefaultWidgetSize() const { return QSize(200, 200); }
 };
 

@@ -26,7 +26,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadePedal::FadePedal(QWidget *parent)
+FadePedal::FadePedal(QWidget* parent)
   : FadeButton(parent)
   , m_State(STATE_IDLE)
   , m_Elapsed(0)
@@ -155,7 +155,7 @@ void FadePedal::Tick(float value)
 {
   if (!m_Ticks.empty())
   {
-    const sTick &prevTick = m_Ticks.back();
+    const sTick& prevTick = m_Ticks.back();
     if (prevTick.value != value && prevTick.state != m_State)
       m_Ticks.push_back(sTick(m_State, 0, prevTick.value));  // zero step when state changes
   }
@@ -166,7 +166,7 @@ void FadePedal::Tick(float value)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadePedal::paintEvent(QPaintEvent * /*event*/)
+void FadePedal::paintEvent(QPaintEvent* /*event*/)
 {
   qreal dpr = devicePixelRatioF();
   if (dpr < 0)
@@ -193,7 +193,7 @@ void FadePedal::paintEvent(QPaintEvent * /*event*/)
     if (m_Hover > 0)
       brightness += (m_Hover * 0.2f);
 
-    const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+    const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
     if (!pixmap.isNull())
     {
       painter.setOpacity(1.0 - (brightness * 0.5));
@@ -244,8 +244,8 @@ void FadePedal::paintEvent(QPaintEvent * /*event*/)
 
       for (size_t i = 0; i < m_Ticks.size(); i++)
       {
-        const sTick &t = m_Ticks[i];
-        QPointF &p = m_Points[static_cast<int>(i)];  // end point
+        const sTick& t = m_Ticks[i];
+        QPointF& p = m_Points[static_cast<int>(i)];  // end point
 
         float percent = (t.elapsed * toPercent);
         p.setX(lineX - lineWidth * percent);
@@ -344,12 +344,12 @@ void FadePedal::onReleased()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyPedalWidget::ToyPedalWidget(QWidget *parent)
+ToyPedalWidget::ToyPedalWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("Min = Pedal Down\nMax = Pedal Up\n\nMin2 = Pedal Down Time (ms)\nMax2 = Pedal Up Time (ms)\n\nOSC Trigger:\nNo Arguments = Click\nArgument(1) = Press\nArgument(0) = Release");
 
-  FadePedal *pedal = new FadePedal(this);
+  FadePedal* pedal = new FadePedal(this);
 
   m_Min2 = QString::number(pedal->GetUpDuration());
   m_Max2 = QString::number(pedal->GetDownDuration());
@@ -364,23 +364,23 @@ ToyPedalWidget::ToyPedalWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetText(const QString &text)
+void ToyPedalWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadePedal *>(m_Widget)->setText(m_Text);
+  static_cast<FadePedal*>(m_Widget)->setText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetImagePath(const QString &imagePath)
+void ToyPedalWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadePedal *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadePedal*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetColor(const QColor &color)
+void ToyPedalWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -390,7 +390,7 @@ void ToyPedalWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetTextColor(const QColor &textColor)
+void ToyPedalWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -400,36 +400,36 @@ void ToyPedalWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetMin2(const QString &n)
+void ToyPedalWidget::SetMin2(const QString& n)
 {
   ToyWidget::SetMin2(n);
   unsigned int duration = m_Min2.toUInt();
-  static_cast<FadePedal *>(m_Widget)->SetUpDuration(duration);
+  static_cast<FadePedal*>(m_Widget)->SetUpDuration(duration);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetMax2(const QString &n)
+void ToyPedalWidget::SetMax2(const QString& n)
 {
   ToyWidget::SetMax2(n);
   unsigned int duration = m_Max2.toUInt();
-  static_cast<FadePedal *>(m_Widget)->SetDownDuration(duration);
+  static_cast<FadePedal*>(m_Widget)->SetDownDuration(duration);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::SetLabel(const QString &label)
+void ToyPedalWidget::SetLabel(const QString& label)
 {
-  static_cast<FadePedal *>(m_Widget)->SetLabel(label);
+  static_cast<FadePedal*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyPedalWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
-    FadePedal *pedal = static_cast<FadePedal *>(m_Widget);
+    FadePedal* pedal = static_cast<FadePedal*>(m_Widget);
 
     bool edge = false;
 
@@ -470,7 +470,7 @@ void ToyPedalWidget::Recv(const QString &path, const OSCArgument *args, size_t c
 
 void ToyPedalWidget::Update(unsigned int ms)
 {
-  static_cast<FadePedal *>(m_Widget)->Update(ms);
+  static_cast<FadePedal*>(m_Widget)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -482,7 +482,7 @@ void ToyPedalWidget::onTick(float value)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyPedalGrid::ToyPedalGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyPedalGrid::ToyPedalGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_PEDAL_GRID, pClient, parent, flags)
 {
   m_Timer = new QTimer(this);
@@ -499,10 +499,10 @@ ToyPedalGrid::ToyPedalGrid(Client *pClient, QWidget *parent, Qt::WindowFlags fla
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyPedalGrid::CreateWidget()
+ToyWidget* ToyPedalGrid::CreateWidget()
 {
-  ToyPedalWidget *w = new ToyPedalWidget(this);
-  connect(w, SIGNAL(tick(ToyPedalWidget *, float)), this, SLOT(onTick(ToyPedalWidget *, float)));
+  ToyPedalWidget* w = new ToyPedalWidget(this);
+  connect(w, SIGNAL(tick(ToyPedalWidget*, float)), this, SLOT(onTick(ToyPedalWidget*, float)));
   return w;
 }
 
@@ -541,7 +541,7 @@ void ToyPedalGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalGrid::AutoSize(const QSize &widgetSize)
+void ToyPedalGrid::AutoSize(const QSize& widgetSize)
 {
   int pressHeight = ((m_List.size() > 1) ? (m_Press->height() + MARGIN) : 0);
 
@@ -551,7 +551,7 @@ void ToyPedalGrid::AutoSize(const QSize &widgetSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyPedalGrid::onTick(ToyPedalWidget *pedal, float value)
+void ToyPedalGrid::onTick(ToyPedalWidget* pedal, float value)
 {
   if (m_pClient && pedal && !pedal->GetPath().isEmpty())
   {
@@ -568,7 +568,7 @@ void ToyPedalGrid::onTick(ToyPedalWidget *pedal, float value)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }
@@ -580,7 +580,7 @@ void ToyPedalGrid::onTimeout()
 {
   unsigned int ms = m_ElapsedTimer.Restart();
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyPedalWidget *>(*i)->Update(ms);
+    static_cast<ToyPedalWidget*>(*i)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -588,7 +588,7 @@ void ToyPedalGrid::onTimeout()
 void ToyPedalGrid::onPressPressed()
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyPedalWidget *>(*i)->GetPedal().Press();
+    static_cast<ToyPedalWidget*>(*i)->GetPedal().Press();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -596,7 +596,7 @@ void ToyPedalGrid::onPressPressed()
 void ToyPedalGrid::onPressReleased()
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyPedalWidget *>(*i)->GetPedal().Release();
+    static_cast<ToyPedalWidget*>(*i)->GetPedal().Release();
 }
 
 ////////////////////////////////////////////////////////////////////////////////

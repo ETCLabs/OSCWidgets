@@ -40,7 +40,7 @@ public:
     TICK_POS_RIGHT
   };
 
-  FadeMetro(QWidget *parent);
+  FadeMetro(QWidget* parent);
 
   virtual void ReCenter();
   virtual float GetPos() const { return m_Pos; }
@@ -49,8 +49,8 @@ public:
     m_Pos = pos;
     update();
   }
-  virtual void SetText(const QString &text);
-  virtual void SetLabel(const QString &label);
+  virtual void SetText(const QString& text);
+  virtual void SetLabel(const QString& label);
   virtual void Update(unsigned int ms);
   virtual float GetBPM() const { return m_BPM; }
   virtual void SetBPM(float bpm);
@@ -81,8 +81,8 @@ protected:
   virtual void UpdateSpeed();
   virtual void AutoSizeFont();
   virtual void UpdateMargins();
-  virtual void resizeEvent(QResizeEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void resizeEvent(QResizeEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -92,22 +92,22 @@ class ToyMetroWidget : public ToyWidget
   Q_OBJECT
 
 public:
-  ToyMetroWidget(QWidget *parent);
+  ToyMetroWidget(QWidget* parent);
 
-  virtual void SetText(const QString &text);
-  virtual void SetImagePath(const QString &imagePath);
-  virtual void SetColor(const QColor &color);
-  virtual void SetTextColor(const QColor &textColor);
+  virtual void SetText(const QString& text);
+  virtual void SetImagePath(const QString& imagePath);
+  virtual void SetColor(const QColor& color);
+  virtual void SetTextColor(const QColor& textColor);
   virtual bool HasTriggerPath() const { return true; }
-  virtual void SetBPM(const QString &bpm);
+  virtual void SetBPM(const QString& bpm);
   virtual bool HasBPM() const { return true; }
-  virtual void SetLabel(const QString &label);
-  virtual void Recv(const QString &path, const OSCArgument *args, size_t count);
+  virtual void SetLabel(const QString& label);
+  virtual void Recv(const QString& path, const OSCArgument* args, size_t count);
   virtual void Update(unsigned int ms);
-  virtual FadeMetro &GetMetro() { return *static_cast<FadeMetro *>(m_Widget); }
+  virtual FadeMetro& GetMetro() { return *static_cast<FadeMetro*>(m_Widget); }
 
 signals:
-  void tick(ToyMetroWidget *, int pos);
+  void tick(ToyMetroWidget*, int pos);
 
 private slots:
   void onTick(int pos);
@@ -120,13 +120,13 @@ class ToyMetroGrid : public ToyGrid
   Q_OBJECT
 
 public:
-  ToyMetroGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyMetroGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
   virtual void StartTimer();
   virtual void StopTimer();
 
 private slots:
-  void onTick(ToyMetroWidget *, int pos);
+  void onTick(ToyMetroWidget*, int pos);
   void onTimeout();
   void onPlayClicked(bool checked);
   void onPauseClicked(bool checked);
@@ -134,17 +134,17 @@ private slots:
   void onFanClicked(bool checked);
 
 protected:
-  QTimer *m_Timer;
+  QTimer* m_Timer;
   EosTimer m_ElapsedTimer;
-  FadeButton *m_Play;
-  FadeButton *m_Pause;
-  FadeButton *m_ReCenter;
-  FadeButton *m_Fan;
+  FadeButton* m_Play;
+  FadeButton* m_Pause;
+  FadeButton* m_ReCenter;
+  FadeButton* m_Fan;
 
-  virtual ToyWidget *CreateWidget();
+  virtual ToyWidget* CreateWidget();
   virtual QSize GetDefaultWidgetSize() const { return QSize(80, 120); }
   virtual void UpdateLayout();
-  virtual void AutoSize(const QSize &widgetSize);
+  virtual void AutoSize(const QSize& widgetSize);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

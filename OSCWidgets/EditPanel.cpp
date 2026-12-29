@@ -25,7 +25,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EditButton::EditButton(QWidget *parent)
+EditButton::EditButton(QWidget* parent)
   : QPushButton(parent)
   , m_Selected(false)
   , m_T(PI_PLUS_PI_2)
@@ -59,7 +59,7 @@ void EditButton::SetSelected(bool selected)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditButton::paintEvent(QPaintEvent *)
+void EditButton::paintEvent(QPaintEvent*)
 {
   if (m_Alpha > 0)
   {
@@ -91,58 +91,58 @@ void EditButton::onTick()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ButtonRow::ButtonRow(QWidget *parent)
+ButtonRow::ButtonRow(QWidget* parent)
   : QWidget(parent)
 {
-  QHBoxLayout *buttonLayout = new QHBoxLayout(this);
+  QHBoxLayout* buttonLayout = new QHBoxLayout(this);
   buttonLayout->setContentsMargins(0, 0, 0, 0);
   buttonLayout->setSpacing(4);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QPushButton *ButtonRow::AddButton()
+QPushButton* ButtonRow::AddButton()
 {
   return AddButton(QString());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QPushButton *ButtonRow::AddButton(const QString &text)
+QPushButton* ButtonRow::AddButton(const QString& text)
 {
-  QPushButton *button = new QPushButton(text, this);
+  QPushButton* button = new QPushButton(text, this);
   AddWidget(button);
   return button;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeButton *ButtonRow::AddFadeButton()
+FadeButton* ButtonRow::AddFadeButton()
 {
-  FadeButton *fadeButton = new FadeButton_NoTouch(this);
+  FadeButton* fadeButton = new FadeButton_NoTouch(this);
   AddWidget(fadeButton);
   return fadeButton;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ButtonRow::AddWidget(QWidget *w)
+void ButtonRow::AddWidget(QWidget* w)
 {
-  QLayout *buttonLayout = layout();
+  QLayout* buttonLayout = layout();
   if (buttonLayout)
     buttonLayout->addWidget(w);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EditPanel::EditPanel(EditPanelClient &client, QWidget *parent)
+EditPanel::EditPanel(EditPanelClient& client, QWidget* parent)
   : QWidget(parent, Qt::Window)
   , m_pClient(&client)
   , m_IgnoreEdits(0)
 {
   setAttribute(Qt::WA_DeleteOnClose);
 
-  QGridLayout *layout = new QGridLayout(this);
+  QGridLayout* layout = new QGridLayout(this);
 
   int row = 0;
   m_GridLabel = new QLabel(tr("Grid"), this);
@@ -167,7 +167,7 @@ EditPanel::EditPanel(EditPanelClient &client, QWidget *parent)
   layout->addWidget(m_PathLabel, row, 0);
   m_Path = new QLineEdit(this);
   connect(m_Path, SIGNAL(editingFinished()), this, SLOT(onEditingFinished()));
-  connect(m_Path, SIGNAL(textChanged(const QString &)), this, SLOT(onPathTextChanged(const QString &)));
+  connect(m_Path, SIGNAL(textChanged(const QString&)), this, SLOT(onPathTextChanged(const QString&)));
   layout->addWidget(m_Path, row, 1, 1, 2);
 
   ++row;
@@ -175,7 +175,7 @@ EditPanel::EditPanel(EditPanelClient &client, QWidget *parent)
   layout->addWidget(m_Path2Label, row, 0);
   m_Path2 = new QLineEdit(this);
   connect(m_Path2, SIGNAL(editingFinished()), this, SLOT(onEditingFinished()));
-  connect(m_Path2, SIGNAL(textChanged(const QString &)), this, SLOT(onPath2TextChanged(const QString &)));
+  connect(m_Path2, SIGNAL(textChanged(const QString&)), this, SLOT(onPath2TextChanged(const QString&)));
   layout->addWidget(m_Path2, row, 1, 1, 2);
 
   ++row;
@@ -238,9 +238,9 @@ EditPanel::EditPanel(EditPanelClient &client, QWidget *parent)
   layout->addWidget(m_TriggerPath, row, 1, 1, 2);
 
   ++row;
-  QLabel *label = new QLabel(tr("Icon"), this);
+  QLabel* label = new QLabel(tr("Icon"), this);
   layout->addWidget(label, row, 0);
-  ButtonRow *buttonRow = new ButtonRow(this);
+  ButtonRow* buttonRow = new ButtonRow(this);
   m_ImagePathButton = buttonRow->AddFadeButton();
   SetToolTips(tr("Image files are referenced relative to the *.oscwidgets.txt file"), label, m_ImagePathButton);
   m_ImagePathButton->setFixedSize(40, 40);
@@ -278,14 +278,14 @@ EditPanel::EditPanel(EditPanelClient &client, QWidget *parent)
   layout->addWidget(buttonRow, row, 0, 1, 3);
 
   ++row;
-  QPushButton *button = new QPushButton(tr("Done"), this);
+  QPushButton* button = new QPushButton(tr("Done"), this);
   connect(button, SIGNAL(clicked(bool)), this, SLOT(onDoneClicked(bool)));
   layout->addWidget(button, row, 0, 1, 3);
 
   ++row;
-  QGroupBox *group = new QGroupBox(tr("Notes"), this);
+  QGroupBox* group = new QGroupBox(tr("Notes"), this);
   group->setFixedWidth(200);
-  QGridLayout *groupLayout = new QGridLayout(group);
+  QGridLayout* groupLayout = new QGridLayout(group);
   layout->addWidget(group, 0, 4, row, 1);
 
   m_Help = new QLabel(group);
@@ -304,7 +304,7 @@ EditPanel::~EditPanel()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetToolTips(const QString &text, QWidget *label, QWidget *widget)
+void EditPanel::SetToolTips(const QString& text, QWidget* label, QWidget* widget)
 {
   if (label)
     label->setToolTip(text);
@@ -374,28 +374,28 @@ void EditPanel::SetHiddenEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetText(QString &text) const
+void EditPanel::GetText(QString& text) const
 {
   text = m_Text->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetText(const QString &text)
+void EditPanel::SetText(const QString& text)
 {
   m_Text->setText(text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetImagePath(QString &imagePath) const
+void EditPanel::GetImagePath(QString& imagePath) const
 {
   imagePath = m_ImagePath;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetImagePath(const QString &imagePath)
+void EditPanel::SetImagePath(const QString& imagePath)
 {
   if (m_ImagePath != imagePath)
   {
@@ -406,14 +406,14 @@ void EditPanel::SetImagePath(const QString &imagePath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetImagePath2(QString &imagePath2) const
+void EditPanel::GetImagePath2(QString& imagePath2) const
 {
   imagePath2 = m_ImagePath2;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetImagePath2(const QString &imagePath2)
+void EditPanel::SetImagePath2(const QString& imagePath2)
 {
   if (m_ImagePath2 != imagePath2)
   {
@@ -477,14 +477,14 @@ void EditPanel::UpdateLocal(bool primaryPath)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetPath(QString &path) const
+void EditPanel::GetPath(QString& path) const
 {
   path = m_Path->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetPath(const QString &path)
+void EditPanel::SetPath(const QString& path)
 {
   m_IgnoreEdits++;
   m_Path->setText(path);
@@ -504,14 +504,14 @@ void EditPanel::SetPathEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetPath2(QString &path) const
+void EditPanel::GetPath2(QString& path) const
 {
   path = m_Path2->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetPath2(const QString &path)
+void EditPanel::SetPath2(const QString& path)
 {
   m_IgnoreEdits++;
   m_Path2->setText(path);
@@ -531,14 +531,14 @@ void EditPanel::SetPath2Enabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetLabelPath(QString &labelPath) const
+void EditPanel::GetLabelPath(QString& labelPath) const
 {
   labelPath = m_LabelPath->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetLabelPath(const QString &labelPath)
+void EditPanel::SetLabelPath(const QString& labelPath)
 {
   m_LabelPath->setText(labelPath);
 }
@@ -553,14 +553,14 @@ void EditPanel::SetLabelPathEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetFeedbackPath(QString &feedbackPath) const
+void EditPanel::GetFeedbackPath(QString& feedbackPath) const
 {
   feedbackPath = m_FeedbackPath->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetFeedbackPath(const QString &feedbackPath)
+void EditPanel::SetFeedbackPath(const QString& feedbackPath)
 {
   m_FeedbackPath->setText(feedbackPath);
 }
@@ -575,14 +575,14 @@ void EditPanel::SetFeedbackPathEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetTriggerPath(QString &triggerPath) const
+void EditPanel::GetTriggerPath(QString& triggerPath) const
 {
   triggerPath = m_TriggerPath->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetTriggerPath(const QString &triggerPath)
+void EditPanel::SetTriggerPath(const QString& triggerPath)
 {
   m_TriggerPath->setText(triggerPath);
 }
@@ -597,14 +597,14 @@ void EditPanel::SetTriggerPathEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetColor(QColor &color) const
+void EditPanel::GetColor(QColor& color) const
 {
   color = m_Color->palette().color(QPalette::Button);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetColor(const QColor &color)
+void EditPanel::SetColor(const QColor& color)
 {
   QPalette pal(m_Color->palette());
   pal.setColor(QPalette::Button, color);
@@ -617,14 +617,14 @@ void EditPanel::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetColor2(QColor &color2) const
+void EditPanel::GetColor2(QColor& color2) const
 {
   color2 = m_Color2->palette().color(QPalette::Button);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetColor2(const QColor &color2)
+void EditPanel::SetColor2(const QColor& color2)
 {
   QPalette pal(m_Color2->palette());
   pal.setColor(QPalette::Button, color2);
@@ -644,14 +644,14 @@ void EditPanel::SetColor2Enabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetTextColor(QColor &textColor) const
+void EditPanel::GetTextColor(QColor& textColor) const
 {
   textColor = m_TextColor->palette().color(QPalette::ButtonText);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetTextColor(const QColor &textColor)
+void EditPanel::SetTextColor(const QColor& textColor)
 {
   QPalette pal(m_TextColor->palette());
   pal.setColor(QPalette::ButtonText, textColor);
@@ -671,14 +671,14 @@ void EditPanel::SetTextColorEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetTextColor2(QColor &textColor2) const
+void EditPanel::GetTextColor2(QColor& textColor2) const
 {
   textColor2 = m_TextColor2->palette().color(QPalette::ButtonText);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetTextColor2(const QColor &textColor2)
+void EditPanel::SetTextColor2(const QColor& textColor2)
 {
   QPalette pal(m_TextColor2->palette());
   pal.setColor(QPalette::ButtonText, textColor2);
@@ -698,28 +698,28 @@ void EditPanel::SetTextColor2Enabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetMin(QString &n) const
+void EditPanel::GetMin(QString& n) const
 {
   n = m_Min->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetMin(const QString &n)
+void EditPanel::SetMin(const QString& n)
 {
   m_Min->setText(n);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetMax(QString &n) const
+void EditPanel::GetMax(QString& n) const
 {
   n = m_Max->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetMax(const QString &n)
+void EditPanel::SetMax(const QString& n)
 {
   m_Max->setText(n);
 }
@@ -735,28 +735,28 @@ void EditPanel::SetMinMaxEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetMin2(QString &n) const
+void EditPanel::GetMin2(QString& n) const
 {
   n = m_Min2->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetMin2(const QString &n)
+void EditPanel::SetMin2(const QString& n)
 {
   m_Min2->setText(n);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetMax2(QString &n) const
+void EditPanel::GetMax2(QString& n) const
 {
   n = m_Max2->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetMax2(const QString &n)
+void EditPanel::SetMax2(const QString& n)
 {
   m_Max2->setText(n);
 }
@@ -772,14 +772,14 @@ void EditPanel::SetMinMax2Enabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::GetBPM(QString &n) const
+void EditPanel::GetBPM(QString& n) const
 {
   n = m_BPM->text();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetBPM(const QString &n)
+void EditPanel::SetBPM(const QString& n)
 {
   m_BPM->setText(n);
 }
@@ -794,14 +794,14 @@ void EditPanel::SetBPMEnabled(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::SetHelpText(const QString &text)
+void EditPanel::SetHelpText(const QString& text)
 {
   m_Help->setText(text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::closeEvent(QCloseEvent *event)
+void EditPanel::closeEvent(QCloseEvent* event)
 {
   QWidget::closeEvent(event);
   emit done();
@@ -830,7 +830,7 @@ void EditPanel::onHiddenStateChanged(int /*state*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::onPathTextChanged(const QString & /*text*/)
+void EditPanel::onPathTextChanged(const QString& /*text*/)
 {
   if (m_IgnoreEdits == 0)
     UpdateLocal(/*primaryPath*/ true);
@@ -838,7 +838,7 @@ void EditPanel::onPathTextChanged(const QString & /*text*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void EditPanel::onPath2TextChanged(const QString & /*text*/)
+void EditPanel::onPath2TextChanged(const QString& /*text*/)
 {
   if (m_IgnoreEdits == 0)
     UpdateLocal(/*primaryPath*/ false);
@@ -873,7 +873,7 @@ void EditPanel::onLocalStateChanged(int /*state*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool EditPanel::GetImageFile(QString &path)
+bool EditPanel::GetImageFile(QString& path)
 {
   QList<QByteArray> formats = QImageReader::supportedImageFormats();
 
@@ -910,9 +910,9 @@ void EditPanel::onImagePathButtonClicked(bool /*checked*/)
   if (!m_ImagePath.isEmpty())
   {
     QMenu menu(this);
-    QAction *browseAction = menu.addAction(QIcon(":/assets/images/MenuIconOpen.svg"), tr("Browse..."));
-    QAction *clearAction = menu.addAction(QIcon(":/assets/images/MenuIconTrash.svg"), tr("Clear"));
-    QAction *result = menu.exec(QCursor::pos());
+    QAction* browseAction = menu.addAction(QIcon(":/assets/images/MenuIconOpen.svg"), tr("Browse..."));
+    QAction* clearAction = menu.addAction(QIcon(":/assets/images/MenuIconTrash.svg"), tr("Clear"));
+    QAction* result = menu.exec(QCursor::pos());
     if (result == clearAction)
       shouldBrowse = false;
     else if (result != browseAction)
@@ -942,9 +942,9 @@ void EditPanel::onImagePath2ButtonClicked(bool /*checked*/)
   if (!m_ImagePath2.isEmpty())
   {
     QMenu menu(this);
-    QAction *browseAction = menu.addAction(QIcon(":/assets/images/MenuIconOpen.svg"), tr("Browse..."));
-    QAction *clearAction = menu.addAction(QIcon(":/assets/images/MenuIconTrash.svg"), tr("Clear"));
-    QAction *result = menu.exec(QCursor::pos());
+    QAction* browseAction = menu.addAction(QIcon(":/assets/images/MenuIconOpen.svg"), tr("Browse..."));
+    QAction* clearAction = menu.addAction(QIcon(":/assets/images/MenuIconTrash.svg"), tr("Clear"));
+    QAction* result = menu.exec(QCursor::pos());
     if (result == clearAction)
       shouldBrowse = false;
     else if (result != browseAction)

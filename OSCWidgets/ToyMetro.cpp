@@ -26,7 +26,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeMetro::FadeMetro(QWidget *parent)
+FadeMetro::FadeMetro(QWidget* parent)
   : FadeButton(parent)
   , m_TextMargin(0)
   , m_LabelMargin(0)
@@ -53,7 +53,7 @@ void FadeMetro::ReCenter()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeMetro::SetText(const QString &text)
+void FadeMetro::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -65,7 +65,7 @@ void FadeMetro::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeMetro::SetLabel(const QString &label)
+void FadeMetro::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -201,7 +201,7 @@ void FadeMetro::Update(unsigned int ms)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeMetro::resizeEvent(QResizeEvent *event)
+void FadeMetro::resizeEvent(QResizeEvent* event)
 {
   FadeButton::resizeEvent(event);
   UpdateMargins();
@@ -210,7 +210,7 @@ void FadeMetro::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeMetro::paintEvent(QPaintEvent * /*event*/)
+void FadeMetro::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
 
@@ -220,7 +220,7 @@ void FadeMetro::paintEvent(QPaintEvent * /*event*/)
   clip.addRoundedRect(m_MetroRect, ROUNDED, ROUNDED);
   painter.setClipPath(clip);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     painter.drawPixmap(m_MetroRect.x() + qRound((m_MetroRect.width() - pixmap.width()) * 0.5), m_MetroRect.y() + qRound((m_MetroRect.height() - pixmap.height()) * 0.5), pixmap);
@@ -316,7 +316,7 @@ void FadeMetro::onClicked(bool /*checked*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyMetroWidget::ToyMetroWidget(QWidget *parent)
+ToyMetroWidget::ToyMetroWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("If Min or Max blank, tick on center\n\nOtherwise, tick at ends\n\nOSC Trigger:\nNo Arguments = Play\nArgument(0) = Pause\nArgument(1) = Play");
@@ -327,7 +327,7 @@ ToyMetroWidget::ToyMetroWidget(QWidget *parent)
   m_Widget = new FadeMetro(this);
   connect(m_Widget, SIGNAL(tick(int)), this, SLOT(onTick(int)));
 
-  m_BPM = QString::number(static_cast<FadeMetro *>(m_Widget)->GetBPM());
+  m_BPM = QString::number(static_cast<FadeMetro*>(m_Widget)->GetBPM());
 
   QPalette pal(m_Widget->palette());
   m_Color = pal.color(QPalette::Button);
@@ -336,23 +336,23 @@ ToyMetroWidget::ToyMetroWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetText(const QString &text)
+void ToyMetroWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeMetro *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeMetro*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetImagePath(const QString &imagePath)
+void ToyMetroWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeMetro *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeMetro*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetColor(const QColor &color)
+void ToyMetroWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -362,7 +362,7 @@ void ToyMetroWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetTextColor(const QColor &textColor)
+void ToyMetroWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -372,23 +372,23 @@ void ToyMetroWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetBPM(const QString &bpm)
+void ToyMetroWidget::SetBPM(const QString& bpm)
 {
   ToyWidget::SetBPM(bpm);
   float n = m_BPM.toFloat();
-  static_cast<FadeMetro *>(m_Widget)->SetBPM(qBound(0.0f, n, 600.0f));
+  static_cast<FadeMetro*>(m_Widget)->SetBPM(qBound(0.0f, n, 600.0f));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::SetLabel(const QString &label)
+void ToyMetroWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeMetro *>(m_Widget)->SetLabel(label);
+  static_cast<FadeMetro*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyMetroWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
@@ -400,7 +400,7 @@ void ToyMetroWidget::Recv(const QString &path, const OSCArgument *args, size_t c
         paused = false;
     }
 
-    static_cast<FadeMetro *>(m_Widget)->SetPaused(paused);
+    static_cast<FadeMetro*>(m_Widget)->SetPaused(paused);
   }
   else
   {
@@ -419,7 +419,7 @@ void ToyMetroWidget::Recv(const QString &path, const OSCArgument *args, size_t c
 
 void ToyMetroWidget::Update(unsigned int ms)
 {
-  static_cast<FadeMetro *>(m_Widget)->Update(ms);
+  static_cast<FadeMetro*>(m_Widget)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -431,7 +431,7 @@ void ToyMetroWidget::onTick(int pos)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyMetroGrid::ToyMetroGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyMetroGrid::ToyMetroGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_METRO_GRID, pClient, parent, flags)
 {
   m_Timer = new QTimer(this);
@@ -459,10 +459,10 @@ ToyMetroGrid::ToyMetroGrid(Client *pClient, QWidget *parent, Qt::WindowFlags fla
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyMetroGrid::CreateWidget()
+ToyWidget* ToyMetroGrid::CreateWidget()
 {
-  ToyMetroWidget *w = new ToyMetroWidget(this);
-  connect(w, SIGNAL(tick(ToyMetroWidget *, int)), this, SLOT(onTick(ToyMetroWidget *, int)));
+  ToyMetroWidget* w = new ToyMetroWidget(this);
+  connect(w, SIGNAL(tick(ToyMetroWidget*, int)), this, SLOT(onTick(ToyMetroWidget*, int)));
   return w;
 }
 
@@ -546,7 +546,7 @@ void ToyMetroGrid::UpdateLayout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroGrid::AutoSize(const QSize &widgetSize)
+void ToyMetroGrid::AutoSize(const QSize& widgetSize)
 {
   QSize autoSize(m_GridSize.width() * widgetSize.width() + MARGIN2, m_GridSize.height() * widgetSize.height() + MARGIN2);
 
@@ -564,7 +564,7 @@ void ToyMetroGrid::AutoSize(const QSize &widgetSize)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyMetroGrid::onTick(ToyMetroWidget *metro, int pos)
+void ToyMetroGrid::onTick(ToyMetroWidget* metro, int pos)
 {
   if (m_pClient && metro && !metro->GetPath().isEmpty())
   {
@@ -625,7 +625,7 @@ void ToyMetroGrid::onTick(ToyMetroWidget *metro, int pos)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }
@@ -637,7 +637,7 @@ void ToyMetroGrid::onTimeout()
 {
   unsigned int ms = m_ElapsedTimer.Restart();
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyMetroWidget *>(*i)->Update(ms);
+    static_cast<ToyMetroWidget*>(*i)->Update(ms);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -645,7 +645,7 @@ void ToyMetroGrid::onTimeout()
 void ToyMetroGrid::onPlayClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyMetroWidget *>(*i)->GetMetro().SetPaused(false);
+    static_cast<ToyMetroWidget*>(*i)->GetMetro().SetPaused(false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -653,7 +653,7 @@ void ToyMetroGrid::onPlayClicked(bool /*checked*/)
 void ToyMetroGrid::onPauseClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyMetroWidget *>(*i)->GetMetro().SetPaused(true);
+    static_cast<ToyMetroWidget*>(*i)->GetMetro().SetPaused(true);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -661,7 +661,7 @@ void ToyMetroGrid::onPauseClicked(bool /*checked*/)
 void ToyMetroGrid::onReCenterClicked(bool /*checked*/)
 {
   for (WIDGET_LIST::const_iterator i = m_List.begin(); i != m_List.end(); i++)
-    static_cast<ToyMetroWidget *>(*i)->GetMetro().ReCenter();
+    static_cast<ToyMetroWidget*>(*i)->GetMetro().ReCenter();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -673,7 +673,7 @@ void ToyMetroGrid::onFanClicked(bool /*checked*/)
   {
     float t = static_cast<float>(TWO_PI / count);
     for (size_t i = 0; i < count; i++)
-      static_cast<ToyMetroWidget *>(m_List[i])->GetMetro().SetPos(t * i);
+      static_cast<ToyMetroWidget*>(m_List[i])->GetMetro().SetPos(t * i);
   }
 }
 

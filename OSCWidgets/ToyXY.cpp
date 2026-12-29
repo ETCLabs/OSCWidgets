@@ -24,7 +24,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeXY::FadeXY(QWidget *parent)
+FadeXY::FadeXY(QWidget* parent)
   : FadeButton(parent)
   , m_TextMargin(0)
   , m_LabelMargin(0)
@@ -39,7 +39,7 @@ FadeXY::FadeXY(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::SetText(const QString &text)
+void FadeXY::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -51,7 +51,7 @@ void FadeXY::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::SetLabel(const QString &label)
+void FadeXY::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -63,14 +63,14 @@ void FadeXY::SetLabel(const QString &label)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::SetPos(const QPointF &pos)
+void FadeXY::SetPos(const QPointF& pos)
 {
   SetPosPrivate(pos, /*user*/ false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::SetPosPrivate(const QPointF &pos, bool user)
+void FadeXY::SetPosPrivate(const QPointF& pos, bool user)
 {
   if (m_Pos != pos)
   {
@@ -83,7 +83,7 @@ void FadeXY::SetPosPrivate(const QPointF &pos, bool user)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::RecvPos(const QPointF &pos)
+void FadeXY::RecvPos(const QPointF& pos)
 {
   if (m_MouseDown)
   {
@@ -104,7 +104,7 @@ void FadeXY::RecvPos(const QPointF &pos)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::TriggerPos(const QPointF &pos)
+void FadeXY::TriggerPos(const QPointF& pos)
 {
   if (!m_MouseDown)
     SetPosPrivate(pos, /*user*/ true);
@@ -122,14 +122,14 @@ void FadeXY::AutoSizeFont()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QPoint FadeXY::PosToWidgetPos(const QPointF &pos)
+QPoint FadeXY::PosToWidgetPos(const QPointF& pos)
 {
   return QPoint(qRound((double)width() * pos.x()), m_TextMargin + qRound((double)height() - m_LabelMargin - m_TextMargin) * (1.0f - pos.y()));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QPointF FadeXY::WidgetPosToPos(const QPoint &pos)
+QPointF FadeXY::WidgetPosToPos(const QPoint& pos)
 {
   float w = width();
   float h = (height() - m_TextMargin - m_LabelMargin);
@@ -140,7 +140,7 @@ QPointF FadeXY::WidgetPosToPos(const QPoint &pos)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::ClipWidgetPosForPainting(const QRectF &r, QPoint &pos) const
+void FadeXY::ClipWidgetPosForPainting(const QRectF& r, QPoint& pos) const
 {
   int minX = (r.x() + BORDER + 1);
   if (pos.x() < minX)
@@ -184,7 +184,7 @@ void FadeXY::UpdateMargins()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::resizeEvent(QResizeEvent *event)
+void FadeXY::resizeEvent(QResizeEvent* event)
 {
   UpdateMargins();
   FadeButton::resizeEvent(event);
@@ -192,7 +192,7 @@ void FadeXY::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::mousePressEvent(QMouseEvent *event)
+void FadeXY::mousePressEvent(QMouseEvent* event)
 {
   FadeButton::mousePressEvent(event);
   if (event->button() != Qt::RightButton)
@@ -205,7 +205,7 @@ void FadeXY::mousePressEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::mouseMoveEvent(QMouseEvent *event)
+void FadeXY::mouseMoveEvent(QMouseEvent* event)
 {
   FadeButton::mouseMoveEvent(event);
   SetPosPrivate(WidgetPosToPos(event->pos()), /*user*/ true);
@@ -213,7 +213,7 @@ void FadeXY::mouseMoveEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::mouseReleaseEvent(QMouseEvent *event)
+void FadeXY::mouseReleaseEvent(QMouseEvent* event)
 {
   FadeButton::mouseReleaseEvent(event);
   m_MouseDown = false;
@@ -224,7 +224,7 @@ void FadeXY::mouseReleaseEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeXY::paintEvent(QPaintEvent * /*event*/)
+void FadeXY::paintEvent(QPaintEvent* /*event*/)
 {
   QRectF r(rect());
   r.adjust(1 + HALF_BORDER, 1 + HALF_BORDER + m_TextMargin, -1 - HALF_BORDER, -1 - HALF_BORDER - m_LabelMargin);
@@ -249,7 +249,7 @@ void FadeXY::paintEvent(QPaintEvent * /*event*/)
   clip.addRoundedRect(r, ROUNDED, ROUNDED);
   painter.setClipPath(clip);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     painter.drawPixmap(r.x() + qRound((r.width() - pixmap.width()) * 0.5), r.y() + qRound((r.height() - pixmap.height()) * 0.5), pixmap);
@@ -320,7 +320,7 @@ void FadeXY::onRecvTimeout()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyXYWidget::ToyXYWidget(QWidget *parent)
+ToyXYWidget::ToyXYWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("OSC Output = X\nOSC Output 2 = Y\n\nLeave OSC Output 2 blank for single, combined (X,Y) output\n\nMin = Left\nMax = Right\n\nMin2 = Bottom\nMax2 = Top");
@@ -331,7 +331,7 @@ ToyXYWidget::ToyXYWidget(QWidget *parent)
   m_Max2 = "1";
 
   m_Widget = new FadeXY(this);
-  connect(m_Widget, SIGNAL(posChanged(const QPointF &)), this, SLOT(onPosChanged(const QPointF &)));
+  connect(m_Widget, SIGNAL(posChanged(const QPointF&)), this, SLOT(onPosChanged(const QPointF&)));
 
   QPalette pal(m_Widget->palette());
   m_Color = pal.color(QPalette::Button);
@@ -340,30 +340,30 @@ ToyXYWidget::ToyXYWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-const QPointF &ToyXYWidget::GetPos() const
+const QPointF& ToyXYWidget::GetPos() const
 {
-  return static_cast<FadeXY *>(m_Widget)->GetPos();
+  return static_cast<FadeXY*>(m_Widget)->GetPos();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::SetText(const QString &text)
+void ToyXYWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeXY *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeXY*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::SetImagePath(const QString &imagePath)
+void ToyXYWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeXY *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeXY*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::SetColor(const QColor &color)
+void ToyXYWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -373,7 +373,7 @@ void ToyXYWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::SetTextColor(const QColor &textColor)
+void ToyXYWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -383,14 +383,14 @@ void ToyXYWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::SetLabel(const QString &label)
+void ToyXYWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeXY *>(m_Widget)->SetLabel(label);
+  static_cast<FadeXY*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyXYWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (args && count > 0)
   {
@@ -398,7 +398,7 @@ void ToyXYWidget::Recv(const QString &path, const OSCArgument *args, size_t coun
     bool isTrigger = (!isFeedback && path == m_TriggerPath);
     if (isFeedback || isTrigger)
     {
-      FadeXY *xy = static_cast<FadeXY *>(m_Widget);
+      FadeXY* xy = static_cast<FadeXY*>(m_Widget);
 
       QPointF pos(0, 0);
 
@@ -436,30 +436,30 @@ void ToyXYWidget::Recv(const QString &path, const OSCArgument *args, size_t coun
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYWidget::onPosChanged(const QPointF & /*pos*/)
+void ToyXYWidget::onPosChanged(const QPointF& /*pos*/)
 {
   emit posChanged(this);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyXYGrid::ToyXYGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyXYGrid::ToyXYGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_XY_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyXYGrid::CreateWidget()
+ToyWidget* ToyXYGrid::CreateWidget()
 {
-  ToyXYWidget *w = new ToyXYWidget(this);
-  connect(w, SIGNAL(posChanged(ToyXYWidget *)), this, SLOT(onPosChanged(ToyXYWidget *)));
+  ToyXYWidget* w = new ToyXYWidget(this);
+  connect(w, SIGNAL(posChanged(ToyXYWidget*)), this, SLOT(onPosChanged(ToyXYWidget*)));
   return w;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyXYGrid::onPosChanged(ToyXYWidget *xy)
+void ToyXYGrid::onPosChanged(ToyXYWidget* xy)
 {
   if (m_pClient && xy && !(xy->GetPath().isEmpty() && xy->GetPath2().isEmpty()))
   {
@@ -488,7 +488,7 @@ void ToyXYGrid::onPosChanged(ToyXYWidget *xy)
       packetWriter.AddFloat32(y);
 
       size_t size;
-      char *packet = packetWriter.Create(size);
+      char* packet = packetWriter.Create(size);
       if (packet)
         m_pClient->ToyClient_Send(local, packet, size);
     }
@@ -501,7 +501,7 @@ void ToyXYGrid::onPosChanged(ToyXYWidget *xy)
       packetWriter.AddFloat32(x);
 
       size_t size;
-      char *packet = packetWriter.Create(size);
+      char* packet = packetWriter.Create(size);
       if (packet)
         m_pClient->ToyClient_Send(local, packet, size);
 

@@ -43,13 +43,13 @@ class Toys : public QObject
   Q_OBJECT
 
 public:
-  typedef std::vector<Toy *> TOY_LIST;
+  typedef std::vector<Toy*> TOY_LIST;
 
-  Toys(Toy::Client *pClient, QWidget *pParent);
+  Toys(Toy::Client* pClient, QWidget* pParent);
 
   virtual void Clear();
-  virtual Toy *AddToy(Toy::EnumToyType type);
-  const TOY_LIST &GetList() const { return m_List; }
+  virtual Toy* AddToy(Toy::EnumToyType type);
+  const TOY_LIST& GetList() const { return m_List; }
   virtual bool GetFramesEnabled() const { return m_FramesEnabled; }
   virtual void SetFramesEnabled(bool b);
   virtual bool GetTopMost() const { return m_TopMost; }
@@ -58,9 +58,9 @@ public:
   virtual int GetOpacity() const { return m_Opacity; }
   virtual void SetOpacity(int opacity);
   virtual void ClearLabels();
-  virtual void Recv(char *data, size_t len);
-  virtual bool Save(EosLog &log, const QString &path, QStringList &lines);
-  virtual bool Load(EosLog &log, const QString &path, QStringList &lines, int &index);
+  virtual void Recv(char* data, size_t len);
+  virtual bool Save(EosLog& log, const QString& path, QStringList& lines);
+  virtual bool Load(EosLog& log, const QString& path, QStringList& lines, int& index);
   virtual void ActivateToy(size_t index);
   virtual void ActivateToys(Toy::EnumToyType toyType);
   virtual void ActivateAllToys(bool b);
@@ -76,13 +76,13 @@ signals:
 
 private slots:
   void onRecvWidgetsChanged();
-  void onToyClosing(Toy *toy);
+  void onToyClosing(Toy* toy);
   void onToyChanged();
   void onToyToggledMainWindow();
 
 protected:
-  Toy::Client *m_pClient;
-  QWidget *m_pParent;
+  Toy::Client* m_pClient;
+  QWidget* m_pParent;
   TOY_LIST m_List;
   bool m_FramesEnabled;
   bool m_TopMost;

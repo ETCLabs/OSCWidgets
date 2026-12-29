@@ -39,27 +39,27 @@ class EditFrame : public QWidget
   Q_OBJECT
 
 public:
-  EditFrame(QWidget *parent);
+  EditFrame(QWidget* parent);
 
   virtual void InitEditMode();
   virtual void ShutdownEditMode();
-  virtual void Translate(const QPoint &delta, bool snap);
-  virtual void SetPos(const QPoint &pos);
+  virtual void Translate(const QPoint& delta, bool snap);
+  virtual void SetPos(const QPoint& pos);
   virtual bool GetSelected() const { return m_Selected; }
   virtual void SetSelected(bool b);
-  virtual void ClipPos(QPoint &pos) const;
+  virtual void ClipPos(QPoint& pos) const;
 
 signals:
-  void pressed(EditFrame *editFrame, bool clearPrevSelection);
-  void translated(EditFrame *editFrame, const QPoint &delta);
-  void grabbed(EditFrame *editFrame);
-  void gridResized(EditFrame *editFrame, const QSize &gridSize);
-  void raised(EditFrame *editFrame);
-  void lowered(EditFrame *editFrame);
-  void deleted(EditFrame *editFrame);
+  void pressed(EditFrame* editFrame, bool clearPrevSelection);
+  void translated(EditFrame* editFrame, const QPoint& delta);
+  void grabbed(EditFrame* editFrame);
+  void gridResized(EditFrame* editFrame, const QSize& gridSize);
+  void raised(EditFrame* editFrame);
+  void lowered(EditFrame* editFrame);
+  void deleted(EditFrame* editFrame);
 
 private slots:
-  void onGridResized(size_t Id, const QSize &gridSize);
+  void onGridResized(size_t Id, const QSize& gridSize);
   void onRaise();
   void onLower();
   void onDelete();
@@ -87,12 +87,12 @@ protected:
   QRect m_MouseGrabGeometry;
   bool m_Selected;
 
-  virtual void contextMenuEvent(QContextMenuEvent *event);
-  virtual void mousePressEvent(QMouseEvent *event);
-  virtual void mouseMoveEvent(QMouseEvent *event);
-  virtual void mouseReleaseEvent(QMouseEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
-  virtual EnumGeomMode GetGeomModeForPos(const QPoint &pos) const;
+  virtual void contextMenuEvent(QContextMenuEvent* event);
+  virtual void mousePressEvent(QMouseEvent* event);
+  virtual void mouseMoveEvent(QMouseEvent* event);
+  virtual void mouseReleaseEvent(QMouseEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
+  virtual EnumGeomMode GetGeomModeForPos(const QPoint& pos) const;
   virtual void SetGeomMode(EnumGeomMode geomMode);
   virtual void SetMouseDown(bool b);
   virtual void UpdateCursor();
@@ -112,8 +112,8 @@ public:
       , editFrame(0)
     {
     }
-    Toy *toy;
-    EditFrame *editFrame;
+    Toy* toy;
+    EditFrame* editFrame;
   };
 
   typedef std::vector<sFrame> FRAME_LIST;
@@ -123,31 +123,31 @@ public:
     GRID_SPACING = 10
   };
 
-  ToyWindowTab(QWidget *parent);
+  ToyWindowTab(QWidget* parent);
 
   virtual void SetShowGrid(bool b);
   virtual void SetMode(ToyWidget::EnumMode mode);
-  virtual Toy *AddToy(Toy::EnumToyType type, const QSize &gridSize, const QPoint &pos, bool clipToBounds, Toy::Client *pClient);
-  virtual bool RemoveToy(Toy *toy);
-  virtual const FRAME_LIST &GetFrames() const { return m_Frames; }
+  virtual Toy* AddToy(Toy::EnumToyType type, const QSize& gridSize, const QPoint& pos, bool clipToBounds, Toy::Client* pClient);
+  virtual bool RemoveToy(Toy* toy);
+  virtual const FRAME_LIST& GetFrames() const { return m_Frames; }
   virtual void ClearLabels();
-  virtual void AddRecvWidgets(Toy::RECV_WIDGETS &recvWidgets) const;
+  virtual void AddRecvWidgets(Toy::RECV_WIDGETS& recvWidgets) const;
   virtual void ClearSelection();
   virtual void SelectAll();
-  virtual void SetToySelected(Toy *toy, bool b);
-  virtual void TranslateSelection(const QPoint &delta, bool snap);
+  virtual void SetToySelected(Toy* toy, bool b);
+  virtual void TranslateSelection(const QPoint& delta, bool snap);
 
 signals:
-  void closing(Toy *toy);
+  void closing(Toy* toy);
 
 private slots:
-  void onEditFramePressed(EditFrame *editFrame, bool clearPrevSelection);
-  void onEditFrameTranslated(EditFrame *editFrame, const QPoint &delta);
-  void onEditFrameGrabbed(EditFrame *editFrame);
-  void onEditFrameGridResized(EditFrame *editFrame, const QSize &gridSize);
-  void onEditFrameRaised(EditFrame *editFrame);
-  void onEditFrameLowered(EditFrame *editFrame);
-  void onEditFrameDeleted(EditFrame *editFrame);
+  void onEditFramePressed(EditFrame* editFrame, bool clearPrevSelection);
+  void onEditFrameTranslated(EditFrame* editFrame, const QPoint& delta);
+  void onEditFrameGrabbed(EditFrame* editFrame);
+  void onEditFrameGridResized(EditFrame* editFrame, const QSize& gridSize);
+  void onEditFrameRaised(EditFrame* editFrame);
+  void onEditFrameLowered(EditFrame* editFrame);
+  void onEditFrameDeleted(EditFrame* editFrame);
 
 protected:
   typedef std::vector<size_t> FRAME_INDICIES;
@@ -162,17 +162,17 @@ protected:
   FRAME_INDICIES m_MousePrevUnselected;
 
   virtual void SetMouseDown(bool b);
-  virtual size_t GetFrameIndex(EditFrame *editFrame) const;
+  virtual size_t GetFrameIndex(EditFrame* editFrame) const;
   virtual void ClipFrameToBounds(size_t index);
   virtual void UpdateMode();
-  virtual void SetGrabbedRect(const QRect &r);
-  virtual void SetMouseRect(const QRect &r);
-  virtual void HandleTranslateKey(QKeyEvent *event);
-  virtual void paintEvent(QPaintEvent *event);
-  virtual void keyPressEvent(QKeyEvent *event);
-  virtual void mousePressEvent(QMouseEvent *event);
-  virtual void mouseMoveEvent(QMouseEvent *event);
-  virtual void mouseReleaseEvent(QMouseEvent *event);
+  virtual void SetGrabbedRect(const QRect& r);
+  virtual void SetMouseRect(const QRect& r);
+  virtual void HandleTranslateKey(QKeyEvent* event);
+  virtual void paintEvent(QPaintEvent* event);
+  virtual void keyPressEvent(QKeyEvent* event);
+  virtual void mousePressEvent(QMouseEvent* event);
+  virtual void mouseMoveEvent(QMouseEvent* event);
+  virtual void mouseReleaseEvent(QMouseEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -182,7 +182,7 @@ class TabButton : public FadeButton
   Q_OBJECT
 
 public:
-  TabButton(size_t index, QWidget *parent);
+  TabButton(size_t index, QWidget* parent);
 
 signals:
   void tabSelected(size_t index);
@@ -192,19 +192,19 @@ private slots:
   void onClicked(bool checked);
   void onRename();
   void onRenameFinished();
-  void onRenameTextChanged(const QString &text);
+  void onRenameTextChanged(const QString& text);
 
 protected:
   size_t m_Index;
-  QLineEdit *m_Rename;
+  QLineEdit* m_Rename;
   QColor m_ButtonTextColor;
 
   virtual void AutoSizeFont() {}
   virtual void UpdateLayout();
-  virtual void RenderBackground(QPainter &painter, QRectF &r);
-  virtual void resizeEvent(QResizeEvent *event);
-  virtual void keyPressEvent(QKeyEvent *event);
-  virtual void contextMenuEvent(QContextMenuEvent *event);
+  virtual void RenderBackground(QPainter& painter, QRectF& r);
+  virtual void resizeEvent(QResizeEvent* event);
+  virtual void keyPressEvent(QKeyEvent* event);
+  virtual void contextMenuEvent(QContextMenuEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -212,10 +212,10 @@ protected:
 class TabBar : public QWidget
 {
 public:
-  TabBar(QWidget *parent);
+  TabBar(QWidget* parent);
 
 protected:
-  virtual void paintEvent(QPaintEvent *event);
+  virtual void paintEvent(QPaintEvent* event);
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -225,29 +225,29 @@ class ToyWindow : public ToyGrid
   Q_OBJECT
 
 public:
-  ToyWindow(Client *pClient, QWidget *parent, Qt::WindowFlags flags);
+  ToyWindow(Client* pClient, QWidget* parent, Qt::WindowFlags flags);
 
-  virtual void SetGridSize(const QSize &gridSize);
-  virtual void GetDefaultGridSize(QSize &gridSize) const { gridSize = QSize(2, 1); }
+  virtual void SetGridSize(const QSize& gridSize);
+  virtual void GetDefaultGridSize(QSize& gridSize) const { gridSize = QSize(2, 1); }
   virtual void SetTabIndex(size_t index);
-  virtual Toy *AddToy(EnumToyType type, const QSize &gridSize, const QPoint &pos);
+  virtual Toy* AddToy(EnumToyType type, const QSize& gridSize, const QPoint& pos);
   virtual void SetShowGrid(bool b);
   virtual bool HasColor2() const { return true; }
-  virtual const QColor &GetColor2() const { return m_Color2; }
-  virtual void SetColor2(const QColor &color2);
+  virtual const QColor& GetColor2() const { return m_Color2; }
+  virtual void SetColor2(const QColor& color2);
   virtual bool HasTextColor() const { return true; }
-  virtual const QColor &GetTextColor() const { return m_TextColor; }
-  virtual void SetTextColor(const QColor &textColor);
-  virtual bool Save(EosLog &log, const QString &path, QStringList &lines);
-  virtual bool Load(EosLog &log, const QString &path, QStringList &lines, int &index);
+  virtual const QColor& GetTextColor() const { return m_TextColor; }
+  virtual void SetTextColor(const QColor& textColor);
+  virtual bool Save(EosLog& log, const QString& path, QStringList& lines);
+  virtual bool Load(EosLog& log, const QString& path, QStringList& lines, int& index);
   virtual void ClearLabels();
-  virtual void AddRecvWidgets(RECV_WIDGETS &recvWidgets) const;
+  virtual void AddRecvWidgets(RECV_WIDGETS& recvWidgets) const;
 
-  static int GetWidgetZOrder(QWidget &w);
+  static int GetWidgetZOrder(QWidget& w);
 
 private slots:
   void onRecvWidgetsChanged();
-  void onToyClosing(Toy *toy);
+  void onToyClosing(Toy* toy);
   void onToyChanged();
   void onToyToggledMainWindow();
   void onTabSelected(size_t index);
@@ -262,25 +262,25 @@ protected:
       , widget(0)
     {
     }
-    TabButton *button;
-    ToyWindowTab *widget;
+    TabButton* button;
+    ToyWindowTab* widget;
   };
 
   typedef std::vector<sTab> TABS;
 
-  typedef std::multimap<int, Toy *> TOYS_BY_ZORDER;
-  typedef std::pair<int, Toy *> TOYS_BY_ZORDER_PAIR;
+  typedef std::multimap<int, Toy*> TOYS_BY_ZORDER;
+  typedef std::pair<int, Toy*> TOYS_BY_ZORDER_PAIR;
 
   TABS m_Tabs;
   size_t m_TabIndex;
-  TabBar *m_TabBar;
+  TabBar* m_TabBar;
   QColor m_Color2;
   QColor m_TextColor;
 
   virtual void UpdateMode();
   virtual void UpdateLayout();
   virtual void UpdateTabs();
-  virtual Toy *AddToyToTab(size_t tabIndex, EnumToyType type, const QSize &gridSize, const QPoint &pos);
+  virtual Toy* AddToyToTab(size_t tabIndex, EnumToyType type, const QSize& gridSize, const QPoint& pos);
 };
 
 ////////////////////////////////////////////////////////////////////////////////

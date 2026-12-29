@@ -22,7 +22,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-PixmapCache *PixmapCache::sm_Instance = 0;
+PixmapCache* PixmapCache::sm_Instance = 0;
 
 #ifdef WIN32
 
@@ -30,8 +30,8 @@ PixmapCache *PixmapCache::sm_Instance = 0;
 #define MOUSE_TOUCH_MASK 0xffffff80
 
 HHOOK Utils::sm_MouseMsgHook = 0;
-void *Utils::sm_pFuncRegisterTouchWindow = 0;
-void *Utils::sm_pFuncUnregisterTouchWindow = 0;
+void* Utils::sm_pFuncRegisterTouchWindow = 0;
+void* Utils::sm_pFuncUnregisterTouchWindow = 0;
 
 #endif
 
@@ -40,7 +40,7 @@ void *Utils::sm_pFuncUnregisterTouchWindow = 0;
 
 ////////////////////////////////////////////////////////////////////////////////
 
-QString Utils::QuotedString(const QString &str)
+QString Utils::QuotedString(const QString& str)
 {
   // "test" -> """test"""
   // test,  -> "test,"
@@ -57,7 +57,7 @@ QString Utils::QuotedString(const QString &str)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::GetItemsFromQuotedString(const QString &str, QStringList &items)
+void Utils::GetItemsFromQuotedString(const QString& str, QStringList& items)
 {
   items.clear();
 
@@ -125,7 +125,7 @@ void PixmapCache::Clear()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-const QPixmap *PixmapCache::Create(const QString &path)
+const QPixmap* PixmapCache::Create(const QString& path)
 {
   if (path.isEmpty())
     return 0;
@@ -144,7 +144,7 @@ const QPixmap *PixmapCache::Create(const QString &path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void PixmapCache::Destroy(const QString &path)
+void PixmapCache::Destroy(const QString& path)
 {
   if (!path.isEmpty())
   {
@@ -165,7 +165,7 @@ void PixmapCache::Destroy(const QString &path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-const QPixmap *PixmapCache::Get(const QString &path) const
+const QPixmap* PixmapCache::Get(const QString& path) const
 {
   PIXMAP_LIST::const_iterator i = m_List.find(path);
   return ((i == m_List.end()) ? 0 : i->second.pixmap);
@@ -173,17 +173,17 @@ const QPixmap *PixmapCache::Get(const QString &path) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void PixmapCache::Get(const QString &path, QPixmap &pixmap) const
+void PixmapCache::Get(const QString& path, QPixmap& pixmap) const
 {
-  const QPixmap *p = Get(path);
+  const QPixmap* p = Get(path);
   pixmap = (p ? (*p) : QPixmap());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void PixmapCache::GetScaledToFit(const QString &path, const QSize &size, QPixmap &pixmap) const
+void PixmapCache::GetScaledToFit(const QString& path, const QSize& size, QPixmap& pixmap) const
 {
-  const QPixmap *p = Get(path);
+  const QPixmap* p = Get(path);
   if (p && !p->isNull() && !size.isEmpty())
   {
     QRect r(0, 0, p->width(), p->height());
@@ -198,9 +198,9 @@ void PixmapCache::GetScaledToFit(const QString &path, const QSize &size, QPixmap
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void PixmapCache::GetScaledToFill(const QString &path, const QSize &size, QPixmap &pixmap) const
+void PixmapCache::GetScaledToFill(const QString& path, const QSize& size, QPixmap& pixmap) const
 {
-  const QPixmap *p = Get(path);
+  const QPixmap* p = Get(path);
   if (p && !p->isNull() && !size.isEmpty())
   {
     // scale to bounds width
@@ -236,7 +236,7 @@ void PixmapCache::Shutdown()
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool PixmapCache::FitRectInBounds(const QRect &bounds, Qt::Alignment alignment, QRect &r)
+bool PixmapCache::FitRectInBounds(const QRect& bounds, Qt::Alignment alignment, QRect& r)
 {
   if (!bounds.size().isEmpty() && !r.size().isEmpty())
   {
@@ -287,7 +287,7 @@ bool PixmapCache::FitRectInBounds(const QRect &bounds, Qt::Alignment alignment, 
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::RegisterTouchWidget(QWidget &widget)
+void Utils::RegisterTouchWidget(QWidget& widget)
 {
 #ifdef WIN32
   widget.winId();
@@ -325,7 +325,7 @@ LRESULT CALLBACK EosMouseMsgProc(int nCode, WPARAM wParam, LPARAM lParam)
   if (nCode >= 0)
   {
     // consume fake mouse events from Windows touch handling
-    MOUSEHOOKSTRUCT *info = reinterpret_cast<MOUSEHOOKSTRUCT *>(lParam);
+    MOUSEHOOKSTRUCT* info = reinterpret_cast<MOUSEHOOKSTRUCT*>(lParam);
     if (info && (info->dwExtraInfo & MOUSE_TOUCH_MASK) == MOUSE_TOUCH_SIGNATURE)
       return 1;
   }
@@ -355,14 +355,14 @@ void Utils::BlockFakeMouseEvents(bool b)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool Utils::IsLocalOSCPath(const QString &path)
+bool Utils::IsLocalOSCPath(const QString& path)
 {
   return path.startsWith(OSC_LOCAL, Qt::CaseInsensitive);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool Utils::MakeLocalOSCPath(bool b, QString &path)
+bool Utils::MakeLocalOSCPath(bool b, QString& path)
 {
   if (b)
   {
@@ -383,7 +383,7 @@ bool Utils::MakeLocalOSCPath(bool b, QString &path)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool Utils::IsBrightColor(const QColor &color)
+bool Utils::IsBrightColor(const QColor& color)
 {
   qreal luminance = (0.299 * color.redF() + 0.587 * color.greenF() + 0.114 * color.blueF());
   return (luminance > 0.5);
@@ -391,14 +391,14 @@ bool Utils::IsBrightColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::MakeContrastingColor(float percent, QColor &color)
+void Utils::MakeContrastingColor(float percent, QColor& color)
 {
   return (IsBrightColor(color) ? MakeDarkerColor(percent, color) : MakeBrighterColor(percent, color));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::MakeBrighterColor(float percent, QColor &color)
+void Utils::MakeBrighterColor(float percent, QColor& color)
 {
   int n = qRound(COLOR_MAG * percent);
   color.setRed(qMin(color.red() + n, 255));
@@ -408,7 +408,7 @@ void Utils::MakeBrighterColor(float percent, QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::MakeDarkerColor(float percent, QColor &color)
+void Utils::MakeDarkerColor(float percent, QColor& color)
 {
   int n = qRound(COLOR_MAG * percent);
   color.setRed(qMax(color.red() - n, 0));
@@ -418,14 +418,14 @@ void Utils::MakeDarkerColor(float percent, QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::Snap(int snap, int &value)
+void Utils::Snap(int snap, int& value)
 {
   value = ((snap == 0) ? 0 : (qRound(static_cast<float>(value) / snap) * snap));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void Utils::Snap(int snap, QPoint &point)
+void Utils::Snap(int snap, QPoint& point)
 {
   Snap(snap, point.rx());
   Snap(snap, point.ry());

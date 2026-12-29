@@ -26,7 +26,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 
-FadeEncoder::FadeEncoder(QWidget *parent)
+FadeEncoder::FadeEncoder(QWidget* parent)
   : FadeButton(parent)
   , m_MouseDown(false)
   , m_TextMargin(0)
@@ -36,7 +36,7 @@ FadeEncoder::FadeEncoder(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::SetText(const QString &text)
+void FadeEncoder::SetText(const QString& text)
 {
   if (this->text() != text)
   {
@@ -48,7 +48,7 @@ void FadeEncoder::SetText(const QString &text)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::SetLabel(const QString &label)
+void FadeEncoder::SetLabel(const QString& label)
 {
   if (m_Label != label)
   {
@@ -60,7 +60,7 @@ void FadeEncoder::SetLabel(const QString &label)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-float FadeEncoder::PosToRadians(const sPosF &pos) const
+float FadeEncoder::PosToRadians(const sPosF& pos) const
 {
   float w = width();
   float h = (height() - m_TextMargin - m_LabelMargin);
@@ -79,7 +79,7 @@ float FadeEncoder::PosToRadians(const sPosF &pos) const
 
 ////////////////////////////////////////////////////////////////////////////////
 
-float FadeEncoder::GetTickRadians(const sPosF &a, const sPosF &b) const
+float FadeEncoder::GetTickRadians(const sPosF& a, const sPosF& b) const
 {
   float delta = (PosToRadians(a) - PosToRadians(b));
   if (delta > M_PI)
@@ -146,7 +146,7 @@ void FadeEncoder::Tick(int tickCount)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::resizeEvent(QResizeEvent *event)
+void FadeEncoder::resizeEvent(QResizeEvent* event)
 {
   UpdateMargins();
   FadeButton::resizeEvent(event);
@@ -154,7 +154,7 @@ void FadeEncoder::resizeEvent(QResizeEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::mousePressEvent(QMouseEvent *event)
+void FadeEncoder::mousePressEvent(QMouseEvent* event)
 {
   FadeButton::mousePressEvent(event);
   if (event->button() != Qt::RightButton)
@@ -167,7 +167,7 @@ void FadeEncoder::mousePressEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::mouseMoveEvent(QMouseEvent *event)
+void FadeEncoder::mouseMoveEvent(QMouseEvent* event)
 {
   FadeButton::mouseMoveEvent(event);
   if (m_MouseDown)
@@ -184,7 +184,7 @@ void FadeEncoder::mouseMoveEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::mouseReleaseEvent(QMouseEvent *event)
+void FadeEncoder::mouseReleaseEvent(QMouseEvent* event)
 {
   FadeButton::mouseReleaseEvent(event);
   m_MouseDown = false;
@@ -193,7 +193,7 @@ void FadeEncoder::mouseReleaseEvent(QMouseEvent *event)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void FadeEncoder::paintEvent(QPaintEvent * /*event*/)
+void FadeEncoder::paintEvent(QPaintEvent* /*event*/)
 {
   QPainter painter(this);
   painter.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing);
@@ -228,7 +228,7 @@ void FadeEncoder::paintEvent(QPaintEvent * /*event*/)
   int n = qRound(r.width() * 0.333);
   QRect r2(r.x() + qRound((r.width() - n) * 0.5), r.y() + qRound((r.height() - n) * 0.5), n, n);
 
-  const QPixmap &pixmap = m_Images[m_ImageIndex].pixmap;
+  const QPixmap& pixmap = m_Images[m_ImageIndex].pixmap;
   if (!pixmap.isNull())
   {
     QPainterPath clip;
@@ -281,7 +281,7 @@ void FadeEncoder::paintEvent(QPaintEvent * /*event*/)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyEncoderWidget::ToyEncoderWidget(QWidget *parent)
+ToyEncoderWidget::ToyEncoderWidget(QWidget* parent)
   : ToyWidget(parent)
 {
   m_HelpText = tr("Min = Counter-Clockwise Tick\nMax = Clockwise Tick\n\nOSC Trigger:\nNo Arguments = Single CW Tick\nArgument(X) = X CW Ticks\nArgument(-X) = X CCW Ticks");
@@ -299,23 +299,23 @@ ToyEncoderWidget::ToyEncoderWidget(QWidget *parent)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::SetText(const QString &text)
+void ToyEncoderWidget::SetText(const QString& text)
 {
   ToyWidget::SetText(text);
-  static_cast<FadeEncoder *>(m_Widget)->SetText(m_Text);
+  static_cast<FadeEncoder*>(m_Widget)->SetText(m_Text);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::SetImagePath(const QString &imagePath)
+void ToyEncoderWidget::SetImagePath(const QString& imagePath)
 {
   ToyWidget::SetImagePath(imagePath);
-  static_cast<FadeEncoder *>(m_Widget)->SetImagePath(0, m_ImagePath);
+  static_cast<FadeEncoder*>(m_Widget)->SetImagePath(0, m_ImagePath);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::SetColor(const QColor &color)
+void ToyEncoderWidget::SetColor(const QColor& color)
 {
   ToyWidget::SetColor(color);
   QPalette pal(m_Widget->palette());
@@ -325,7 +325,7 @@ void ToyEncoderWidget::SetColor(const QColor &color)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::SetTextColor(const QColor &textColor)
+void ToyEncoderWidget::SetTextColor(const QColor& textColor)
 {
   ToyWidget::SetTextColor(textColor);
   QPalette pal(m_Widget->palette());
@@ -335,18 +335,18 @@ void ToyEncoderWidget::SetTextColor(const QColor &textColor)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::SetLabel(const QString &label)
+void ToyEncoderWidget::SetLabel(const QString& label)
 {
-  static_cast<FadeEncoder *>(m_Widget)->SetLabel(label);
+  static_cast<FadeEncoder*>(m_Widget)->SetLabel(label);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderWidget::Recv(const QString &path, const OSCArgument *args, size_t count)
+void ToyEncoderWidget::Recv(const QString& path, const OSCArgument* args, size_t count)
 {
   if (path == m_TriggerPath)
   {
-    FadeEncoder *encoder = static_cast<FadeEncoder *>(m_Widget);
+    FadeEncoder* encoder = static_cast<FadeEncoder*>(m_Widget);
 
     int tickCount = 1;
 
@@ -381,23 +381,23 @@ void ToyEncoderWidget::onTick(float radians)
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyEncoderGrid::ToyEncoderGrid(Client *pClient, QWidget *parent, Qt::WindowFlags flags)
+ToyEncoderGrid::ToyEncoderGrid(Client* pClient, QWidget* parent, Qt::WindowFlags flags)
   : ToyGrid(TOY_ENCODER_GRID, pClient, parent, flags)
 {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-ToyWidget *ToyEncoderGrid::CreateWidget()
+ToyWidget* ToyEncoderGrid::CreateWidget()
 {
-  ToyEncoderWidget *w = new ToyEncoderWidget(this);
-  connect(w, SIGNAL(tick(ToyEncoderWidget *, float)), this, SLOT(onTick(ToyEncoderWidget *, float)));
+  ToyEncoderWidget* w = new ToyEncoderWidget(this);
+  connect(w, SIGNAL(tick(ToyEncoderWidget*, float)), this, SLOT(onTick(ToyEncoderWidget*, float)));
   return w;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
 
-void ToyEncoderGrid::onTick(ToyEncoderWidget *encoder, float radians)
+void ToyEncoderGrid::onTick(ToyEncoderWidget* encoder, float radians)
 {
   if (m_pClient && encoder && !encoder->GetPath().isEmpty())
   {
@@ -422,7 +422,7 @@ void ToyEncoderGrid::onTick(ToyEncoderWidget *encoder, float radians)
     }
 
     size_t size;
-    char *packet = packetWriter.Create(size);
+    char* packet = packetWriter.Create(size);
     if (packet)
       m_pClient->ToyClient_Send(local, packet, size);
   }
